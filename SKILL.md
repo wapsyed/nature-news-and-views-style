@@ -1,20 +1,21 @@
 ---
 name: nature-news-and-views-style
-description: Generate scientific editorial illustrations, graphical abstracts (organic Nature News and Views biological art), 4:5 warm-cream outreach carousels, animated scientific explainer videos (9:16 Shorts and 16:9 explainers with code-driven animations, silence-removed narration, and captions), minimalist Nature editorial slide decks (.pptx + PDF without boxed cards, with custom 600 DPI charts, seamless illustrations, and selectable depth/language/figures), publication-grade data charts, and Canva-ready editable bundles (100% pure-vector .pdf with zero embedded PNGs + 100% ungrouped .pptx) in the Nature News and Views style. Use whenever the user asks to create, redraw, restyle, animate, or vectorize biological diagrams, graphical abstracts, outreach carousels, explainer videos, scientific slide decks, conceptual schematics, multi-panel figures, or statistical charts in Python, R, PDF/PPTX/SVG, or via image/video generation.
+description: Generate scientific editorial illustrations, graphical abstracts (organic Nature News and Views biological art), 4:5 warm-cream outreach carousels, animated scientific explainer videos (9:16 Shorts and 16:9 explainers with code-driven animations, silence-removed narration, and captions), minimalist Nature editorial slide decks (.pptx + PDF without boxed cards, with custom 600 DPI charts, seamless illustrations, and selectable depth/language/figures), 1-page full-article visual literature briefing PDFs (masthead + DOI, 4 KPI metrics, 3-panel graphical abstract, empirically reconstructed vector panels + critical study boundaries, and 2-column full verbatim abstract), publication-grade data charts, and Canva-ready editable bundles (100% pure-vector .pdf with zero embedded PNGs + 100% ungrouped .pptx) in the Nature News and Views style. Use whenever the user asks to create, redraw, restyle, animate, summarize visually, or vectorize biological diagrams, graphical abstracts, outreach carousels, explainer videos, scientific slide decks, 1-page full-article PDF briefings/infographics, conceptual schematics, multi-panel figures, or statistical charts in Python, R, PDF/PPTX/SVG, or via image/video generation.
 ---
 # Nature News and Views Style
 
-Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, **minimalist *Nature* editorial slide decks (`.pptx` + PDF)**, high-resolution (600 DPI / vector) statistical charts, and **Canva-ready editable bundles (`100% pure-vector .pdf` with zero embedded PNGs + `100% ungrouped .pptx`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, editorial slide decks, and magazine illustrations).
+Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, **minimalist *Nature* editorial slide decks (`.pptx` + PDF)**, **1-page full-article visual literature briefing PDFs**, high-resolution (600 DPI / vector) statistical charts, and **Canva-ready editable bundles (`100% pure-vector .pdf` with zero embedded PNGs + `100% ungrouped .pptx`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, editorial slide decks, 1-page literature briefings, and magazine illustrations).
 
 ## Mandatory First-Interaction Question (Editability & Canva Delivery)
 
-Before generating any **static visual deliverable** — scientific illustrations, graphical abstracts, conceptual schematics (`W1`), figure restyling (`W2`), statistical charts (`W3`), or `4:5` outreach carousels (`W4`) — **always ask on the very first interaction** (unless the user already specified editability in their prompt or replied *"use defaults"* / *"padrão"*):
+Before generating any **static figure or carousel deliverable** — scientific illustrations, graphical abstracts, conceptual schematics (`W1`), figure restyling (`W2`), statistical charts (`W3`), or `4:5` outreach carousels (`W4`) — **always ask on the very first interaction** (unless the user already specified editability in their prompt or replied *"use defaults"* / *"padrão"*):
 
 - **`E1` (Recommended — Fastest):** **Non-editable final figure only** (organic illustration PNG / 600 DPI raster chart / 6-slide PNG carousel).
 - **`E2`:** **Non-editable figure + Canva-ready editable bundle (`100% pure-vector .pdf` + `100% ungrouped .pptx`)** — delivers the organic raster artwork **plus** a **100% pure-vector `.pdf`** (ZERO embedded PNGs/rasters; every text, arrow, shape, and biological illustration is a native vector path editable in Canva/Illustrator) **and** a companion **100% ungrouped `.pptx`** so the user can drop whichever format they prefer straight into Canva.
 - *(If the user explicitly requests only editable files, use **`E3`:** Editable bundle only — `100% pure-vector .pdf` + `100% ungrouped .pptx`.)*
+- *(Do **not** ask the `E1/E2` editability question for `W5` videos, `W6` slide decks — which already deliver `.pptx` + PDF with a post-delivery vectorization offer — or **`W7` 1-page full-article visual literature briefings**, which are always delivered strictly as a single print-ready non-editable `.pdf`.)*
 
-## Routing Rule: Static Visuals, Canva Editable Bundle, Videos & Decks
+## Routing Rule: Static Visuals, Canva Editable Bundle, Videos, Decks & 1-Page Briefings
 
 - **New Graphical Abstracts & Conceptual Biological Illustrations → Workflow 1 (`image_gen:generate_image`):** Generate an **organic *Nature News & Views* scientific illustration** directly via image generation — with delicate colored outlines, soft matte airbrush shading, anatomical/cellular art, flowing arrows, and generous whitespace (**NOT** boxed PowerPoint cards or *Nature Graphics* infographic grids). When the user selects **`E2`** (or asks for a Canva/editable version afterward), follow immediately with **Workflow 2** to deliver the **100% pure-vector `.pdf` + 100% ungrouped `.pptx`** bundle.
 - **Editable Canva-Ready Vectorization / Restyling (`E2`, `E3`, or PDF Redraw) → Workflow 2 (`100% pure-vector .pdf` + `100% ungrouped .pptx`):** Always deliver **both** the **100% pure-vector `.pdf`** (primary Canva/Illustrator format, zero embedded PNGs) **and** the **100% ungrouped `.pptx`** companion so the user can choose which file to open in Canva.
@@ -22,6 +23,7 @@ Before generating any **static visual deliverable** — scientific illustrations
 - **Scientific Outreach Carousels (Instagram / LinkedIn) → Workflow 4 (`image_gen:generate_image`, `4:5` portrait, warm cream `#F5F2EB`):** Generate a cohesive 6-slide (`4:5`) *Nature News & Views* magazine carousel in the user's language (Brazilian Portuguese by default when requested in Portuguese) plus a ready-to-paste caption with hashtags. When the user selects **`E2`**, also build the 6-page **100% pure-vector `.pdf`** (zero embedded PNGs) + **100% ungrouped `4:5` `.pptx`** for Canva editing via Workflow 2.
 - **Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`) → Workflow 5 (standalone code-driven motion graphics + TTS narration + dynamic captions):** Build a standalone animated `.mp4` video on warm cream (`#F5F2EB`) with custom vector/canvas motion graphics, silence-removed narration, subtle ambient audio, and word-highlighted captions — **never** by pasting static carousel slides into video frames.
 - **Editorial Slide Decks (Minimalist *Nature* Magazine Presentations) → Workflow 6 (editable `.pptx` + PDF, zero beige boxes, pure hairline grids):** Clarify or honor user-specified detail level, slide/figure count, figure treatment (original, palette-adapted, or new conceptual art), and language register (simple vs. technical), then deliver `.pptx` + PDF and offer post-delivery pure-vector PDF + ungrouped `.pptx` vectorization for Canva.
+- **Full-Article 1-Page Visual Literature Briefing PDF → Workflow 7 (strictly 1-page portrait A4/Letter `.pdf`, warm cream `#F5F2EB`, non-editable print-ready):** Synthesize an entire published paper onto a single editorial magazine sheet (masthead + clickable DOI, 4-metric KPI strip, 3-panel organic Graphical Abstract `a–c` with captions, empirically reconstructed vector data panels `d–e` + left-accented implications & critical boundaries callouts, and 2-column **Full Verbatim Abstract** with citation/license footer). Strictly 1 page, print-ready non-editable `.pdf` (no Canva `E2` bundle prompt).
 
 ## Core Visual System
 
@@ -30,10 +32,10 @@ Apply these tokens consistently across illustrations, carousels, animated videos
 ### Surface, Resolution, and Background Modes
 
 - **Default background (white or transparent):** Use pure white `#FFFFFF` by default for manuscript figures, or transparent (`transparent=True` in matplotlib / `fill = NA` in ggplot2) when exporting overlays.
-- **Classic *News & Views* warm cream mode (`#F5F2EB`):** Use warm off-white `#F5F2EB` with subtle warm hairlines (`#C8C2B4`) and optional soft olive-beige accents (`#DFDCCB`) for scientific outreach carousels, animated explainer videos, editorial slide decks, or whenever the user requests the classic *Nature News & Views* print aesthetic.
-- **Pure-vector PDF & ultra-sharp 600 DPI rule (MANDATORY for Workflow 2, 3 & 6):**
-  - **Editable `.pdf` files MUST be 100% pure vector (ZERO embedded PNGs/JPEGs/rasters)** — verify with `pdfimages -list output.pdf` (must report 0 embedded raster images). Every biological element, icon, shading layer, arrow, chart, and text label is drawn as clean native vector paths and live editable fonts.
-  - **Raster charts and companion `.pptx` embedded assets MUST be 600 DPI** (`dpi=600`, yielding `~800–1000 px` per icon via `pdftocairo -png -r 600 -transp`, never cropping raw low-resolution pixels).
+- **Classic *News & Views* warm cream mode (`#F5F2EB`):** Use warm off-white `#F5F2EB` with subtle warm hairlines (`#C8C2B4`) and optional soft olive-beige accents (`#DFDCCB`) for scientific outreach carousels, animated explainer videos, editorial slide decks, 1-page full-article visual literature briefings (`W7`), or whenever the user requests the classic *Nature News & Views* print aesthetic.
+- **Pure-vector PDF & ultra-sharp 600 DPI rule (MANDATORY for Workflow 2, 3, 6 & 7):**
+  - **Editable `.pdf` files (`W1–W4` with `E2`/`E3`) MUST be 100% pure vector (ZERO embedded PNGs/JPEGs/rasters)** — verify with `pdfimages -list output.pdf` (must report 0 embedded raster images). Every biological element, icon, shading layer, arrow, chart, and text label is drawn as clean native vector paths and live editable fonts.
+  - **Raster charts, `W7` embedded graphical-abstract panels, and companion `.pptx` embedded assets MUST be high-resolution (600 DPI)** (`dpi=600`, yielding `~800–1000 px` per icon via `pdftocairo -png -r 600 -transp`, never cropping raw low-resolution pixels).
 - **Contextual shading (phase/developmental bands, transition windows):** Soft alternating cool grey `#F2F2F2` (on white) or warm olive-beige `#DFDCCB` (on cream).
 
 ### Color Palette (Preferred High-Contrast Editorial, Colorblind-Safe)
@@ -48,7 +50,7 @@ Use a restrained neutral baseline so the focal color carries immediate visual hi
 
 ### Typography and Editorial Hierarchy
 
-- **Font family:** Clean neo-grotesque sans-serif (`Arial`, `Helvetica`, `Inter`, `Liberation Sans`), paired with authoritative editorial serif (`Georgia` / `Liberation Serif`) for display titles and hero metrics in *News & Views* carousels, animated explainer videos, and editorial slide decks.
+- **Font family:** Clean neo-grotesque sans-serif (`Arial`, `Helvetica`, `Inter`, `Liberation Sans`), paired with authoritative editorial serif (`Georgia` / `Liberation Serif`) for display titles and hero metrics in *News & Views* carousels, animated explainer videos, editorial slide decks, and 1-page visual literature briefings (`W7`).
 - **Multi-panel headers:** Lowercase bold letters (`a`, `b`, `c`, `d`, `e`) aligned cleanly on the left of concise bold sentence-case titles.
 - **Scientific italics:** Always italicize species/genera (*Mus musculus*, *Staphylococcus aureus*, *Leishmania*), gene symbols (*LHFPL2*, *FYN*, *ISG15*), and statistical variables (*P*, *r*, *R^2*).
 - **Pointers and annotations:** Straight or right-angle thin grey/black hairline leaders (`0.6 to 0.8 pt`) with no arrowheads for direct data labels; thin curved arrows for discontinuities or biological transitions.
@@ -247,13 +249,49 @@ When the user asks for a **scientific presentation / slide deck** in the *Nature
    - Call `ensure_notes_master_id_lst(prs)` before `prs.save()` (Keynote compatibility), validate with `validate_pptx.py` (**0 errors**, grounded speaker notes with `Sources:` line), visually inspect the contact sheet and dense slides via `render_deck.py` + `view_file`, and deliver **both** the editable `.pptx` and presentation-ready `.pdf` via `google:show_file`.
    - **Always ask the user after delivering the deck:** whether they would like to **vectorize any generated figures/illustrations into the Canva-ready editable bundle (`100% pure-vector .pdf` with 0 embedded PNGs + `100% ungrouped .pptx`)** via Workflow 2.
 
+## Workflow 7: Full-Article 1-Page Visual Literature Briefing PDF (Strictly 1-Page Print-Ready)
+
+When the user asks for a **1-page full-article visual briefing / literature summary PDF** (modeled directly on `references/Skill generated examples/infographic_example_gabriel_2026_nature_style.pdf`):
+
+1. **Strict Single-Page Non-Editable PDF Contract (No Canva `E2` Prompt):**
+   - Always deliver **strictly 1 page** (`A4` `210 × 297 mm` or `US Letter` portrait) on the warm archival cream surface (`#F5F2EB`) with zero page overflow and zero second page.
+   - This workflow produces a **final print-ready non-editable `.pdf`** (compile via HTML/CSS + headless Chromium `page.pdf` or WeasyPrint/ReportLab with embedded vector SVG charts and seamlessly cream-blended high-DPI graphical-abstract illustration). Do **not** prompt for a Canva editable bundle (`E2`).
+2. **Exact 5-Band Magazine Sheet Architecture (Top to Bottom):**
+   - **Band 1 — Editorial Masthead & Metadata:** Heavy Deep Navy (`#0F2B4C`, `2.5–3 pt`) top rule → uppercase Crimson (`#B81D24`) kicker (`VISUAL LITERATURE BRIEFING | DOMAIN | DATE`) on the left + journal citation & clickable Ocean Blue (`#0072B2`) DOI on the right → bold editorial serif (`Georgia` / `Liberation Serif`) full article title → complete author list & institutional affiliations.
+   - **Band 2 — 4-Metric KPI Strip:** 4 hairline-separated columns (thin `#C8C2B4` top/bottom/vertical hairlines, zero boxed cards) pairing bold headline metrics in alternating Deep Navy (`#0F2B4C`), Ocean Blue (`#0072B2`), and Deep Crimson (`#B81D24`) (with italic statistical symbols like *p* = 0.001) + concise bold subtitle + exact cohort/table scope note.
+   - **Band 3 — Section 1: `GRAPHICAL ABSTRACT & INTEGRATED STUDY OVERVIEW` (`a`, `b`, `c`):**
+     - A 3-panel organic *Nature News & Views* biological illustration (`a`, `b`, `c`) on matching `#F5F2EB` warm cream (zero boxed cards, delicate darker ink outlines, matte airbrush shading, Deep Crimson `#B81D24` + 3-step Blue `#4BA1D4`/`#0072B2`/`#0F2B4C`, zero orange, zero `©nature` watermark).
+     - Immediately below, 3 hairline-aligned prose captions (`a · ...`, `b · ...`, `c · ...`) summarizing exact findings from each panel with italicized species, genes, and *p*-values.
+   - **Band 4 — Section 2: Empirically Reconstructed Vector Data Panels (`d`, `e`) + Editorial Callouts (2-Column Asymmetric Grid):**
+     - **Left (`d`):** Clean native SVG/vector statistical charts reconstructed strictly from verified published tables/text (e.g., horizontal spotlight bars with mean dashed reference line + stacked 100% concordance/breakdown bar with κ/95% CI). **Zero fabricated points** — cite the exact source table/section in the subtitle.
+     - **Right (`e`):** Compact structured alignment/comparison table (academic booktabs hairlines, muted lavender `#AE7EB8` / crimson `#B81D24` highlight cells where informative) **plus** 2 left-accented callout blocks (`2.5–3 pt` vertical left rule, zero rounded boxes):
+       1. **Ocean Blue (`#0072B2`)** — Key translational / scientific implications & resolution.
+       2. **Deep Crimson (`#B81D24`)** — `CRITICAL STUDY BOUNDARIES` (explicit methodological limits, cohort scope, non-longitudinal caveats, or morphological-only boundaries).
+   - **Band 5 — Section 3: `ABSTRACT — FULL VERBATIM TEXT` & Provenance Footer:**
+     - Clean soft-tinted (`#ECE8DD` or `#EFECE3`) editorial abstract block with a heavy Deep Navy (`#0F2B4C`) top rule and left vertical accent bar, header reading `ABSTRACT — FULL VERBATIM TEXT` (left) + `Reproduced unaltered from Author et al., Journal Year (License)` (right), containing the **exact, unaltered 2-column verbatim abstract** from the published article.
+     - Bottom hairline footer listing the full citation, Open Access license, and explicit vector data provenance note (`Panels d–e empirically reconstructed in vector format from published Table X, Fig. Y & Section Z data`).
+3. **Mandatory 1-Page Visual Audit:**
+   - Verify exact page count is **1** (`pdfinfo` / `pdftoppm -png -r 150`), inspect the rendered PNG with `view_file`, and confirm zero text clipping, zero overlapping labels, exact verbatim abstract fidelity, and balanced warm-cream margins before delivering.
+
+## Visual Reference Library (`references/`)
+
+- **`references/References Nature/` (11 curated editorial plates):** Real *Nature News & Views* and *Nature Graphics* reference figures demonstrating spotlight bars, warm-cream print mode, proportional stacks, nested streamgraphs, quadrant bubbles, log bubble timelines, developmental phase bands, and confidence-band trajectories.
+- **`references/Skill generated examples/` (6 real skill-generated deliverables):**
+  - `1796771021329.jpg` — **`W1`** 3-panel organic Graphical Abstract (`a–c`).
+  - `Mouse2HumanAllFiguresNatureFinal600dpi.pdf` — **`W2 / W3`** 8-page regenerated manuscript figures at 600 DPI.
+  - `FromMicetoHumansCarrosselNatureNewsAndViewsHQ.pdf` — **`W4`** 6-slide `4:5` warm-cream PT-BR scientific outreach carousel.
+  - `From_Mice_to_Humans_Short_90s_Nature_NewsAndViews.mp4` — **`W5`** 90-second `9:16` animated scientific explainer video with narration and dynamic captions.
+  - `FromMicetoHumansNatureEditorialDeck.pdf` — **`W6`** 15-slide minimalist *Nature* editorial slide deck (EN).
+  - `infographic_example_gabriel_2026_nature_style.pdf` — **`W7`** 1-page full-article visual literature briefing PDF (Gabriel et al., *Zoonotic Diseases* 2026).
+
 ## Visual Verification Checklist
 
-- [ ] Asked the **mandatory first-interaction editability question** (`E1` non-editable only [Recommended] vs. `E2` non-editable + Canva-ready `100% pure-vector .pdf` & `100% ungrouped .pptx`) before generating any static visual (`W1`, `W2`, `W3`, `W4`) when unspecified.
+- [ ] Asked the **mandatory first-interaction editability question** (`E1` non-editable only [Recommended] vs. `E2` non-editable + Canva-ready `100% pure-vector .pdf` & `100% ungrouped .pptx`) before generating any static figure or carousel (`W1`, `W2`, `W3`, `W4`) when unspecified (and skipped it for `W5`, `W6`, and `W7`).
 - [ ] When editable/Canva output is chosen (`E2`/`E3`), delivered **BOTH** a **100% pure-vector `.pdf`** (verified via `pdfimages -list` → **0 embedded raster images**, live editable fonts, every biological element vectorized) **AND** a **100% ungrouped `.pptx`** (zero drop shadows: `<a:effectLst/>` + `<a:effectRef idx="0"/>`).
 - [ ] New Graphical Abstracts default to **organic *Nature News & Views* scientific illustrations** (no boxed cards, no `©nature` watermarks).
 - [ ] Outreach carousels use **4:5 portrait**, **warm cream (`#F5F2EB`)**, unified 6-slide narrative arc, crisp local-language accents, companion caption, and optional 6-page pure-vector `.pdf` + ungrouped `.pptx` when `E2` is chosen.
 - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form) use **100% standalone code-driven vector animations on `#F5F2EB`** (never pasted carousel slides), silence-removed narration with subtle ambient bed, word-highlighted captions, and keyframe visual audit.
 - [ ] Minimalist *Nature* slide decks use **zero rounded beige boxes and zero generic bullets**, hairline magazine grids, `Georgia` + `Arial`, custom 600 DPI *Nature* charts, seamlessly blended illustrations, 0 validation errors, `.pptx` + `.pdf` delivery, and a post-delivery Canva vectorization offer.
+- [ ] Full-article 1-page visual literature briefings (`W7`) fit strictly on **1 portrait page** on `#F5F2EB` with masthead + DOI, 4 KPI metrics, 3-panel Graphical Abstract (`a–c`), empirically reconstructed vector panels (`d–e`) + Implications/Critical Study Boundaries callouts, exact **2-column Full Verbatim Abstract**, and provenance footer (no Canva `E2` prompt).
 - [ ] Palette uses **Deep Nature Crimson (`#B81D24`)** + **Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`)** + cool greys (no orange unless requested).
 - [ ] Species names, gene symbols, and *P*-values are italicized cleanly, with zero overlapping labels.
