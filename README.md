@@ -10,7 +10,7 @@ A publication-grade scientific editorial design system and installable AI Agent 
 
 ---
 
-## 4 Built-In Workflows
+## 5 Built-In Workflows
 
 | Code | Workflow | Output & Key Guarantees |
 | :--- | :--- | :--- |
@@ -18,6 +18,7 @@ A publication-grade scientific editorial design system and installable AI Agent 
 | **`W2`** | **Editable Canva-Ready `.pptx` (600 DPI)** | 100% ungrouped native PowerPoint shapes & Arial text (default drop shadows stripped), 600 DPI vector-rendered transparent PNG icons, and HSV/RGB chroma-recolored high-DPI empirical PDF plots (zero placeholders, zero fabricated data). |
 | **`W3`** | **Statistical Data Charts (Python & R)** | 600 DPI PNG + editable vector PDF/SVG (`pdf.fonttype = 42` / `cairo_pdf`) from real CSV/TSV/RDS data across 9 signature chart archetypes (`C1–C9`). |
 | **`W4`** | **4:5 Scientific Outreach Carousels (Instagram / LinkedIn)** | 6 cohesive `4:5` vertical slides on warm cream (`#F5F2EB`) with olive-beige (`#DFDCCB`) accents + ready-to-paste social caption and hashtags. |
+| **`W5`** | **Animated Scientific Explainer Videos (`9:16` Shorts & `16:9` Explainers)** | 100% standalone code-driven vector/canvas motion graphics on warm cream (`#F5F2EB`) (never pasted carousel slides), silence-removed narration with subtle ambient bed (`-28 dB`), and dark-navy (`#0F2B4C`) captions with word-by-word Deep Crimson (`#B81D24`) highlight. |
 
 ---
 
@@ -29,7 +30,7 @@ A publication-grade scientific editorial design system and installable AI Agent 
 | 3-Step Blue (1 → 3) | Sky → Ocean → Deep Navy | `#4BA1D4` → `#0072B2` → `#0F2B4C` |
 | Tertiary (ncRNAs) | Muted Lavender / Plum | `#AE7EB8` |
 | Neutral Baselines | 3-Step Cool Grey | `#DCE2E8` · `#B9C3CE` · `#8A99A8` |
-| Surfaces | Pure White / Warm Cream | `#FFFFFF` (manuscripts) · `#F5F2EB` (W4 carousels) |
+| Surfaces | Pure White / Warm Cream | `#FFFFFF` (manuscripts) · `#F5F2EB` (W4 carousels & W5 videos) |
 | Structural Ink | Deep Charcoal | `#1A1A1A` |
 
 Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templates (with Deuteranopia / Protanopia / Tritanopia / Grayscale simulation) at the [**Nature ColorBrewer**](https://wapsyed.github.io/nature-news-and-views-style/).
@@ -43,13 +44,13 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
   ```bash
   git clone https://github.com/wapsyed/nature-news-and-views-style.git ~/.agents/skills/nature-news-and-views-style
   ```
-- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt with all HEX codes and typography rules baked in.
+- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt for figures, carousels, or animated videos.
 
 ---
 
 ## Repository Contents
 
-- [`SKILL.md`](SKILL.md) — Complete agent skill specification (Workflows 1–4)
+- [`SKILL.md`](SKILL.md) — Complete agent skill specification (Workflows 1–5)
 - [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) — Ready-to-paste Google Gemini Gem instructions with adaptive `grill-me`
 - [`references/`](references/) — 15 curated editorial reference plates
 - [`index.html`](index.html) — Interactive 3-tab Visual Guide, Nature ColorBrewer & Prompt Builder

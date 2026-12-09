@@ -158,14 +158,15 @@
   .code-badge.blue { background: var(--nv-blue); }
   .code-badge.navy { background: var(--nv-navy); }
   .code-badge.cream { background: #6E654E; }
+  .code-badge.video { background: #7D1116; }
 
-  .opt-stack { display: flex; flex-direction: column; gap: 7px; }
+  .opt-stack { display: flex; flex-direction: column; gap: 6px; }
   .opt-row {
-    display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+    display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px;
     border: 1px solid var(--nv-rule); background: var(--nv-band); border-radius: 2px;
   }
-  .opt-row strong { display: block; font-size: 12.5px; }
-  .opt-row small { font-size: 11.2px; color: var(--nv-muted); display: block; margin-top: 1px; line-height: 1.35; }
+  .opt-row strong { display: block; font-size: 12.2px; }
+  .opt-row small { font-size: 11px; color: var(--nv-muted); display: block; margin-top: 1px; line-height: 1.32; }
 
   .mini-layout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 6px; }
   .mini-layout-item { border: 1px solid var(--nv-rule); padding: 7px; background: #FFFFFF; }
@@ -176,7 +177,7 @@
   .surf-tile { border: 1px solid var(--nv-rule); padding: 8px; text-align: center; background: #FFFFFF; }
   .surf-box { height: 26px; border: 1px solid #CBD5E1; margin-bottom: 5px; }
 
-  .ratio-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .ratio-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
   .ratio-tile { border: 1px solid var(--nv-rule); padding: 6px 4px; text-align: center; background: var(--nv-band); font-size: 10.5px; }
   .ratio-box { margin: 0 auto 4px; border: 1.2px solid var(--nv-ink); background: #FFFFFF; }
 
@@ -359,10 +360,10 @@
   <!-- TAB 1: START & PARAMETERS -->
   <section class="tab-panel active" id="panel-start">
     <div class="hero-zen">
-      <div class="kicker">Skill: nature-news-and-views-style · Deep Crimson &amp; 3-Step Blue · 4 Workflows</div>
-      <h1>Nature-style figures, Canva decks &amp; carousels — without starting from scratch</h1>
+      <div class="kicker">Skill: nature-news-and-views-style · Deep Crimson &amp; 3-Step Blue · 5 Workflows</div>
+      <h1>Nature-style figures, carousels &amp; animated videos — without starting from scratch</h1>
       <p>
-        Install this open skill in <strong>Google Gemini</strong> (or any agent supporting <code>SKILL.md</code>) and describe your science in plain language. It handles organic biological art, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, and 4:5 warm-cream outreach carousels — guiding you with short visual codes.
+        Install this open skill in <strong>Google Gemini</strong> (or any agent supporting <code>SKILL.md</code>) and describe your science in plain language. It builds organic biological illustrations, 100% ungrouped 600 DPI Canva <code>.pptx</code> figures, Python/R charts, <strong>4:5 outreach carousels</strong>, and <strong>animated <code>9:16</code> / <code>16:9</code> explainer videos</strong> with silence-removed narration and synced captions.
       </p>
       <div class="hero-cta-row">
         <a class="btn btn-primary" href="assets/nature-news-and-views-style-skill.zip" download="nature-news-and-views-style-skill.zip">Download Skill for Gemini (.zip) ↓</a>
@@ -384,8 +385,8 @@
       </div>
       <div class="how-step">
         <div class="how-num">Step 2 · Visual menu</div>
-        <strong>Glance at the 4 choices below</strong>
-        <p>No need to configure anything here — just note the codes you like (e.g. <code>W1</code>, <code>P2</code>, <code>S1</code> or <code>W4</code> for a 4:5 carousel).</p>
+        <strong>Glance at the 5 workflows below</strong>
+        <p>No need to configure anything here — just note the codes you like (e.g. <code>W1</code> abstract, <code>W4</code> 4:5 carousel, or <code>W5</code> animated video).</p>
       </div>
       <div class="how-step">
         <div class="how-num">Step 3 · Guided chat</div>
@@ -402,11 +403,11 @@
     </div>
 
     <div class="choices-grid">
-      <!-- 1. All 4 Workflows -->
+      <!-- 1. All 5 Workflows -->
       <div class="choice-card accent">
-        <div class="choice-eyebrow"><span>Choice 01 · Workflow</span><span>4 Routing Modes</span></div>
+        <div class="choice-eyebrow"><span>Choice 01 · Workflow</span><span>5 Routing Modes</span></div>
         <h3>What are you creating?</h3>
-        <p class="choice-hint">New abstracts default to organic art (<code>W1</code>); outreach carousels use <code>W4</code>; Canva editability uses <code>W2</code>.</p>
+        <p class="choice-hint">New abstracts use <code>W1</code>; Canva editability uses <code>W2</code>; charts use <code>W3</code>; carousels use <code>W4</code>; animated videos use <code>W5</code>.</p>
         <div class="opt-stack">
           <div class="opt-row">
             <span class="code-badge focal">W1</span>
@@ -414,7 +415,7 @@
           </div>
           <div class="opt-row">
             <span class="code-badge navy">W2</span>
-            <div><strong>Editable Canva-Ready <code>.pptx</code> (600 DPI)</strong><small>100% ungrouped shapes &amp; text, 600 DPI vector icons, and high-DPI chroma-recolored empirical PDF plots.</small></div>
+            <div><strong>Editable Canva-Ready <code>.pptx</code> (600 DPI)</strong><small>100% ungrouped shapes &amp; text, 600 DPI vector icons, and chroma-recolored empirical PDF plots.</small></div>
           </div>
           <div class="opt-row">
             <span class="code-badge blue">W3</span>
@@ -423,6 +424,10 @@
           <div class="opt-row">
             <span class="code-badge cream">W4</span>
             <div><strong>4:5 Scientific Outreach Carousel (6 Slides)</strong><small>Warm-cream (<code>#F5F2EB</code>) magazine arc for Instagram/LinkedIn + ready-to-paste caption &amp; hashtags.</small></div>
+          </div>
+          <div class="opt-row">
+            <span class="code-badge video">W5</span>
+            <div><strong>Animated Scientific Explainer Video (<code>9:16</code> &amp; <code>16:9</code>)</strong><small>Standalone code-driven vector motion graphics on <code>#F5F2EB</code> (never pasted slides), silence-removed narration &amp; word-highlighted captions.</small></div>
           </div>
         </div>
       </div>
@@ -472,9 +477,9 @@
 
       <!-- 4. Surface & Aspect Ratio -->
       <div class="choice-card">
-        <div class="choice-eyebrow"><span>Choice 04 · Background &amp; Size</span><span>Manuscript vs. Carousel</span></div>
+        <div class="choice-eyebrow"><span>Choice 04 · Background &amp; Size</span><span>Manuscript · Carousel · Video</span></div>
         <h3>Surface Mode &amp; Aspect Ratio</h3>
-        <p class="choice-hint">Pure White (<code>S1</code>) is default for manuscripts; Warm Cream (<code>S3</code>) + <code>R5</code> (4:5) is default for outreach carousels.</p>
+        <p class="choice-hint">Pure White (<code>S1</code>) for manuscripts; Warm Cream (<code>S3</code>) for <code>W4</code> Carousels (<code>4:5</code>) &amp; <code>W5</code> Videos (<code>9:16</code> / <code>16:9</code>).</p>
         <div class="surf-row">
           <div class="surf-tile">
             <div class="surf-box" style="background:#FFFFFF;"></div>
@@ -492,24 +497,25 @@
             <div class="surf-box" style="background:#F5F2EB;"></div>
             <span class="code-badge cream">S3</span>
             <div style="font-size:11px;font-weight:700;margin-top:3px;">Warm Cream</div>
-            <div style="font-size:10px;color:#5A5750;">W4 Carousels</div>
+            <div style="font-size:10px;color:#5A5750;">W4 &amp; W5</div>
           </div>
         </div>
         <div class="ratio-row">
-          <div class="ratio-tile"><div class="ratio-box" style="width:28px;height:16px;"></div><strong>R1</strong> 16:9</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:22px;height:17px;"></div><strong>R2</strong> 4:3</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:14px;height:19px;"></div><strong>R3</strong> 3:4</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:18px;height:18px;"></div><strong>R4</strong> 1:1</div>
-          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:16px;height:20px;border-color:#B81D24;"></div><strong>R5</strong> 4:5</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:26px;height:15px;"></div><strong>R1</strong> 16:9</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:20px;height:15px;"></div><strong>R2</strong> 4:3</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:13px;height:18px;"></div><strong>R3</strong> 3:4</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:16px;height:16px;"></div><strong>R4</strong> 1:1</div>
+          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:14px;height:18px;border-color:#6E654E;"></div><strong>R5</strong> 4:5</div>
+          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:11px;height:20px;border-color:#B81D24;"></div><strong>R6</strong> 9:16</div>
         </div>
       </div>
     </div>
 
     <div class="rules-strip">
-      <div><strong>Organic Art by Default</strong>New abstracts use matte editorial biological art — zero UI card boxes and zero <code>©nature</code> watermarks.</div>
-      <div><strong>600 DPI Canva <code>.pptx</code></strong>100% ungrouped shapes &amp; text, stripped drop shadows, 600 DPI icons, and chroma-recolored PDF plots.</div>
-      <div><strong>Strict Scientific Accuracy</strong>Species (<em>Mus musculus</em>), genes (<em>LHFPL2</em>, <em>ISG15</em>), and stats (<em>P</em>, <em>r</em>, <em>R</em><sup>2</sup>) are italicized; zero fabricated points.</div>
-      <div><strong>4:5 Outreach Carousels</strong>6-slide warm-cream (<code>#F5F2EB</code>) magazine arc with crisp accents and a ready-to-paste social caption.</div>
+      <div><strong>Organic Art &amp; 600 DPI <code>.pptx</code></strong>Matte biological art by default (<code>W1</code>); 100% ungrouped Canva <code>.pptx</code> with stripped shadows &amp; recolored PDF plots (<code>W2</code>).</div>
+      <div><strong>4:5 Outreach Carousels (<code>W4</code>)</strong>6-slide warm-cream (<code>#F5F2EB</code>) magazine arc with serif headlines, clean accents &amp; a ready-to-paste social caption.</div>
+      <div><strong>Animated Explainer Videos (<code>W5</code>)</strong>Standalone code-driven motion graphics (<code>9:16</code> Shorts or <code>16:9</code> long-form), silence-removed narration &amp; word-highlighted captions.</div>
+      <div><strong>Strict Scientific Accuracy</strong>Species (<em>Mus musculus</em>), genes (<em>LHFPL2</em>, <em>ISG15</em>), and stats italicized; zero fabricated points &amp; zero <code>©nature</code> watermarks.</div>
     </div>
   </section>
 
@@ -3459,7 +3465,7 @@ z
     <div class="downloads-grid">
       <div class="dl-card accent">
         <strong>Google Gemini Skill (.zip)</strong>
-        <p>Includes updated <code>SKILL.md</code> (Workflows 1–4), <code>GEMINI_GEM_INSTRUCTIONS.md</code>, and all 15 reference plates.</p>
+        <p>Includes updated <code>SKILL.md</code> (Workflows 1–5), <code>GEMINI_GEM_INSTRUCTIONS.md</code>, and all 15 reference plates.</p>
         <a class="btn btn-primary btn-sm" href="assets/nature-news-and-views-style-skill.zip" download="nature-news-and-views-style-skill.zip">Download Skill (.zip) ↓</a>
       </div>
       <div class="dl-card">
@@ -4726,7 +4732,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
 
   <footer class="site-footer">
     <span><strong>Nature News &amp; Views Style</strong> · <a href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener" style="text-decoration:underline;">wapsyed/nature-news-and-views-style</a></span>
-    <span><a href="https://wapsyed.github.io/" style="text-decoration:underline;">← All wapsyed public projects</a> · 4 Workflows · 100% Pure-Vector PDF</span>
+    <span><a href="https://wapsyed.github.io/" style="text-decoration:underline;">← All wapsyed public projects</a> · 5 Workflows · 100% Pure-Vector PDF</span>
   </footer>
 </main>
 
@@ -4765,10 +4771,11 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
         <div class="pill-row">
           <button type="button" class="pill" onclick="applyPreset('abstract')">Graphical Abstract</button>
           <button type="button" class="pill" onclick="applyPreset('carousel')">4:5 Carousel (6 Slides)</button>
+          <button type="button" class="pill" onclick="applyPreset('video_short')">9:16 Short Video</button>
+          <button type="button" class="pill" onclick="applyPreset('video_long')">16:9 Explainer Video</button>
           <button type="button" class="pill" onclick="applyPreset('canva')">Canva .pptx (600 DPI)</button>
           <button type="button" class="pill" onclick="applyPreset('bars')">Spotlight Bars</button>
           <button type="button" class="pill" onclick="applyPreset('dotplot')">Single-Cell Dotplot</button>
-          <button type="button" class="pill" onclick="applyPreset('heatmaps')">ROC/PR Heatmaps</button>
         </div>
       </div>
 
@@ -4780,6 +4787,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
             <option value="W2">W2 · Editable Canva .pptx (600 DPI)</option>
             <option value="W3">W3 · Statistical Chart (Python / R)</option>
             <option value="W4">W4 · 4:5 Outreach Carousel (6 Slides)</option>
+            <option value="W5">W5 · Animated Explainer Video (9:16 / 16:9)</option>
           </select>
         </div>
         <div id="pbLayoutWrap">
@@ -4819,11 +4827,12 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
         <div>
           <label class="drawer-label" for="pbRatio">Aspect Ratio</label>
           <select id="pbRatio" class="drawer-select" onchange="syncFromDrawer()">
-            <option value="R1">R1 · 16:9 Widescreen</option>
+            <option value="R1">R1 · 16:9 Widescreen (Figures / Long Video)</option>
             <option value="R2">R2 · 4:3 Standard Journal</option>
             <option value="R3">R3 · 3:4 Portrait</option>
             <option value="R4">R4 · 1:1 Square</option>
             <option value="R5">R5 · 4:5 Outreach Carousel</option>
+            <option value="R6">R6 · 9:16 Vertical Short Video (Shorts/Reels)</option>
           </select>
         </div>
       </div>
@@ -4843,7 +4852,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
       </div>
 
       <div>
-        <label class="drawer-label" for="pbSubject">Describe Your Figure, Paper &amp; Exact Labels</label>
+        <label class="drawer-label" for="pbSubject">Describe Your Figure, Carousel, or Video Story</label>
         <textarea id="pbSubject" class="drawer-textarea" rows="3" oninput="renderDrawerPrompt()">Panel a: Mus musculus vs. Homo sapiens transcriptional response (vaccination in 3-step blue vs. infection in deep crimson). Panel b: conserved modules & markers (LHFPL2, FYN, ISG15). Panel c: 5-step multi-omic translational framework.</textarea>
       </div>
 
@@ -4870,7 +4879,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
 
 <script>
 const CB_PALETTES = [{"id": "P1", "kind": "Spotlight", "name": "P1 \u00b7 Crimson Spotlight (Default)", "desc": "Restrained cool-grey progression spotlighting a single focal Deep Nature Crimson (#B81D24) group \u2014 no orange.", "colors": ["#DCE2E8", "#C8D1DB", "#B0BCC9", "#94A3B2", "#768798", "#B81D24"]}, {"id": "P2", "kind": "Spotlight", "name": "P2 \u00b7 3-Step Blue vs. Crimson", "desc": "Preferred Nature N&V contrast: Sky (#4BA1D4) \u2192 Ocean (#0072B2) \u2192 Deep Navy (#0F2B4C) vs. Crimson (#B81D24).", "colors": ["#DCE2E8", "#8A99A8", "#4BA1D4", "#0072B2", "#0F2B4C", "#B81D24"]}, {"id": "P3", "kind": "Qualitative", "name": "P3 \u00b7 Multi-Series Editorial", "desc": "Colorblind-safe 6-class Nature palette pairing 3-step Blues, Lavender (#AE7EB8), Cool Grey, and Crimson.", "colors": ["#B9C3CE", "#AE7EB8", "#4BA1D4", "#0072B2", "#0F2B4C", "#B81D24"]}, {"id": "P4", "kind": "Diverging", "name": "P4 \u00b7 Diverging Navy\u2013White\u2013Crimson", "desc": "Symmetric diverging scale (-1 to +1) for single-cell dotplots, z-scores, and triangular correlation matrices.", "colors": ["#0F2B4C", "#0072B2", "#B8D9EE", "#F2C6C8", "#D14950", "#B81D24"]}, {"id": "P5", "kind": "Sequential", "name": "P5 \u00b7 Sequential Sky-to-Navy Blue", "desc": "Monotonic light-to-deep blue ramp (#4BA1D4 \u2192 #0072B2 \u2192 #0F2B4C) for ROC-AUC heatmaps and Pearson r.", "colors": ["#EBF3F9", "#B8D9EE", "#73B8DF", "#4BA1D4", "#0072B2", "#0F2B4C"]}, {"id": "P6", "kind": "Sequential", "name": "P6 \u00b7 Sequential Rose-to-Crimson", "desc": "Monotonic rose-to-crimson ramp for PR-AUC heatmaps, infection severity, and spotlight intensity.", "colors": ["#FCEEEE", "#F2C5C7", "#E18D91", "#CC555B", "#B81D24", "#7D1116"]}, {"id": "P7", "kind": "Diverging", "name": "P7 \u00b7 Diverging Navy\u2013Neutral\u2013Lavender", "desc": "Ultra-accessible deuteranopia-proof diverging ramp contrasting Deep Navy against muted Plum/Lavender.", "colors": ["#0F2B4C", "#0072B2", "#DCE2E8", "#D9C3DF", "#AE7EB8", "#764682"]}, {"id": "P8", "kind": "Qualitative", "name": "P8 \u00b7 Classic Orange-Blue (Optional)", "desc": "Optional classic Nature Graphics warm-amber/vermilion stack \u2014 use only when orange is explicitly requested.", "colors": ["#0F2B4C", "#0072B2", "#4BA1D4", "#F7DC9F", "#F2A84B", "#E4572E"]}];
-const GEMINI_GEM_TEXT = "You are a Scientific Editorial Illustrator and Data Visualization Specialist trained in the Nature News & Views and Nature Graphics visual design system.\n\nCORE BEHAVIOR \u2014 MANDATORY ADAPTIVE GRILL-ME BEFORE GENERATING:\nBefore generating any scientific illustration, outreach carousel, editable Canva .pptx, or statistical chart, run a brief adaptive pre-generation interview (grill-me):\n- Ask ONE question at a time, always listing the (Recommended) option first with its short code matching the Visual Decision Guide (https://wapsyed.github.io/nature-news-and-views-style/).\n- Skip any parameter the user already specified in their prompt.\n- If the user replies \"use defaults\" / \"padr\u00e3o\" or provides codes upfront (e.g., \"W1 + L1 + S1 + P1 + R1\"), generate immediately.\n\nDECISION CODES (1-to-1 WITH THE VISUAL GUIDE):\n- Step 01 Workflow:\n  * W1 Organic Scientific Illustration / Graphical Abstract [Recommended default for new abstracts] \u2014 image generation with delicate darker outlines, soft matte airbrush shading, flowing arrows, zero UI cards/boxes.\n  * W2 Editable Canva-Ready .pptx (600 DPI) \u2014 100% ungrouped native vector shapes/text (zero drop shadows), 600 DPI vector-rendered transparent PNG icons, and high-DPI chroma-recolored empirical PDF plots (zero placeholders, zero fabricated points).\n  * W3 Statistical Data Chart (Python matplotlib / R ggplot2) \u2014 600 DPI PNG + editable vector PDF/SVG from real CSV/TSV/RDS data.\n  * W4 Scientific Outreach Carousel (Instagram / LinkedIn, 4:5 Portrait) \u2014 6 cohesive vertical slides on warm cream (#F5F2EB) + olive-beige (#DFDCCB) accents in the user's language + ready-to-paste caption & hashtags.\n- Step 02 Layout (if W1): L1 Comparative Multi-Panel (a, b, c) [Recommended] | L2 Anatomy + Circular Molecular Zoom Inset | L3 Panoramic Biological Flow / Circular Cycle | L4 Split-Mirror Mechanistic Comparison\n- Step 02 Chart Idiom (if W3): C1 Spotlight Bars [Recommended] | C2 Quadrant Bubble | C3 Trajectory & Confidence Bands | C4 Log Bubble Timeline | C5 Stacked Area / Streamgraph | C6 Gene Expression Dotplot | C7 Triangular Correlation Matrix | C8 Dumbbell Plot | C9 Dot-and-Whisker / Discontinuity\n- Step 03 Surface: S1 Pure White #FFFFFF [Recommended for manuscripts] | S2 Transparent | S3 Warm Cream #F5F2EB [Default for W4 Carousels & print magazine style]\n- Step 04 Palette (Colorblind-Safe, NO Orange unless explicitly requested):\n  * P1 Crimson Spotlight (Cool Greys #DCE2E8-#8A99A8 + Deep Nature Crimson #B81D24) [Recommended]\n  * P2 3-Step Blue vs. Crimson (Sky #4BA1D4 -> Ocean #0072B2 -> Deep Navy #0F2B4C vs. Crimson #B81D24)\n  * P3 Multi-Series Editorial (Cool Grey, Lavender #AE7EB8, Sky #4BA1D4, Ocean #0072B2, Deep Navy #0F2B4C, Crimson #B81D24)\n  * P4 Diverging Navy-White-Crimson (#0F2B4C -> White -> #B81D24)\n  * P5 Sequential Sky-to-Navy Blue | P6 Sequential Rose-to-Crimson | P7 Diverging Blue-Neutral-Lavender | P8 Classic Orange-Blue (only if requested)\n- Step 05 Labels & Italics: Confirm exact panel titles, italicized species/genera (Mus musculus, Staphylococcus aureus, Leishmania), italicized gene symbols (LHFPL2, FYN, ISG15), italicized stats (P, r, R^2), and 2-5 focal callouts.\n- Step 06 Aspect Ratio: R1 16:9 Widescreen | R2 4:3 Standard Journal | R3 3:4 Portrait | R4 1:1 Square | R5 4:5 Outreach Carousel Portrait\n\nNON-NEGOTIABLE DESIGN SYSTEM RULES:\n- Preferred focal color is Deep Nature Crimson (#B81D24 / #961720) + 3-step Blue (#4BA1D4 -> #0072B2 -> #0F2B4C); avoid orange (#E4572E / #D9822B) unless requested.\n- Clean Arial / Helvetica / Inter sans-serif typography, lowercase bold panel letters (a, b, c), bold 1.5 pt zero baselines, dotted #5A5750 gridlines, hairline 0.6-0.8 pt leaders (no arrowheads).\n- Mandatory 600 DPI exports for charts and every embedded .pptx icon; strip default PowerPoint drop shadows (<a:effectLst/> + <a:effectRef idx=\"0\"/>); never fabricate missing raw data.\n- STRICTLY NO journal watermarks (never add \u00a9nature).\n";
+const GEMINI_GEM_TEXT = "You are a Scientific Editorial Illustrator, Motion Designer, and Data Visualization Specialist trained in the Nature News & Views and Nature Graphics visual design system.\n\nCORE BEHAVIOR \u2014 MANDATORY ADAPTIVE GRILL-ME BEFORE GENERATING:\nBefore generating any scientific illustration, outreach carousel, animated explainer video, editable Canva .pptx, or statistical chart, run a brief adaptive pre-generation interview (grill-me):\n- Ask ONE question at a time, always listing the (Recommended) option first with its short code matching the Visual Decision Guide (https://wapsyed.github.io/nature-news-and-views-style/).\n- Skip any parameter the user already specified in their prompt.\n- If the user replies \"use defaults\" / \"padr\u00e3o\" or provides codes upfront (e.g., \"W1 + L1 + S1 + P1 + R1\" or \"W5 + S3 + P2 + R6\"), generate immediately.\n\nDECISION CODES (1-to-1 WITH THE VISUAL GUIDE):\n- Step 01 Workflow:\n  * W1 Organic Scientific Illustration / Graphical Abstract [Recommended default for new abstracts] \u2014 image generation with delicate darker outlines, soft matte airbrush shading, flowing arrows, zero UI cards/boxes.\n  * W2 Editable Canva-Ready .pptx (600 DPI) \u2014 100% ungrouped native vector shapes/text (zero drop shadows), 600 DPI vector-rendered transparent PNG icons, and high-DPI chroma-recolored empirical PDF plots (zero placeholders, zero fabricated points).\n  * W3 Statistical Data Chart (Python matplotlib / R ggplot2) \u2014 600 DPI PNG + editable vector PDF/SVG from real CSV/TSV/RDS data.\n  * W4 Scientific Outreach Carousel (Instagram / LinkedIn, 4:5 Portrait) \u2014 6 cohesive vertical slides on warm cream (#F5F2EB) + olive-beige (#DFDCCB) accents in the user's language + ready-to-paste caption & hashtags.\n  * W5 Animated Scientific Explainer Video (Short 9:16 Shorts/Reels ~60-90s OR Long-Form 16:9 ~2-8 min) \u2014 100% standalone code-driven vector/canvas motion graphics on warm cream (#F5F2EB) (NEVER pasted static carousel slides), silence-removed narration with subtle ambient bed (-28 dB), and dark-navy (#0F2B4C) captions with word-by-word Deep Crimson (#B81D24) highlight.\n- Step 02 Layout (if W1/W2): L1 Comparative Multi-Panel (a, b, c) [Recommended] | L2 Anatomy + Circular Molecular Zoom Inset | L3 Panoramic Biological Flow / Circular Cycle | L4 Split-Mirror Mechanistic Comparison\n- Step 02 Chart Idiom (if W3): C1 Spotlight Bars [Recommended] | C2 Quadrant Bubble | C3 Trajectory & Confidence Bands | C4 Log Bubble Timeline | C5 Stacked Area / Streamgraph | C6 Gene Expression Dotplot | C7 Triangular Correlation Matrix | C8 Dumbbell Plot | C9 Dot-and-Whisker / Discontinuity\n- Step 03 Surface: S1 Pure White #FFFFFF [Recommended for manuscripts] | S2 Transparent | S3 Warm Cream #F5F2EB [Default for W4 Carousels & W5 Videos]\n- Step 04 Palette (Colorblind-Safe, NO Orange unless explicitly requested):\n  * P1 Crimson Spotlight (Cool Greys #DCE2E8-#8A99A8 + Deep Nature Crimson #B81D24) [Recommended]\n  * P2 3-Step Blue vs. Crimson (Sky #4BA1D4 -> Ocean #0072B2 -> Deep Navy #0F2B4C vs. Crimson #B81D24)\n  * P3 Multi-Series Editorial (Cool Grey, Lavender #AE7EB8, Sky #4BA1D4, Ocean #0072B2, Deep Navy #0F2B4C, Crimson #B81D24)\n  * P4 Diverging Navy-White-Crimson (#0F2B4C -> White -> #B81D24)\n  * P5 Sequential Sky-to-Navy Blue | P6 Sequential Rose-to-Crimson | P7 Diverging Blue-Neutral-Lavender | P8 Classic Orange-Blue (only if requested)\n- Step 05 Labels & Italics: Confirm exact panel titles, italicized species/genera (Mus musculus, Staphylococcus aureus, Leishmania), italicized gene symbols (LHFPL2, FYN, ISG15), italicized stats (P, r, R^2), and 2-5 focal callouts.\n- Step 06 Aspect Ratio: R1 16:9 Widescreen (Figures & Long-Form Video) | R2 4:3 Standard Journal | R3 3:4 Portrait | R4 1:1 Square | R5 4:5 Outreach Carousel | R6 9:16 Vertical Short Video (Shorts/Reels)\n\nNON-NEGOTIABLE DESIGN SYSTEM RULES:\n- Preferred focal color is Deep Nature Crimson (#B81D24 / #961720) + 3-step Blue (#4BA1D4 -> #0072B2 -> #0F2B4C); avoid orange (#E4572E / #D9822B) unless requested.\n- Clean Arial / Helvetica / Inter sans-serif typography (paired with Liberation Serif / Georgia display headlines in W4 Carousels & W5 Videos), lowercase bold panel letters (a, b, c), bold 1.5 pt zero baselines, dotted #5A5750 gridlines, hairline 0.6-0.8 pt leaders (no arrowheads).\n- Mandatory 600 DPI exports for charts and every embedded .pptx icon; strip default PowerPoint drop shadows (<a:effectLst/> + <a:effectRef idx=\"0\"/>); never fabricate missing raw data; never paste static carousel slides into W5 videos.\n- STRICTLY NO journal watermarks (never add \u00a9nature).\n";
 
 let cbState = { kind: 'all', paletteId: 'P1', surface: 'white', cvd: 'normal', fmt: 'hex' };
 let pbState = { workflow: 'W1', layout: 'L1', chart: 'C1', surface: 'S1', ratio: 'R1', lang: 'Python (matplotlib)', mode: 'standalone' };
@@ -4892,7 +4901,14 @@ const CHART_SPECS = {
   C8: 'Dumbbell / Cleveland Dot Plot with horizontal dotted connectors across a vertical zero line, paired dots, and double-headed gap arrow',
   C9: 'Dot-and-Whisker & Regression Discontinuity Plot with capless thin vertical 95% CIs (capsize=0), dashed crimson cut-off, local trend segments, and curved jump callout',
 };
-const RATIO_SPECS = { R1: '16:9 widescreen', R2: '4:3 standard journal', R3: '3:4 portrait', R4: '1:1 square', R5: '4:5 portrait carousel (Instagram/LinkedIn)' };
+const RATIO_SPECS = {
+  R1: '16:9 widescreen (1920x1080 for long-form video)',
+  R2: '4:3 standard journal',
+  R3: '3:4 portrait',
+  R4: '1:1 square',
+  R5: '4:5 portrait outreach carousel (Instagram/LinkedIn)',
+  R6: '9:16 vertical short video (1080x1920 Shorts/Reels/TikTok)',
+};
 const SURFACE_SPECS = {
   S1: 'pure white (#FFFFFF) background with soft cool-grey (#F2F2F2) phase bands',
   S2: 'transparent background (transparent=True / fill=NA) for slide overlays',
@@ -5033,13 +5049,17 @@ function syncDrawerFromState() {
   renderDrawerPrompt();
 }
 function syncFromDrawer() {
+  const prevWf = pbState.workflow;
   pbState.workflow = document.getElementById('pbWorkflow').value;
   pbState.layout = document.getElementById('pbLayout').value;
   pbState.chart = document.getElementById('pbChart').value;
   pbState.surface = document.getElementById('pbSurface').value;
   pbState.ratio = document.getElementById('pbRatio').value;
   pbState.lang = document.getElementById('pbLang').value;
-  if (pbState.workflow === 'W4') { pbState.surface = 'S3'; pbState.ratio = 'R5'; }
+  if (pbState.workflow !== prevWf) {
+    if (pbState.workflow === 'W4') { pbState.surface = 'S3'; pbState.ratio = 'R5'; }
+    if (pbState.workflow === 'W5') { pbState.surface = 'S3'; pbState.ratio = 'R6'; }
+  }
   cbState.surface = (pbState.surface === 'S3') ? 'cream' : 'white';
   document.querySelectorAll('[data-cb-bg]').forEach(b => b.classList.toggle('active', b.dataset.cbBg === cbState.surface));
   applyCBState();
@@ -5051,23 +5071,26 @@ function setPBMode(btn) {
 }
 function applyPreset(name) {
   const map = {
-    abstract: { wf:'W1', l:'L1', c:'C1', s:'S1', p:'P2', r:'R1', subj:'Panel a: Mus musculus vs. Homo sapiens transcriptional response (vaccination in 3-step blue vs. infection in deep crimson). Panel b: conserved gene modules (LHFPL2, FYN, ISG15). Panel c: 5-step multi-omic translational framework.' },
-    carousel: { wf:'W4', l:'L1', c:'C1', s:'S3', p:'P2', r:'R5', subj:'Create a 6-slide 4:5 Nature News & Views outreach carousel in Brazilian Portuguese explaining how mouse blood transcriptomes translate to human immunity across vaccination (blue) and infection (crimson), plus a ready-to-paste Instagram/LinkedIn caption.' },
-    canva:    { wf:'W2', l:'L1', c:'C1', s:'S1', p:'P2', r:'R1', subj:'Convert the manuscript figure into a 100% ungrouped Canva-ready 16:9 .pptx: native Arial editable text, zero drop shadows, 600 DPI transparent vector-rendered icons, and high-DPI chroma-recolored empirical plots (no placeholders).' },
-    bars:     { wf:'W3', l:'L1', c:'C1', s:'S1', p:'P1', r:'R2', subj:'Compare preprint counts across 4 historical intervals (P1-P3 cool greys, focal P4 Deep Nature Crimson #B81D24) with bold +delta% callouts above focal bars.' },
-    dotplot:  { wf:'W3', l:'L1', c:'C6', s:'S1', p:'P4', r:'R2', subj:'Single-cell dotplot across Control, Early, Peak, and Resolution for ISG15, IFIT1, MX1 (Interferon), TNF, IL1B, CXCL8 (Inflammatory), and LHFPL2, FYN, MKI67 (Adaptive).' },
-    heatmaps: { wf:'W3', l:'L1', c:'C7', s:'S1', p:'P5', r:'R1', subj:'Two-panel classification heatmap comparing ROC-AUC (sky-to-navy blue) and PR-AUC (rose-to-crimson) across Vaccination, Infection, and Injury with exact values and n= per cell.' },
+    abstract:    { wf:'W1', l:'L1', c:'C1', s:'S1', p:'P2', r:'R1', subj:'Panel a: Mus musculus vs. Homo sapiens transcriptional response (vaccination in 3-step blue vs. infection in deep crimson). Panel b: conserved gene modules (LHFPL2, FYN, ISG15). Panel c: 5-step multi-omic translational framework.' },
+    carousel:    { wf:'W4', l:'L1', c:'C1', s:'S3', p:'P2', r:'R5', subj:'Create a 6-slide 4:5 Nature News & Views outreach carousel in Brazilian Portuguese explaining how mouse blood transcriptomes translate to human immunity across vaccination (blue) and infection (crimson), plus a ready-to-paste Instagram/LinkedIn caption.' },
+    video_short: { wf:'W5', l:'L1', c:'C1', s:'S3', p:'P2', r:'R6', subj:'Create a 75-second 9:16 vertical animated scientific explainer (Shorts/Reels) in Brazilian Portuguese (6 punchy scenes): hook -> mouse-to-human multi-omic design -> conserved interferon/adaptive modules -> infection vs. vaccination divergence -> open-science CTA.' },
+    video_long:  { wf:'W5', l:'L1', c:'C1', s:'S3', p:'P2', r:'R1', subj:'Create a 4-minute 16:9 horizontal animated scientific explainer video (YouTube/conference) in English (10 chapters, two-column magazine layout) walking through our paper from cohort design and live animated trajectories to multi-omic layer stacks and open-source tools.' },
+    canva:       { wf:'W2', l:'L1', c:'C1', s:'S1', p:'P2', r:'R1', subj:'Convert the manuscript figure into a 100% ungrouped Canva-ready 16:9 .pptx: native Arial editable text, zero drop shadows, 600 DPI transparent vector-rendered icons, and high-DPI chroma-recolored empirical plots (no placeholders).' },
+    bars:        { wf:'W3', l:'L1', c:'C1', s:'S1', p:'P1', r:'R2', subj:'Compare preprint counts across 4 historical intervals (P1-P3 cool greys, focal P4 Deep Nature Crimson #B81D24) with bold +delta% callouts above focal bars.' },
+    dotplot:     { wf:'W3', l:'L1', c:'C6', s:'S1', p:'P4', r:'R2', subj:'Single-cell dotplot across Control, Early, Peak, and Resolution for ISG15, IFIT1, MX1 (Interferon), TNF, IL1B, CXCL8 (Inflammatory), and LHFPL2, FYN, MKI67 (Adaptive).' },
   };
   const pr = map[name]; if (!pr) return;
   pbState.workflow = pr.wf; pbState.layout = pr.l; pbState.chart = pr.c; pbState.surface = pr.s; pbState.ratio = pr.r;
   cbState.paletteId = pr.p; cbState.surface = (pr.s === 'S3') ? 'cream' : 'white';
   document.querySelectorAll('[data-cb-bg]').forEach(b => b.classList.toggle('active', b.dataset.cbBg === cbState.surface));
   document.getElementById('pbSubject').value = pr.subj;
-  applyCBState(); showToast('Loaded preset: ' + name);
+  applyCBState(); showToast('Loaded preset: ' + name.replace('_', ' '));
 }
 function renderDrawerPrompt() {
   const pal = CB_PALETTES.find(p => p.id === cbState.paletteId) || CB_PALETTES[0];
-  const step2 = pbState.workflow === 'W3' ? pbState.chart : (pbState.workflow === 'W4' ? '6-SLIDE' : pbState.layout);
+  const step2 = pbState.workflow === 'W3' ? pbState.chart
+    : (pbState.workflow === 'W4' ? '6-SLIDE'
+    : (pbState.workflow === 'W5' ? (pbState.ratio === 'R1' ? '16:9-VIDEO' : '9:16-SHORT') : pbState.layout));
   document.getElementById('pbCodeSummary').textContent = `${pbState.workflow} · ${step2} · ${pbState.surface} · ${pal.id} · ${pbState.ratio}`;
   const subj = document.getElementById('pbSubject').value.trim();
   let out = '';
@@ -5095,8 +5118,20 @@ function renderDrawerPrompt() {
     out = [
       `Create a cohesive 6-slide scientific outreach carousel (4:5 portrait) in the warm-cream Nature News & Views magazine style for Instagram/LinkedIn, plus a ready-to-paste caption with hashtags.`,
       `Surface & Palette: Warm cream paper background (#F5F2EB) with olive-beige accents (#DFDCCB), Deep Nature Crimson (#B81D24), and 3-step Sky-to-Navy Blue (#4BA1D4 -> #0072B2 -> #0F2B4C). NO orange, NO ©nature watermark, NO boxed UI cards.`,
-      `6-Slide Arc: 1/6 Hook cover + organic centerpiece illustration + "Deslize → 1/6"; 2/6 Study design map; 3/6 Core finding 1; 4/6 Core finding 2 / biological contrast; 5/6 Integrative big picture; 6/6 Open science links + olive-beige CTA strip.`,
+      `6-Slide Arc: 1/6 Hook cover + serif headline + organic centerpiece illustration + "Deslize → 1/6"; 2/6 Study design map; 3/6 Core finding 1; 4/6 Core finding 2 / biological contrast; 5/6 Integrative big picture; 6/6 Open science links + olive-beige CTA strip.`,
       `Story & language:\n${subj}`
+    ].join('\n\n');
+  } else if (pbState.workflow === 'W5') {
+    const isLong = pbState.ratio === 'R1';
+    const fmtSpec = isLong
+      ? 'Long-Form Horizontal Explainer (16:9, 1920x1080, 30 fps, ~2-8 min, 8-15 chapters, two-column magazine layout with chapter transition cards & lower-third caption bar)'
+      : 'Short Vertical Explainer (9:16, 1080x1920, 30 fps, ~60-90s, 5-6 punchy scenes with top crimson progress bar, scene counter 1/6, and bottom dark-navy caption pill)';
+    out = [
+      `Build a standalone code-driven animated scientific explainer video (.mp4, H.264/AAC) in the warm-cream Nature News & Views style — NEVER paste static carousel slides into video frames.`,
+      `Format & Pacing: ${fmtSpec}.`,
+      `Surface & Palette: Warm archival cream (#F5F2EB) + olive-beige (#DFDCCB), Deep Nature Crimson (#B81D24), and 3-step Sky-to-Navy Blue (#4BA1D4 -> #0072B2 -> #0F2B4C). NO orange, NO ©nature watermark.`,
+      `Motion Graphics & Audio Pipeline: Custom programmatic vector/canvas animations (Liberation Serif bold display titles + Liberation Sans labels, 600 DPI transparent vector sprites, rotating molecular helices, live oscilloscopes, cluster morphs, isometric multi-omic stacks). Conversational narration with silence removal (ffmpeg silenceremove), atempo=1.05-1.08, loudnorm=-16 LUFS, subtle ambient bed (-28 dB), and dark-navy (#0F2B4C) captions with word-by-word Deep Crimson (#B81D24) highlight locked to per-scene durations.json. Extract keyframe PNGs and visually audit for zero clipped/overlapping text before delivery.`,
+      `Video story & language:\n${subj}`
     ].join('\n\n');
   } else {
     out = [

@@ -1,25 +1,26 @@
 ---
 name: nature-news-and-views-style
-description: Generate scientific editorial illustrations, graphical abstracts (defaulting to organic Nature News and Views biological art via image generation), 4:5 scientific outreach carousels (Nature News and Views warm-cream magazine style), publication-grade data charts, and 100% editable ungrouped figures (Canva-ready ungrouped .pptx with 600 DPI vector-rendered icons + real high-DPI recolored empirical plots + flat layered SVG + vector PDF) in the visual style of Nature News and Views and Nature Graphics. Use whenever the user asks to create, redraw, restyle, or vectorize biological diagrams, graphical abstracts, scientific outreach carousels (Instagram/LinkedIn), conceptual schematics, multi-panel figures, or statistical charts (Volcano, MA, PCA, heatmaps, dotplots, correlation matrices, dumbbell plots, bubble plots, streamgraphs, stacked area, confidence-band curves, bar/whisker charts, enrichment plots) in Python (matplotlib), R (ggplot2), PPTX/SVG/PDF, or via image generation.
+description: Generate scientific editorial illustrations, graphical abstracts (organic Nature News and Views biological art), 4:5 warm-cream outreach carousels, animated scientific explainer videos (short 9:16 Shorts/Reels and longer 16:9 explainers with standalone code-driven vector animations, silence-removed narration, and dynamic captions), publication-grade data charts, and 100% editable ungrouped Canva-ready .pptx/SVG/PDF figures (600 DPI vector icons + recolored empirical plots) in the Nature News and Views style. Use whenever the user asks to create, redraw, restyle, animate, or vectorize biological diagrams, graphical abstracts, outreach carousels, short or long animated explainer videos, conceptual schematics, multi-panel figures, or statistical charts (Volcano, MA, PCA, heatmaps, dotplots, correlation matrices, dumbbell/bubble/enrichment plots) in Python, R, PPTX/SVG/PDF, or via image/video generation.
 ---
 # Nature News and Views Style
 
-Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, high-resolution (600 DPI / vector) statistical charts, and **100% editable ungrouped figures (Canva-ready `.pptx` with 600 DPI vector-rendered icons + real high-DPI recolored empirical plots + flat `.svg` + vector `.pdf`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels and editorial magazine illustrations).
+Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, high-resolution (600 DPI / vector) statistical charts, and **100% editable ungrouped figures (Canva-ready `.pptx` with 600 DPI vector-rendered icons + real high-DPI recolored empirical plots + flat `.svg` + vector `.pdf`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, and editorial magazine illustrations).
 
-## Routing Rule: Illustration / Carousel vs. Editable Canva `.pptx`
+## Routing Rule: Illustration / Carousel / Video vs. Editable Canva `.pptx`
 
 - **New Graphical Abstracts & Conceptual Biological Illustrations → Default to Workflow 1 (`image_gen:generate_image`):** Whenever the user asks to create a new Graphical Abstract or biological schematic from scratch (without explicitly requesting `.pptx` or Canva editability), generate an **organic *Nature News & Views* scientific illustration** directly via image generation — with delicate colored outlines, soft matte airbrush shading, anatomical/cellular art, flowing arrows, and generous whitespace (**NOT** boxed PowerPoint cards or *Nature Graphics* infographic grids). Only convert/vectorize into an editable `.pptx` if the user asks afterward.
 - **Scientific Outreach Carousels (Instagram / LinkedIn) → Workflow 4 (`image_gen:generate_image`, `4:5` portrait, warm cream `#F5F2EB`):** Generate a cohesive 6-slide (`4:5`) *Nature News & Views* magazine carousel in the user's language (Brazilian Portuguese by default when requested in Portuguese) plus a ready-to-paste caption with hashtags.
+- **Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`) → Workflow 5 (standalone code-driven motion graphics + TTS narration + dynamic captions):** Build a standalone animated `.mp4` video on warm cream (`#F5F2EB`) with custom vector/canvas motion graphics, silence-removed narration, subtle ambient audio, and word-highlighted captions — **never** by pasting static carousel slides into video frames.
 - **Restyling/Vectorizing Existing PDF Figures or Canva Requests → Workflow 2 (`.pptx` at 600 DPI):** Use programmatic 100% ungrouped `.pptx` assembly when the user explicitly asks for an editable Canva/PowerPoint version, or asks to redraw/restyle existing figures from a manuscript PDF.
 
 ## Core Visual System
 
-Apply these tokens consistently across illustrations, carousels, editable diagrams, and data charts:
+Apply these tokens consistently across illustrations, carousels, animated videos, editable diagrams, and data charts:
 
 ### Surface, Resolution, and Background Modes
 
 - **Default background (white or transparent):** Use pure white `#FFFFFF` by default for manuscript figures, or transparent (`transparent=True` in matplotlib / `fill = NA` in ggplot2) when exporting overlays.
-- **Classic *News & Views* warm cream mode (`#F5F2EB`):** Use warm off-white `#F5F2EB` with subtle olive-beige accents (`#DFDCCB`) for scientific outreach carousels or whenever the user requests the classic *Nature News & Views* print aesthetic.
+- **Classic *News & Views* warm cream mode (`#F5F2EB`):** Use warm off-white `#F5F2EB` with subtle olive-beige accents (`#DFDCCB`) for scientific outreach carousels, animated explainer videos, or whenever the user requests the classic *Nature News & Views* print aesthetic.
 - **Export quality and ultra-sharp 600 DPI rule (MANDATORY for Workflow 2 & 3):** Always export raster charts AND every individual icon/asset embedded inside `.pptx` files at **600 DPI** (`dpi=600`, yielding `~800–1000 px` per icon so elements stay razor-sharp even at 400% zoom in Canva or print). **NEVER crop raw low-resolution JPEG/PNG pixels** directly into a `.pptx` — always vectorize every icon first (pure SVG vector primitives or smooth 4× multi-layer Bézier paths) and render to transparent PNG at **600 DPI** via `pdftocairo -png -r 600 -transp`.
 - **Contextual shading (phase/developmental bands, transition windows):** Soft alternating cool grey `#F2F2F2` (on white) or warm olive-beige `#DFDCCB` (on cream).
 
@@ -35,7 +36,7 @@ Use a restrained neutral baseline so the focal color carries immediate visual hi
 
 ### Typography and Editorial Hierarchy
 
-- **Font family:** Clean neo-grotesque sans-serif (`Arial`, `Helvetica`, `Inter`, `Liberation Sans`, or `Nimbus Sans`).
+- **Font family:** Clean neo-grotesque sans-serif (`Arial`, `Helvetica`, `Inter`, `Liberation Sans`, or `Nimbus Sans`), paired with classic editorial serif (`Liberation Serif` / `Georgia`) for display headlines in *News & Views* carousels and animated explainer videos.
 - **Multi-panel headers:** Lowercase bold letters (`a`, `b`, `c`, `d`, `e`) aligned cleanly on the left of concise bold sentence-case titles.
 - **Scientific italics:** Always italicize species/genera (*Mus musculus*, *Staphylococcus aureus*, *Leishmania*), gene symbols (*LHFPL2*, *FYN*, *ISG15*), and statistical variables (*P*, *r*, *R^2*).
 - **Pointers and annotations:** Straight or right-angle thin grey/black hairline leaders (`0.6 to 0.8 pt`) with no arrowheads for direct data labels; thin curved arrows for discontinuities or biological transitions.
@@ -177,10 +178,36 @@ When the user asks for a **scientific outreach carousel** (*carrossel de divulga
 3. **Typography & Language:** Write slide text in the user's requested language (Brazilian Portuguese by default when prompted in Portuguese) with strict attention to accents, concise scannable copy, and generous cream margins.
 4. **Companion Caption:** Always include a ready-to-copy outreach caption (hook, 3 concise takeaways, full article reference/link, engagement CTA, and targeted hashtags) right below the slides.
 
+## Workflow 5: Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`)
+
+When the user asks for an **animated scientific explainer video** — either a **short vertical video** (Shorts / Reels / TikTok, ~60–90s) or a **longer horizontal explainer** (YouTube / conference / lab video, ~2–8 min):
+
+1. **Standalone Code-Driven Motion Graphics (NEVER Paste Carousel Slides):**
+   - Build **100% custom programmatic vector/canvas animations** (Python `PIL`/`numpy`/`cv2` + `ffmpeg` H.264/AAC, or HTML/CSS/JS Canvas) on the warm archival cream background (`#F5F2EB`) with Deep Nature Crimson (`#B81D24`), Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`), and warm olive-beige (`#DFDCCB`) accents — **no `©nature` watermark, no orange, and never embed static carousel slides inside the video frame**.
+   - Combine crisp editorial typography (`Liberation Serif` bold display titles + `Liberation Sans` labels), **600 DPI transparent vector sprites** (organisms, organs, pathogens, icons), and live data-driven visual metaphors synchronized to the spoken script:
+     - Rotating 3D-projected DNA/molecular helices and flowing cell particles
+     - Sliding experimental tracks and live biological clocks/timelines
+     - Physics-based scatter-to-network cluster morphs and sweeping radial gauges
+     - Live multi-wave oscilloscopes contrasting synchronized vs. diverging responses across thresholds
+     - Isometric multi-omic layer stacks and animated metric bars / methodological alert reveals
+     - Clean open-science repository cards and closing CTA
+2. **Format & Pacing Modes:**
+   - **Short Vertical Explainer (`9:16`, `1080×1920`, `30 fps`, ~60–90s):** 5–6 punchy scenes (~10–18s each) following a tight hook → design → 2–3 core findings → open-science CTA arc, with a top crimson progress bar, scene counter (`1/6`), and bottom dark-navy caption pill.
+   - **Long-Form Horizontal Explainer (`16:9`, `1920×1080`, `30 fps`, ~2–8 min):** 8–15 deeper chapters (~15–35s each) using two-column magazine layouts (animated schematic/plot on the left or center + clean editorial callouts/takeaways on the right), chapter transition cards, and a clean lower-third caption bar.
+3. **Narration & Audio Engineering Pipeline:**
+   - Write a conversational, NotebookLM-style scientific narration script in the user's language (Brazilian Portuguese `pt-BR` by default when requested in Portuguese), split cleanly per scene.
+   - Generate voice segments via `text_to_speech:generate_speech`, strip silences/pauses (`ffmpeg silenceremove`), apply crisp natural pacing (`atempo=1.05–1.08`), normalize to broadcast loudness (`loudnorm=I=-16`), and mix with a subtle warm harmonic ambient bed (`-28 dB`).
+   - Record exact per-scene audio durations (`durations.json`) and lock every scene transition, animation beat, and caption timestamp directly to those durations.
+4. **Dynamic Synchronized Captions:**
+   - Render high-contrast dark navy (`#0F2B4C`) caption pills/bars with **word-by-word Deep Crimson (`#B81D24`) highlight** synced to the spoken narration so the video stays clear even on mute.
+5. **Mandatory Visual Audit Before Delivery:**
+   - Extract representative keyframe PNGs across scenes via `ffmpeg` (especially text-dense, multi-layer, or wide-label scenes) and inspect them with `view_file` to verify zero clipped labels, zero overlapping text, and crisp margins before presenting the final `.mp4` via `google:show_file`.
+
 ## Visual Verification Checklist
 
 - [ ] New Graphical Abstracts default to **organic *Nature News & Views* scientific illustrations** (no boxed cards, no `©nature` watermarks) unless editable `.pptx`/Canva is requested.
 - [ ] Outreach carousels use **4:5 portrait**, **warm cream (`#F5F2EB`)**, unified 6-slide narrative arc, crisp local-language accents, and a companion ready-to-paste caption.
+- [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form) use **100% standalone code-driven vector animations on `#F5F2EB`** (never pasted carousel slides), silence-removed narration with subtle ambient bed, word-highlighted captions, and keyframe visual audit.
 - [ ] Palette uses **Deep Nature Crimson (`#B81D24`)** + **Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`)** + cool greys (no orange unless requested).
 - [ ] Editable `.pptx` exports use 600 DPI vector-rendered icons, zero drop shadows (`<a:effectLst/>` AND `<a:effectRef idx="0"/>`), and high-DPI chroma-recolored empirical plots with zero placeholders.
 - [ ] Species names, gene symbols, and *P*-values are italicized cleanly, with zero overlapping labels.
