@@ -1,18 +1,27 @@
 ---
 name: nature-news-and-views-style
-description: Generate scientific editorial illustrations, graphical abstracts (organic Nature News and Views biological art), 4:5 warm-cream outreach carousels, animated scientific explainer videos (9:16 Shorts and 16:9 explainers with code-driven animations, silence-removed narration, and captions), minimalist Nature editorial slide decks (.pptx + PDF without boxed cards, with custom 600 DPI charts, seamless illustrations, and selectable depth/language/figures), publication-grade data charts, and 100% editable ungrouped Canva-ready .pptx/SVG/PDF figures in the Nature News and Views style. Use whenever the user asks to create, redraw, restyle, animate, or vectorize biological diagrams, graphical abstracts, outreach carousels, explainer videos, scientific slide decks, conceptual schematics, multi-panel figures, or statistical charts in Python, R, PPTX/SVG/PDF, or via image/video generation.
+description: Generate scientific editorial illustrations, graphical abstracts (organic Nature News and Views biological art), 4:5 warm-cream outreach carousels, animated scientific explainer videos (9:16 Shorts and 16:9 explainers with code-driven animations, silence-removed narration, and captions), minimalist Nature editorial slide decks (.pptx + PDF without boxed cards, with custom 600 DPI charts, seamless illustrations, and selectable depth/language/figures), publication-grade data charts, and Canva-ready editable bundles (100% pure-vector .pdf with zero embedded PNGs + 100% ungrouped .pptx) in the Nature News and Views style. Use whenever the user asks to create, redraw, restyle, animate, or vectorize biological diagrams, graphical abstracts, outreach carousels, explainer videos, scientific slide decks, conceptual schematics, multi-panel figures, or statistical charts in Python, R, PDF/PPTX/SVG, or via image/video generation.
 ---
 # Nature News and Views Style
 
-Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, **minimalist *Nature* editorial slide decks (`.pptx` + PDF)**, high-resolution (600 DPI / vector) statistical charts, and **100% editable ungrouped figures (Canva-ready `.pptx` with 600 DPI vector-rendered icons + real high-DPI recolored empirical plots + flat `.svg` + vector `.pdf`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, editorial slide decks, and magazine illustrations).
+Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, **minimalist *Nature* editorial slide decks (`.pptx` + PDF)**, high-resolution (600 DPI / vector) statistical charts, and **Canva-ready editable bundles (`100% pure-vector .pdf` with zero embedded PNGs + `100% ungrouped .pptx`)** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, editorial slide decks, and magazine illustrations).
 
-## Routing Rule: Illustration / Carousel / Video / Deck vs. Editable Canva `.pptx`
+## Mandatory First-Interaction Question (Editability & Canva Delivery)
 
-- **New Graphical Abstracts & Conceptual Biological Illustrations → Default to Workflow 1 (`image_gen:generate_image`):** Whenever the user asks to create a new Graphical Abstract or biological schematic from scratch (without explicitly requesting `.pptx` or Canva editability), generate an **organic *Nature News & Views* scientific illustration** directly via image generation — with delicate colored outlines, soft matte airbrush shading, anatomical/cellular art, flowing arrows, and generous whitespace (**NOT** boxed PowerPoint cards or *Nature Graphics* infographic grids). Only convert/vectorize into an editable `.pptx` if the user asks afterward.
-- **Scientific Outreach Carousels (Instagram / LinkedIn) → Workflow 4 (`image_gen:generate_image`, `4:5` portrait, warm cream `#F5F2EB`):** Generate a cohesive 6-slide (`4:5`) *Nature News & Views* magazine carousel in the user's language (Brazilian Portuguese by default when requested in Portuguese) plus a ready-to-paste caption with hashtags.
+Before generating any **static visual deliverable** — scientific illustrations, graphical abstracts, conceptual schematics (`W1`), figure restyling (`W2`), statistical charts (`W3`), or `4:5` outreach carousels (`W4`) — **always ask on the very first interaction** (unless the user already specified editability in their prompt or replied *"use defaults"* / *"padrão"*):
+
+- **`E1` (Recommended — Fastest):** **Non-editable final figure only** (organic illustration PNG / 600 DPI raster chart / 6-slide PNG carousel).
+- **`E2`:** **Non-editable figure + Canva-ready editable bundle (`100% pure-vector .pdf` + `100% ungrouped .pptx`)** — delivers the organic raster artwork **plus** a **100% pure-vector `.pdf`** (ZERO embedded PNGs/rasters; every text, arrow, shape, and biological illustration is a native vector path editable in Canva/Illustrator) **and** a companion **100% ungrouped `.pptx`** so the user can drop whichever format they prefer straight into Canva.
+- *(If the user explicitly requests only editable files, use **`E3`:** Editable bundle only — `100% pure-vector .pdf` + `100% ungrouped .pptx`.)*
+
+## Routing Rule: Static Visuals, Canva Editable Bundle, Videos & Decks
+
+- **New Graphical Abstracts & Conceptual Biological Illustrations → Workflow 1 (`image_gen:generate_image`):** Generate an **organic *Nature News & Views* scientific illustration** directly via image generation — with delicate colored outlines, soft matte airbrush shading, anatomical/cellular art, flowing arrows, and generous whitespace (**NOT** boxed PowerPoint cards or *Nature Graphics* infographic grids). When the user selects **`E2`** (or asks for a Canva/editable version afterward), follow immediately with **Workflow 2** to deliver the **100% pure-vector `.pdf` + 100% ungrouped `.pptx`** bundle.
+- **Editable Canva-Ready Vectorization / Restyling (`E2`, `E3`, or PDF Redraw) → Workflow 2 (`100% pure-vector .pdf` + `100% ungrouped .pptx`):** Always deliver **both** the **100% pure-vector `.pdf`** (primary Canva/Illustrator format, zero embedded PNGs) **and** the **100% ungrouped `.pptx`** companion so the user can choose which file to open in Canva.
+- **Statistical Data Charts (Python / R) → Workflow 3:** Export 600 DPI PNG; when **`E2`** is selected (or vector export is requested), also deliver the **100% pure-vector `.pdf`** (`pdf.fonttype = 42` / `cairo_pdf`) + **100% ungrouped `.pptx`**.
+- **Scientific Outreach Carousels (Instagram / LinkedIn) → Workflow 4 (`image_gen:generate_image`, `4:5` portrait, warm cream `#F5F2EB`):** Generate a cohesive 6-slide (`4:5`) *Nature News & Views* magazine carousel in the user's language (Brazilian Portuguese by default when requested in Portuguese) plus a ready-to-paste caption with hashtags. When the user selects **`E2`**, also build the 6-page **100% pure-vector `.pdf`** (zero embedded PNGs) + **100% ungrouped `4:5` `.pptx`** for Canva editing via Workflow 2.
 - **Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`) → Workflow 5 (standalone code-driven motion graphics + TTS narration + dynamic captions):** Build a standalone animated `.mp4` video on warm cream (`#F5F2EB`) with custom vector/canvas motion graphics, silence-removed narration, subtle ambient audio, and word-highlighted captions — **never** by pasting static carousel slides into video frames.
-- **Editorial Slide Decks (Minimalist *Nature* Magazine Presentations) → Workflow 6 (editable `.pptx` + PDF, zero beige boxes, pure hairline grids):** Clarify or honor user-specified detail level, slide/figure count, figure treatment (original, palette-adapted, or new conceptual art), and language register (simple vs. technical), then deliver `.pptx` + PDF and offer post-delivery figure vectorization for Canva.
-- **Restyling/Vectorizing Existing PDF Figures or Canva Requests → Workflow 2 (`.pptx` at 600 DPI):** Use programmatic 100% ungrouped `.pptx` assembly when the user explicitly asks for an editable Canva/PowerPoint version, or asks to redraw/restyle existing figures from a manuscript PDF.
+- **Editorial Slide Decks (Minimalist *Nature* Magazine Presentations) → Workflow 6 (editable `.pptx` + PDF, zero beige boxes, pure hairline grids):** Clarify or honor user-specified detail level, slide/figure count, figure treatment (original, palette-adapted, or new conceptual art), and language register (simple vs. technical), then deliver `.pptx` + PDF and offer post-delivery pure-vector PDF + ungrouped `.pptx` vectorization for Canva.
 
 ## Core Visual System
 
@@ -22,7 +31,9 @@ Apply these tokens consistently across illustrations, carousels, animated videos
 
 - **Default background (white or transparent):** Use pure white `#FFFFFF` by default for manuscript figures, or transparent (`transparent=True` in matplotlib / `fill = NA` in ggplot2) when exporting overlays.
 - **Classic *News & Views* warm cream mode (`#F5F2EB`):** Use warm off-white `#F5F2EB` with subtle warm hairlines (`#C8C2B4`) and optional soft olive-beige accents (`#DFDCCB`) for scientific outreach carousels, animated explainer videos, editorial slide decks, or whenever the user requests the classic *Nature News & Views* print aesthetic.
-- **Export quality and ultra-sharp 600 DPI rule (MANDATORY for Workflow 2, 3 & 6 charts):** Always export raster charts AND every individual icon/asset embedded inside `.pptx` files at **600 DPI** (`dpi=600`, yielding `~800–1000 px` per icon so elements stay razor-sharp even at 400% zoom in Canva or print). **NEVER crop raw low-resolution JPEG/PNG pixels** directly into a `.pptx` — always vectorize every icon first (pure SVG vector primitives or smooth 4× multi-layer Bézier paths) and render to transparent PNG at **600 DPI** via `pdftocairo -png -r 600 -transp`.
+- **Pure-vector PDF & ultra-sharp 600 DPI rule (MANDATORY for Workflow 2, 3 & 6):**
+  - **Editable `.pdf` files MUST be 100% pure vector (ZERO embedded PNGs/JPEGs/rasters)** — verify with `pdfimages -list output.pdf` (must report 0 embedded raster images). Every biological element, icon, shading layer, arrow, chart, and text label is drawn as clean native vector paths and live editable fonts.
+  - **Raster charts and companion `.pptx` embedded assets MUST be 600 DPI** (`dpi=600`, yielding `~800–1000 px` per icon via `pdftocairo -png -r 600 -transp`, never cropping raw low-resolution pixels).
 - **Contextual shading (phase/developmental bands, transition windows):** Soft alternating cool grey `#F2F2F2` (on white) or warm olive-beige `#DFDCCB` (on cream).
 
 ### Color Palette (Preferred High-Contrast Editorial, Colorblind-Safe)
@@ -42,7 +53,7 @@ Use a restrained neutral baseline so the focal color carries immediate visual hi
 - **Scientific italics:** Always italicize species/genera (*Mus musculus*, *Staphylococcus aureus*, *Leishmania*), gene symbols (*LHFPL2*, *FYN*, *ISG15*), and statistical variables (*P*, *r*, *R^2*).
 - **Pointers and annotations:** Straight or right-angle thin grey/black hairline leaders (`0.6 to 0.8 pt`) with no arrowheads for direct data labels; thin curved arrows for discontinuities or biological transitions.
 
-## Workflow 1: Scientific Illustrations and Graphical Abstracts (Default via Image Generation)
+## Workflow 1: Scientific Illustrations and Graphical Abstracts (Image Generation)
 
 When generating new graphical abstracts or biological illustrations:
 
@@ -57,26 +68,32 @@ When generating new graphical abstracts or biological illustrations:
    - Deep Nature Crimson `#B81D24` + Sky-to-Navy Blue `#4BA1D4` / `#0072B2` / `#0F2B4C` (NO orange).
    - Crisp Helvetica-style sans-serif typography, hairline pointers, generous whitespace.
 4. Inspect the rendered image carefully for exact spelling, scientific accuracy, and clean spacing.
+5. If the user selected **`E2`** (or requests an editable version afterward), immediately run **Workflow 2** to produce the **100% pure-vector `.pdf` + 100% ungrouped `.pptx`** Canva bundle faithfully reproducing the figure's layout, labels, and biological forms.
 
-## Workflow 2: Complete Vectorization & Canva-Ready Ungrouped Export (`.pptx` at 600 DPI)
+## Workflow 2: Complete Vectorization & Canva-Ready Dual Export (`100% Pure-Vector .pdf` + `100% Ungrouped .pptx`)
 
-Whenever the user asks to **vectorize** a generated figure, **restyle a published PDF figure**, or make a figure **editable in Canva**:
+Whenever the user selects **`E2` / `E3`**, asks to **vectorize** a generated figure or carousel, **restyle a published PDF figure**, or requests a version **editable in Canva**, ALWAYS deliver **BOTH** files together:
 
-1. **Primary Canva Format — 100% Ungrouped `.pptx` (`python-pptx`):**
-   - **Why `.pptx` instead of `.pdf` for Canva:** Canva's PDF importer clusters nearby vector paths into locked blocks even when the PDF has zero internal groups. Uploading a **`.pptx`** preserves **every single text box, vector shape, and image object as 100% separate and ungrouped**.
-   - **Slide setup:** Widescreen 16:9 (`13.333 × 7.5 in`), blank layout, pure white `#FFFFFF` background (or proportional portrait/landscape size matching the multi-panel figure).
-   - **All typography (`add_textbox`):** Native editable PowerPoint text (`Arial`, `word_wrap = True`, mixed italic runs for species/genes).
+1. **Primary Canva & Print Format — 100% Pure-Vector `.pdf` (ZERO Embedded PNGs/Rasters):**
+   - **True 100% vectorization:** Convert **every single visual element** — typography, panel letters (`a`, `b`, `c`), arrows, connectors, axes, data charts, **AND all biological illustrations, organs, cells, pathogens, and shading layers** — into clean native vector SVG/Bézier paths (multi-layer smooth Bézier primitives, clean layered vector shapes, or vector tracing via `vtracer`/layered polygons). **NEVER paste a flattened raster image inside a PDF** and embed **ZERO PNGs/JPEGs**.
+   - **Live editable text & flat layers for Canva:** Build clean SVG / ReportLab / Cairo / WeasyPrint / `matplotlib` (`pdf.fonttype = 42`, `svg.fonttype = 'none'`) and compile to vector PDF (e.g., `rsvg-convert -f pdf` or `cairosvg`). Keep text as real selectable/editable font runs (never convert text to outlines) and avoid deeply nested `<g>` groups so Canva and Illustrator let the user select, recolor, and move every element independently.
+   - **Multi-page carousels (`W4` + `E2`):** Export all 6 `4:5` slides as a 6-page 100% pure-vector `.pdf` (0 embedded rasters) so uploading once into Canva creates 6 editable pages.
+   - **Mandatory 0-raster check:** Run `pdfimages -list output.pdf` and confirm **0 embedded raster images** before delivering.
+2. **Companion Canva Format (ALWAYS Delivered Alongside `.pdf`) — 100% Ungrouped `.pptx` (`python-pptx`):**
+   - Delivered in parallel so the user can choose whichever file imports cleanest for their Canva edit workflow.
+   - **Slide setup:** Matching aspect ratio (`13.333 × 7.5 in` for 16:9 figures; `8 × 10 in` for `4:5` carousels; or proportional journal canvas), blank layout, pure white `#FFFFFF` (or `#F5F2EB` warm cream for `W4`).
+   - **All typography (`add_textbox`):** Native editable PowerPoint text (`Arial` / `Georgia`, `word_wrap = True`, mixed italic runs for species/genes).
    - **All geometric, tabular, and schematic elements (`add_shape` / `add_connector`):** Native `.pptx` vector shapes with PowerPoint's default theme drop shadow stripped (`<a:effectLst/>` in `spPr` AND `<a:effectRef idx="0"/>` inside `<p:style>`).
-   - **Organic illustrations, EVERY mini-icon instance, and curved arrows (`add_picture` at 600 DPI):** Vectorize each icon first (pure SVG vector primitives or 4× smooth Bézier paths), render to a tightly cropped **600 DPI transparent PNG** (`pdftocairo -png -r 600 -transp`), and insert each instance individually via `add_picture`.
-2. **Restyling Empirical PDF Charts WITHOUT Raw CSV/RDS Data (Zero Placeholders Rule):**
+   - **Every vectorized biological illustration, mini-icon instance, and curved arrow (`add_picture` at 600 DPI):** Render each individual vectorized SVG asset to a tightly cropped **600 DPI transparent PNG** (`pdftocairo -png -r 600 -transp`) and insert each instance separately via `add_picture` so zero elements are grouped.
+3. **Narrow Exception — Restyling Empirical Published PDF Charts WITHOUT Raw CSV/RDS Data (Zero Placeholders Rule):**
    - **Do NOT leave empty placeholder boxes** and **never fabricate fake synthetic points or slopes**.
-   - Extract the real empirical plot panels directly from the source PDF at high resolution (`pdftoppm -png -r 240` to `600`, yielding `>= 1800 px` wide per panel), crop cleanly, and apply **HSV/RGB chroma-preserving programmatic recoloring** (`numpy` + `PIL`) to remap focal hues into Deep Nature Crimson `#B81D24` / Ocean-to-Navy Blue `#4BA1D4`–`#0F2B4C`, keeping `#FFFFFF` backgrounds, confidence ribbons, and `#1A1A1A` axes 100% intact.
-3. **Companion Formats (when requested):** Flat layered `.svg` (Inkscape/Illustrator/Figma) or merged vector `.pdf` (`libreoffice --headless --convert-to pdf` + `pypdf.PdfWriter`).
-4. **Mandatory Visual Audit:** Convert `.pptx` → PDF → PNG (`pdftoppm -png -r 150`) and inspect visually before delivering to verify zero blurriness, zero drop shadows, zero stray crop edges, and clean text alignment.
+   - Only when restyling an existing published PDF figure whose raw CSV/RDS data tables are unavailable: extract the empirical plot panel at high resolution (`pdftoppm -png -r 300–600`, `>= 1800 px` wide), apply **HSV/RGB chroma-preserving recoloring** (`numpy` + `PIL`) into Deep Nature Crimson `#B81D24` / Ocean-to-Navy Blue `#4BA1D4`–`#0F2B4C`, keep all surrounding typography, annotations, schematics, and icons **100% pure vector**, and explicitly note this exception to the user (offering full vector rebuild if they share the CSV/RDS).
+4. **Optional Companion Format (when requested):** Flat layered `.svg` (Inkscape/Illustrator/Figma).
+5. **Mandatory Dual Visual Audit:** Render the pure-vector `.pdf` (`pdftoppm -png -r 150`) AND convert `.pptx` → PDF → PNG (`libreoffice --headless --convert-to pdf` + `pdftoppm -png -r 150`), verify `pdfimages -list` reports 0 rasters on the pure-vector `.pdf`, and visually inspect both renders before delivering.
 
 ## Workflow 3: Statistical Charts (Python `matplotlib` and R `ggplot2`)
 
-When raw CSV/TSV/RDS data tables ARE provided, render real data charts programmatically at **600 DPI** (and vector PDF/SVG when requested). When raw tables are NOT provided and the source figure is a PDF, use Workflow 2 Step 2 (High-DPI Extraction & Chroma-Preserving Recoloring).
+When raw CSV/TSV/RDS data tables ARE provided, render real data charts programmatically at **600 DPI** PNG (`E1`), and when **`E2`** (or editable vector export) is chosen, ALWAYS export **100% pure-vector `.pdf`** (`plt.rcParams["pdf.fonttype"] = 42` / `cairo_pdf`, 0 raster images) **+** **100% ungrouped `.pptx`** (and `.svg` when requested). When raw tables are NOT provided and the source figure is a PDF, apply Workflow 2 Step 3.
 
 ### Python (`matplotlib`) Base Theme (600 DPI)
 
@@ -178,6 +195,7 @@ When the user asks for a **scientific outreach carousel** (*carrossel de divulga
    - **Slide 6 (Open Science + CTA `6/6`):** Open repositories/apps, academic credit, and a clean bottom olive-beige CTA strip (save / share / comment).
 3. **Typography & Language:** Write slide text in the user's requested language (Brazilian Portuguese by default when prompted in Portuguese) with strict attention to accents, concise scannable copy, and generous cream margins.
 4. **Companion Caption:** Always include a ready-to-copy outreach caption (hook, 3 concise takeaways, full article reference/link, engagement CTA, and targeted hashtags) right below the slides.
+5. **Canva Editable Delivery (`E2`):** If the user chose **`E2`** on the first interaction (or requests Canva editability afterward), also deliver a **6-page 100% pure-vector `.pdf`** (ZERO embedded PNGs/rasters, live editable typography, vectorized biological elements) **+** a **6-slide 100% ungrouped `4:5` `.pptx`** via Workflow 2.
 
 ## Workflow 5: Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`)
 
@@ -227,14 +245,15 @@ When the user asks for a **scientific presentation / slide deck** in the *Nature
    - **Seamless Unboxed Illustrations:** Feather the outer 6% edge of generated cream illustrations and softly pull near-background pixels to exact `#F5F2EB` so artwork floats directly on the archival paper with zero rectangular cutouts.
 3. **Validation, Delivery & Mandatory Post-Generation Canva Offer:**
    - Call `ensure_notes_master_id_lst(prs)` before `prs.save()` (Keynote compatibility), validate with `validate_pptx.py` (**0 errors**, grounded speaker notes with `Sources:` line), visually inspect the contact sheet and dense slides via `render_deck.py` + `view_file`, and deliver **both** the editable `.pptx` and presentation-ready `.pdf` via `google:show_file`.
-   - **Always ask the user after delivering the deck:** whether they would like to **vectorize any generated figures/illustrations into 100% editable ungrouped assets (600 DPI `.pptx` / vector `.pdf`) ready to open and edit in Canva** (via Workflow 2).
+   - **Always ask the user after delivering the deck:** whether they would like to **vectorize any generated figures/illustrations into the Canva-ready editable bundle (`100% pure-vector .pdf` with 0 embedded PNGs + `100% ungrouped .pptx`)** via Workflow 2.
 
 ## Visual Verification Checklist
 
-- [ ] New Graphical Abstracts default to **organic *Nature News & Views* scientific illustrations** (no boxed cards, no `©nature` watermarks) unless editable `.pptx`/Canva is requested.
-- [ ] Outreach carousels use **4:5 portrait**, **warm cream (`#F5F2EB`)**, unified 6-slide narrative arc, crisp local-language accents, and a companion ready-to-paste caption.
+- [ ] Asked the **mandatory first-interaction editability question** (`E1` non-editable only [Recommended] vs. `E2` non-editable + Canva-ready `100% pure-vector .pdf` & `100% ungrouped .pptx`) before generating any static visual (`W1`, `W2`, `W3`, `W4`) when unspecified.
+- [ ] When editable/Canva output is chosen (`E2`/`E3`), delivered **BOTH** a **100% pure-vector `.pdf`** (verified via `pdfimages -list` → **0 embedded raster images**, live editable fonts, every biological element vectorized) **AND** a **100% ungrouped `.pptx`** (zero drop shadows: `<a:effectLst/>` + `<a:effectRef idx="0"/>`).
+- [ ] New Graphical Abstracts default to **organic *Nature News & Views* scientific illustrations** (no boxed cards, no `©nature` watermarks).
+- [ ] Outreach carousels use **4:5 portrait**, **warm cream (`#F5F2EB`)**, unified 6-slide narrative arc, crisp local-language accents, companion caption, and optional 6-page pure-vector `.pdf` + ungrouped `.pptx` when `E2` is chosen.
 - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form) use **100% standalone code-driven vector animations on `#F5F2EB`** (never pasted carousel slides), silence-removed narration with subtle ambient bed, word-highlighted captions, and keyframe visual audit.
 - [ ] Minimalist *Nature* slide decks use **zero rounded beige boxes and zero generic bullets**, hairline magazine grids, `Georgia` + `Arial`, custom 600 DPI *Nature* charts, seamlessly blended illustrations, 0 validation errors, `.pptx` + `.pdf` delivery, and a post-delivery Canva vectorization offer.
 - [ ] Palette uses **Deep Nature Crimson (`#B81D24`)** + **Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`)** + cool greys (no orange unless requested).
-- [ ] Editable `.pptx` exports use 600 DPI vector-rendered icons, zero drop shadows (`<a:effectLst/>` AND `<a:effectRef idx="0"/>`), and high-DPI chroma-recolored empirical plots with zero placeholders.
 - [ ] Species names, gene symbols, and *P*-values are italicized cleanly, with zero overlapping labels.
