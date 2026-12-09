@@ -10,7 +10,7 @@ A publication-grade scientific editorial design system and installable AI Agent 
 
 ---
 
-## 5 Built-In Workflows
+## 6 Built-In Workflows
 
 | Code | Workflow | Output & Key Guarantees |
 | :--- | :--- | :--- |
@@ -19,6 +19,7 @@ A publication-grade scientific editorial design system and installable AI Agent 
 | **`W3`** | **Statistical Data Charts (Python & R)** | 600 DPI PNG + editable vector PDF/SVG (`pdf.fonttype = 42` / `cairo_pdf`) from real CSV/TSV/RDS data across 9 signature chart archetypes (`C1–C9`). |
 | **`W4`** | **4:5 Scientific Outreach Carousels (Instagram / LinkedIn)** | 6 cohesive `4:5` vertical slides on warm cream (`#F5F2EB`) with olive-beige (`#DFDCCB`) accents + ready-to-paste social caption and hashtags. |
 | **`W5`** | **Animated Scientific Explainer Videos (`9:16` Shorts & `16:9` Explainers)** | 100% standalone code-driven vector/canvas motion graphics on warm cream (`#F5F2EB`) (never pasted carousel slides), silence-removed narration with subtle ambient bed (`-28 dB`), and dark-navy (`#0F2B4C`) captions with word-by-word Deep Crimson (`#B81D24`) highlight. |
+| **`W6`** | **Minimalist *Nature* Editorial Slide Decks (`.pptx` + PDF)** | Widescreen 16:9 archival cream (`#F5F2EB`) interiors + dark navy (`#0F2B4C`) bookends, zero rounded beige boxes & zero generic bullets, pure `#C8C2B4` hairline grids, booktabs tables, `Georgia` + `Arial`, custom 600 DPI `matplotlib` charts, seamlessly feathered illustrations, grounded speaker notes, and post-delivery Canva vectorization offer. |
 
 ---
 
@@ -30,8 +31,8 @@ A publication-grade scientific editorial design system and installable AI Agent 
 | 3-Step Blue (1 → 3) | Sky → Ocean → Deep Navy | `#4BA1D4` → `#0072B2` → `#0F2B4C` |
 | Tertiary (ncRNAs) | Muted Lavender / Plum | `#AE7EB8` |
 | Neutral Baselines | 3-Step Cool Grey | `#DCE2E8` · `#B9C3CE` · `#8A99A8` |
-| Surfaces | Pure White / Warm Cream | `#FFFFFF` (manuscripts) · `#F5F2EB` (W4 carousels & W5 videos) |
-| Structural Ink | Deep Charcoal | `#1A1A1A` |
+| Surfaces | Pure White / Warm Cream | `#FFFFFF` (manuscripts) · `#F5F2EB` (`W4` carousels, `W5` videos & `W6` slide decks) |
+| Structural Ink & Hairlines | Deep Charcoal / Warm Rule | `#1A1A1A` · `#525C68` · `#C8C2B4` |
 
 Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templates (with Deuteranopia / Protanopia / Tritanopia / Grayscale simulation) at the [**Nature ColorBrewer**](https://wapsyed.github.io/nature-news-and-views-style/).
 
@@ -44,7 +45,7 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
   ```bash
   git clone https://github.com/wapsyed/nature-news-and-views-style.git ~/.agents/skills/nature-news-and-views-style
   ```
-- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt for figures, carousels, or animated videos.
+- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt for figures, carousels, animated videos, or minimalist editorial slide decks.
 
 ---
 
