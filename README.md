@@ -40,19 +40,20 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
 
 ## Quick Installation
 
-- **Google Gemini (Gems / Skills):** Download [`nature-news-and-views-style-skill.zip`](https://wapsyed.github.io/nature-news-and-views-style/assets/nature-news-and-views-style-skill.zip) or paste [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) into a new Gemini Gem.
+- **Google Gemini (Zero Download — Recommended):** Copy [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) (or click **Copy Gemini Gem Prompt** on the [live site](https://wapsyed.github.io/nature-news-and-views-style/)) and paste it once into a new Gemini Gem. The prompt instructs Gemini to load `SKILL.md` and the 15 reference plates straight from this GitHub repository — no `.zip` download required.
 - **Antigravity / Claude Code / Codex (`SKILL.md`):** Clone this repository directly into your agent's `skills/` directory:
   ```bash
   git clone https://github.com/wapsyed/nature-news-and-views-style.git ~/.agents/skills/nature-news-and-views-style
   ```
+- **Offline Skill Bundle (Optional):** Download [`nature-news-and-views-style-skill.zip`](https://wapsyed.github.io/nature-news-and-views-style/assets/nature-news-and-views-style-skill.zip).
 - **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt for figures, carousels, animated videos, or minimalist editorial slide decks.
 
 ---
 
 ## Repository Contents
 
-- [`SKILL.md`](SKILL.md) — Complete agent skill specification (Workflows 1–5)
-- [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) — Ready-to-paste Google Gemini Gem instructions with adaptive `grill-me`
+- [`SKILL.md`](SKILL.md) — Complete agent skill specification (Workflows 1–6)
+- [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) — Ready-to-paste Google Gemini Gem prompt with GitHub auto-load & adaptive `grill-me`
 - [`references/`](references/) — 15 curated editorial reference plates
 - [`index.html`](index.html) — Interactive 3-tab Visual Guide, Nature ColorBrewer & Prompt Builder
 - [`assets/Nature_News_and_Views_Design_System.pdf`](assets/Nature_News_and_Views_Design_System.pdf) — 4-page A4 Landscape **100% pure-vector PDF** (0 raster images — editable in Canva & Illustrator)
