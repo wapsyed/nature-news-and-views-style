@@ -200,6 +200,7 @@
   .code-badge.cream { background: #6E654E; }
   .code-badge.video { background: #7D1116; }
   .code-badge.deck { background: #1A1A1A; color: #F5F2EB; border: 1px solid #C8C2B4; }
+  .code-badge.briefing { background: #0F2B4C; color: #F5F2EB; border-bottom: 2px solid var(--nv-crimson); }
 
   .opt-stack { display: flex; flex-direction: column; gap: 6px; }
   .opt-row {
@@ -218,8 +219,8 @@
   .surf-tile { border: 1px solid var(--nv-rule); padding: 8px; text-align: center; background: #FFFFFF; }
   .surf-box { height: 26px; border: 1px solid #CBD5E1; margin-bottom: 5px; }
 
-  .ratio-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
-  .ratio-tile { border: 1px solid var(--nv-rule); padding: 6px 4px; text-align: center; background: var(--nv-band); font-size: 10.5px; }
+  .ratio-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .ratio-tile { border: 1px solid var(--nv-rule); padding: 6px 3px; text-align: center; background: var(--nv-band); font-size: 10px; }
   .ratio-box { margin: 0 auto 4px; border: 1.2px solid var(--nv-ink); background: #FFFFFF; }
 
   .pal-preview-rows { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
@@ -296,6 +297,28 @@
   .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
   .tag { font-size: 10px; font-weight: 600; padding: 2px 6px; background: var(--nv-band); border-radius: 2px; }
 
+  .examples-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 38px; }
+  .ex-card {
+    border: 1px solid var(--nv-rule); border-top: 2.5px solid var(--nv-ink);
+    background: #FFFFFF; display: flex; flex-direction: column;
+  }
+  .ex-card.focal { border-top-color: var(--nv-crimson); }
+  .ex-card-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 10px; border-bottom: 1px solid var(--nv-rule); background: var(--nv-band);
+  }
+  .ex-spec { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--nv-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ex-thumb-wrap {
+    position: relative; height: 215px; background: #F7F5F0; border-bottom: 1px solid var(--nv-rule);
+    display: flex; align-items: center; justify-content: center; padding: 10px; cursor: zoom-in; overflow: hidden;
+  }
+  .ex-thumb-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; box-shadow: 0 2px 8px rgba(15,43,76,0.08); }
+  .ex-thumb-wrap:hover .zoom-hint { opacity: 1; }
+  .ex-body { padding: 11px 12px 12px; display: flex; flex-direction: column; flex: 1; }
+  .ex-body h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; line-height: 1.28; }
+  .ex-desc { margin: 0 0 10px; font-size: 11.5px; color: var(--nv-muted); line-height: 1.4; flex: 1; }
+  .ex-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #EFEFEF; align-items: center; justify-content: space-between; }
+
   .gallery-bar { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 30px; }
   .ref-card { border: 1px solid var(--nv-rule); background: #FFFFFF; display: flex; flex-direction: column; }
@@ -364,10 +387,11 @@
     .hero-split { grid-template-columns: 1fr; gap: 18px; }
     .cb-workbench { grid-template-columns: 1fr; }
     .cb-sidebar { border-right: none; border-bottom: 1px solid var(--nv-rule); padding-right: 0; padding-bottom: 14px; }
-    .downloads-grid, .chart-grid, .gallery-grid, .rules-strip { grid-template-columns: repeat(2, 1fr); }
+    .downloads-grid, .examples-grid, .chart-grid, .gallery-grid, .rules-strip { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 720px) {
-    .how-strip, .choices-grid, .rules-strip, .cb-charts-grid, .downloads-grid, .chart-grid, .gallery-grid, .lightbox-dialog { grid-template-columns: 1fr; }
+    .how-strip, .choices-grid, .rules-strip, .cb-charts-grid, .downloads-grid, .examples-grid, .chart-grid, .gallery-grid, .lightbox-dialog { grid-template-columns: 1fr; }
+    .ratio-row { grid-template-columns: repeat(4, 1fr); }
     .how-step { border-right: none; border-bottom: 1px solid var(--nv-rule); padding-bottom: 10px; }
     .how-step:last-child { border-bottom: none; padding-bottom: 0; }
   }
@@ -403,20 +427,22 @@
   <section class="tab-panel active" id="panel-start">
     <div class="hero-split">
       <div class="hero-zen">
-        <div class="kicker">Skill: nature-news-and-views-style · Deep Crimson &amp; 3-Step Blue · 6 Workflows</div>
-        <h1>Nature-style figures, carousels, videos &amp; slide decks — without starting from scratch</h1>
+        <div class="kicker">Skill: nature-news-and-views-style · Deep Crimson &amp; 3-Step Blue · 7 Workflows</div>
+        <h1>Nature-style figures, carousels, videos, decks &amp; 1-page paper briefings</h1>
         <p>
-          Paste one prompt into a <strong>Google Gemini Gem</strong> (zero <code>.zip</code> download needed) — it loads <code>SKILL.md</code> and the 15 visual plates straight from GitHub. On the first interaction, it asks whether you want a <strong>non-editable figure only (<code>E1</code>)</strong> or a <strong>Canva-ready editable bundle (<code>E2</code>: 100% pure-vector <code>.pdf</code> with 0 embedded PNGs + 100% ungrouped <code>.pptx</code>)</strong> across illustrations, charts, <strong>4:5 carousels</strong>, <strong>animated videos</strong>, and <strong>editorial slide decks</strong>.
+          Paste one prompt into a <strong>Google Gemini Gem</strong> (zero <code>.zip</code> download needed) — it loads <code>SKILL.md</code>, 11 <em>Nature</em> editorial plates, and 6 real skill-generated examples straight from GitHub. On the first interaction for static figures (<code>W1–W4</code>), it asks whether you want a <strong>non-editable figure only (<code>E1</code>)</strong> or a <strong>Canva-ready editable bundle (<code>E2</code>: 100% pure-vector <code>.pdf</code> + 100% ungrouped <code>.pptx</code>)</strong> — plus animated videos (<code>W5</code>), editorial slide decks (<code>W6</code>), and <strong>1-page full-article visual literature briefings (<code>W7</code>)</strong>.
         </p>
         <div class="hero-cta-row">
           <button type="button" class="btn btn-primary" onclick="copyGeminiInstructions()">Copy Gemini Gem Prompt (Loads from GitHub)</button>
           <a class="btn" href="assets/Nature_News_and_Views_Design_System.pdf" download="Nature_News_and_Views_Design_System.pdf">Download 4-Page Visual Booklet (Vector PDF) ↓</a>
-          <a class="btn" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <button type="button" class="btn" onclick="switchTab('examples')">See 6 Real Examples →</button>
         </div>
         <div class="hero-sub-links">
           <button type="button" class="text-link" onclick="openPromptDrawer()">Using ChatGPT, Claude, Imagen or Midjourney? Open Prompt Builder →</button>
           <span>·</span>
           <a class="text-link" href="assets/nature-news-and-views-style-skill.zip" download="nature-news-and-views-style-skill.zip">Need an offline copy? Download Skill (.zip) ↓</a>
+          <span>·</span>
+          <a class="text-link" href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener">GitHub Repo ↗</a>
         </div>
       </div>
 
@@ -454,12 +480,12 @@
       <div class="how-step">
         <div class="how-num">Step 1 · 10 seconds · Zero download</div>
         <strong>Paste the prompt into a Google Gemini Gem</strong>
-        <p>Click <em>Copy Gemini Gem Prompt</em> and paste it once into a new Gem — Gemini fetches the latest <code>SKILL.md</code> and reference plates directly from the public GitHub repo (no <code>.zip</code> needed).</p>
+        <p>Click <em>Copy Gemini Gem Prompt</em> and paste it once into a new Gem — Gemini fetches the latest <code>SKILL.md</code>, 11 <em>Nature</em> plates, and 6 real examples directly from GitHub.</p>
       </div>
       <div class="how-step">
         <div class="how-num">Step 2 · First question: E1 vs. E2</div>
         <strong>Choose non-editable or Canva vector bundle</strong>
-        <p>For any figure, chart, or carousel (<code>W1–W4</code>), the AI asks first: <code>E1</code> non-editable PNG only (default) or <code>E2</code> PNG + 100% pure-vector <code>.pdf</code> &amp; ungrouped <code>.pptx</code> for Canva.</p>
+        <p>For static figures &amp; carousels (<code>W1–W4</code>), the AI asks first: <code>E1</code> non-editable PNG only (default) or <code>E2</code> PNG + 100% pure-vector <code>.pdf</code> &amp; ungrouped <code>.pptx</code>. (<code>W7</code> briefings export directly as 1-page PDF.)</p>
       </div>
       <div class="how-step">
         <div class="how-num">Step 3 · Guided chat</div>
@@ -476,9 +502,9 @@
     </div>
 
     <div class="choices-grid">
-      <!-- 1. All 6 Workflows -->
+      <!-- 1. All 7 Workflows -->
       <div class="choice-card accent">
-        <div class="choice-eyebrow"><span>Choice 01 · Workflow + Editability (E1 / E2)</span><span>6 Routing Modes</span></div>
+        <div class="choice-eyebrow"><span>Choice 01 · Workflow + Editability (E1 / E2)</span><span>7 Routing Modes</span></div>
         <h3>What are you creating?</h3>
         <p class="choice-hint">First prompt for <code>W1–W4</code>: <code>E1</code> non-editable PNG (Default) vs. <code>E2</code> PNG + 100% pure-vector <code>.pdf</code> &amp; ungrouped <code>.pptx</code> for Canva.</p>
         <div class="opt-stack">
@@ -505,6 +531,10 @@
           <div class="opt-row">
             <span class="code-badge deck">W6</span>
             <div><strong>Minimalist <em>Nature</em> Editorial Slide Deck (<code>.pptx</code> + PDF)</strong><small>Zero boxed cards or generic bullets — warm cream (<code>#F5F2EB</code>) hairline grids, dark navy bookends, <code>Georgia</code> + <code>Arial</code>, custom 600 DPI charts &amp; post-delivery Canva vectorization offer.</small></div>
+          </div>
+          <div class="opt-row">
+            <span class="code-badge briefing">W7</span>
+            <div><strong>1-Page Full-Article Visual Literature Briefing (Print-Ready PDF)</strong><small>Strictly 1 portrait page on <code>#F5F2EB</code> (non-editable PDF, no Canva prompt): DOI masthead, 4 KPI stats, 3-panel Graphical Abstract (<code>a–c</code>), vector data panels (<code>d–e</code>) + critical boundaries, and 2-column <strong>full verbatim abstract</strong>.</small></div>
           </div>
         </div>
       </div>
@@ -554,9 +584,9 @@
 
       <!-- 4. Surface & Aspect Ratio -->
       <div class="choice-card">
-        <div class="choice-eyebrow"><span>Choice 04 · Background &amp; Size</span><span>Manuscript · Outreach · Decks</span></div>
+        <div class="choice-eyebrow"><span>Choice 04 · Background &amp; Size</span><span>Manuscript · Outreach · Briefings</span></div>
         <h3>Surface Mode &amp; Aspect Ratio</h3>
-        <p class="choice-hint">Pure White (<code>S1</code>) for manuscripts; Warm Cream (<code>S3</code>) for <code>W4</code> Carousels, <code>W5</code> Videos &amp; <code>W6</code> Slide Decks.</p>
+        <p class="choice-hint">Pure White (<code>S1</code>) for manuscripts; Warm Cream (<code>S3</code>) for <code>W4</code> Carousels, <code>W5</code> Videos, <code>W6</code> Decks &amp; <code>W7</code> 1-Page Briefings.</p>
         <div class="surf-row">
           <div class="surf-tile">
             <div class="surf-box" style="background:#FFFFFF;"></div>
@@ -574,24 +604,25 @@
             <div class="surf-box" style="background:#F5F2EB;"></div>
             <span class="code-badge cream">S3</span>
             <div style="font-size:11px;font-weight:700;margin-top:3px;">Warm Cream</div>
-            <div style="font-size:10px;color:#5A5750;">W4 · W5 · W6</div>
+            <div style="font-size:10px;color:#5A5750;">W4 · W5 · W6 · W7</div>
           </div>
         </div>
         <div class="ratio-row">
-          <div class="ratio-tile"><div class="ratio-box" style="width:26px;height:15px;"></div><strong>R1</strong> 16:9</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:20px;height:15px;"></div><strong>R2</strong> 4:3</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:13px;height:18px;"></div><strong>R3</strong> 3:4</div>
-          <div class="ratio-tile"><div class="ratio-box" style="width:16px;height:16px;"></div><strong>R4</strong> 1:1</div>
-          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:14px;height:18px;border-color:#6E654E;"></div><strong>R5</strong> 4:5</div>
-          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:11px;height:20px;border-color:#B81D24;"></div><strong>R6</strong> 9:16</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:24px;height:14px;"></div><strong>R1</strong> 16:9</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:19px;height:14px;"></div><strong>R2</strong> 4:3</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:13px;height:17px;"></div><strong>R3</strong> 3:4</div>
+          <div class="ratio-tile"><div class="ratio-box" style="width:15px;height:15px;"></div><strong>R4</strong> 1:1</div>
+          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:14px;height:17px;border-color:#6E654E;"></div><strong>R5</strong> 4:5</div>
+          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:11px;height:19px;border-color:#B81D24;"></div><strong>R6</strong> 9:16</div>
+          <div class="ratio-tile" style="background:#F5F2EB;border-color:#DFDCCB;"><div class="ratio-box" style="width:13px;height:18px;border-color:#0F2B4C;"></div><strong>R7</strong> A4</div>
         </div>
       </div>
     </div>
 
     <div class="rules-strip">
       <div><strong>Canva Editable Dual Bundle (<code>E2 / W2</code>)</strong>100% pure-vector <code>.pdf</code> (0 embedded PNGs, verified via <code>pdfimages</code>) + 100% ungrouped shadow-free <code>.pptx</code> delivered together.</div>
-      <div><strong>Carousels &amp; Animated Videos (<code>W4/W5</code>)</strong>6-slide <code>4:5</code> cream carousels (with optional 6-page vector PDF + <code>.pptx</code>) + standalone code-driven <code>9:16</code>/<code>16:9</code> videos with synced captions.</div>
-      <div><strong>Editorial Slide Decks (<code>W6</code>)</strong>Minimalist <code>.pptx</code> + PDF on <code>#F5F2EB</code> with zero beige boxes or bullets, <code>Georgia</code> + <code>Arial</code>, custom 600 DPI charts &amp; Canva vectorization offer.</div>
+      <div><strong>Carousels &amp; Animated Videos (<code>W4/W5</code>)</strong>6-slide <code>4:5</code> cream carousels (optional 6-page vector PDF + <code>.pptx</code>) + standalone code-driven <code>9:16</code>/<code>16:9</code> videos with synced captions.</div>
+      <div><strong>Decks &amp; 1-Page Briefings (<code>W6/W7</code>)</strong>Minimalist <code>.pptx</code> + PDF decks with zero beige boxes or bullets, plus strictly 1-page full-article briefing PDFs with verbatim abstracts.</div>
       <div><strong>Strict Scientific Accuracy</strong>Species (<em>Mus musculus</em>), genes (<em>LHFPL2</em>, <em>ISG15</em>), and stats italicized; zero fabricated points &amp; zero <code>©nature</code> watermarks.</div>
     </div>
   </section>
@@ -3542,15 +3573,15 @@ z
     <div class="downloads-grid">
       <div class="dl-card accent">
         <strong>Gemini Gem Prompt (Zero Download)</strong>
-        <p>Paste once into a Google Gemini Gem — automatically instructs the AI to load <code>SKILL.md</code> (Workflows 1–6) and all 15 plates directly from the GitHub repo.</p>
+        <p>Paste once into a Google Gemini Gem — automatically loads <code>SKILL.md</code> (Workflows 1–7), 11 <em>Nature</em> plates, and 6 real skill-generated examples directly from GitHub.</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-primary btn-sm" onclick="copyGeminiInstructions()">Copy Gem Prompt</button>
-          <a class="btn btn-sm" href="assets/nature-news-and-views-style-skill.zip" download="nature-news-and-views-style-skill.zip">Offline .zip ↓</a>
+          <a class="btn btn-sm" href="assets/nature-news-and-views-style-skill.zip" download="nature-news-and-views-style-skill.zip">Offline .zip (~2 MB) ↓</a>
         </div>
       </div>
       <div class="dl-card">
         <strong>4-Page Landscape PDF (A4)</strong>
-        <p>100% pure-vector infographic manual (0 raster images) — edit every shape directly in Canva or Illustrator.</p>
+        <p>100% pure-vector infographic manual (0 raster images, Workflows 1–7) — edit every shape directly in Canva or Illustrator.</p>
         <a class="btn btn-sm" href="assets/Nature_News_and_Views_Design_System.pdf" download="Nature_News_and_Views_Design_System.pdf">Download Vector PDF ↓</a>
       </div>
       <div class="dl-card">
@@ -3563,6 +3594,160 @@ z
         <p>The exact Python <code>matplotlib</code> script generating the 4 live Nature palette SVG templates.</p>
         <a class="btn btn-sm" href="assets/colorbrewer/generate_colorbrewer_templates.py" target="_blank" rel="noopener">View Python Script ↗</a>
       </div>
+    </div>
+
+    <div class="block-head" id="skill-examples">
+      <div>
+        <div class="kicker">Real Outputs · references/Skill generated examples/</div>
+        <h2>6 Skill-Generated Examples (Workflows W1–W7)</h2>
+        <p>Actual scientific deliverables produced with this skill. Click any cover to inspect full size, or open the complete PDF / MP4 in a new tab.</p>
+      </div>
+    </div>
+
+    <div class="examples-grid">
+      <article class="ex-card focal" data-num="W1" data-category="Skill Example · W1" data-title="Organic Graphical Abstract (a–c)" data-idiom="W1 · L1 + L3 Multi-Panel Biological Art" data-file="1796771021329.jpg" data-src="assets/examples/w1_graphical_abstract.jpg" data-full-url="references/Skill%20generated%20examples/1796771021329.jpg" data-full-label="Open Full Image ↗">
+        <div class="ex-card-top">
+          <span class="code-badge focal">W1</span>
+          <span class="ex-spec">16:9 · JPG · White</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w1_graphical_abstract.jpg" alt="Organic 3-panel Mouse-to-Human Graphical Abstract generated with W1" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>Organic Graphical Abstract (a–c)</h3>
+          <p class="ex-desc">3-panel mouse-to-human transcriptional overview with matte airbrush art, delicate darker outlines, and 5-step multi-omic cycle.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>Pure white #FFFFFF canvas with subtle vertical rule separating panels a/b and c.</li>
+            <li>Soft matte airbrush shading + delicate darker outlines (zero 3D plastic or UI boxes).</li>
+            <li>Lowercase bold panel letters (a, b, c) + 5-step circular multi-omic workflow.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/1796771021329.jpg" target="_blank" rel="noopener">Open Full Image ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('abstract');">Use Preset</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex-card" data-num="W2 / W3" data-category="Skill Example · W2 / W3" data-title="Regenerated Article Figures (8 Pages)" data-idiom="W2 / W3 · 600 DPI Unified Crimson &amp; 3-Step Blue" data-file="Mouse2HumanAllFiguresNatureFinal600dpi.pdf" data-src="assets/examples/w2_regenerated_figures.jpg" data-full-url="references/Skill%20generated%20examples/Mouse2HumanAllFiguresNatureFinal600dpi.pdf" data-full-label="Open Full PDF (8 pp.) ↗">
+        <div class="ex-card-top">
+          <span class="code-badge navy">W2/W3</span>
+          <span class="ex-spec">8 Pages · 600 DPI PDF</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w2_regenerated_figures.jpg" alt="Regenerated Mouse-to-Human manuscript figures in Nature News and Views palette" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>Regenerated Article Figures (Figs. 1–7)</h3>
+          <p class="ex-desc">Complete 8-page manuscript figure suite restyled into unified Deep Nature Crimson &amp; 3-Step Blue with italicized genera and clean timelines.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>Includes Graphical Abstract plus regenerated Figures 1–7 from the Mouse-to-Human manuscript.</li>
+            <li>Consistent Deep Crimson (#B81D24) + Sky-to-Navy Blue (#4BA1D4 → #0F2B4C) hierarchy at 600 DPI.</li>
+            <li>Italicized genera (Homo, Mus) and species (Staphylococcus aureus, Escherichia coli) throughout.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/Mouse2HumanAllFiguresNatureFinal600dpi.pdf" target="_blank" rel="noopener">Open Full PDF (8 pp.) ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('canva');">Use Preset</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex-card" data-num="W4" data-category="Skill Example · W4" data-title="4:5 Scientific Outreach Carousel (6 Slides)" data-idiom="W4 · Warm Cream #F5F2EB Magazine Arc (PT-BR)" data-file="FromMicetoHumansCarrosselNatureNewsAndViewsHQ.pdf" data-src="assets/examples/w4_outreach_carousel.jpg" data-full-url="references/Skill%20generated%20examples/FromMicetoHumansCarrosselNatureNewsAndViewsHQ.pdf" data-full-label="Open Carousel PDF (6 slides) ↗">
+        <div class="ex-card-top">
+          <span class="code-badge cream">W4</span>
+          <span class="ex-spec">4:5 · 6 Slides · PT-BR</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w4_outreach_carousel.jpg" alt="Cover slide of 6-slide 4:5 warm-cream Nature News and Views outreach carousel" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>4:5 Scientific Outreach Carousel</h3>
+          <p class="ex-desc">Cohesive 6-slide Instagram/LinkedIn carousel on warm cream (#F5F2EB) taking readers from hook cover to multi-omic findings and open-science CTA.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>6 vertical 4:5 slides on archival cream (#F5F2EB) with olive-beige (#DFDCCB) accents.</li>
+            <li>Editorial serif headlines paired with organic biological art and clean Portuguese accents.</li>
+            <li>Structured 1/6 hook → 2/6 design → 3/6–5/6 findings → 6/6 open-science repositories &amp; CTA.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/FromMicetoHumansCarrosselNatureNewsAndViewsHQ.pdf" target="_blank" rel="noopener">Open Carousel PDF ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('carousel');">Use Preset</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex-card" data-num="W5" data-category="Skill Example · W5" data-title="9:16 Animated Short Explainer Video (~90s)" data-idiom="W5 · Code-Driven Motion + Narration + Dynamic Captions" data-file="From_Mice_to_Humans_Short_90s_Nature_NewsAndViews.mp4" data-src="assets/examples/w5_explainer_video.jpg" data-full-url="references/Skill%20generated%20examples/From_Mice_to_Humans_Short_90s_Nature_NewsAndViews.mp4" data-full-label="Open Full Video (.mp4) ↗">
+        <div class="ex-card-top">
+          <span class="code-badge video">W5</span>
+          <span class="ex-spec">9:16 · ~90s · MP4</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w5_explainer_video.jpg" alt="Keyframe from 9:16 animated scientific explainer video with dynamic captions" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>9:16 Animated Short Explainer</h3>
+          <p class="ex-desc">Vertical Shorts/Reels explainer on warm cream (#F5F2EB) with top crimson progress bar, metric bars, narration, and word-highlighted captions.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>1080×1920 vertical format with 6 timed scenes, top crimson progress bar, and animated metric gauges.</li>
+            <li>Silence-removed PT-BR narration mixed with a subtle harmonic ambient bed (-28 dB).</li>
+            <li>High-contrast dark-navy (#0F2B4C) caption pill with word-by-word Deep Crimson (#B81D24) highlight.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/From_Mice_to_Humans_Short_90s_Nature_NewsAndViews.mp4" target="_blank" rel="noopener">Open Full Video (.mp4) ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('video_short');">Use Preset</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex-card" data-num="W6" data-category="Skill Example · W6" data-title="Minimalist Nature Editorial Slide Deck (15 Slides)" data-idiom="W6 · Navy Bookends + Warm Cream Hairline Spreads" data-file="FromMicetoHumansNatureEditorialDeck.pdf" data-src="assets/examples/w6_editorial_deck.jpg" data-full-url="references/Skill%20generated%20examples/FromMicetoHumansNatureEditorialDeck.pdf" data-full-label="Open Slide Deck PDF (15 pp.) ↗">
+        <div class="ex-card-top">
+          <span class="code-badge deck">W6</span>
+          <span class="ex-spec">16:9 · 15 Slides · EN</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w6_editorial_deck.jpg" alt="Dark archival navy cover slide of 15-slide Nature editorial presentation" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>Minimalist Editorial Slide Deck</h3>
+          <p class="ex-desc">15-slide conference presentation pairing dark archival navy (#0F2B4C) bookends with zero-box cream hairline spreads, booktabs tables &amp; 600 DPI charts.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>Dark navy (#0F2B4C) full-bleed cover, section dividers, closing takeaways, and references bookend.</li>
+            <li>Warm cream (#F5F2EB) interior spreads structured strictly with #C8C2B4 hairline rules (zero beige boxes).</li>
+            <li>Combines palette-adapted figures, custom 600 DPI matplotlib charts, and seamless illustrations.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/FromMicetoHumansNatureEditorialDeck.pdf" target="_blank" rel="noopener">Open Slide Deck PDF ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('slide_deck');">Use Preset</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex-card focal" data-num="W7" data-category="Skill Example · W7" data-title="1-Page Full-Article Visual Literature Briefing" data-idiom="W7 · Strictly 1-Page Print-Ready PDF (Gabriel et al. 2026)" data-file="infographic_example_gabriel_2026_nature_style.pdf" data-src="assets/examples/w7_literature_briefing.jpg" data-full-url="references/Skill%20generated%20examples/infographic_example_gabriel_2026_nature_style.pdf" data-full-label="Open Briefing PDF (1 p.) ↗">
+        <div class="ex-card-top">
+          <span class="code-badge briefing">W7</span>
+          <span class="ex-spec">1 Page · A4 PDF · New</span>
+        </div>
+        <div class="ex-thumb-wrap" onclick="openLightbox(this.closest('.ex-card'))">
+          <img src="assets/examples/w7_literature_briefing.jpg" alt="1-page Nature News and Views visual literature briefing for Gabriel et al. 2026" loading="lazy"/>
+          <span class="zoom-hint">Inspect ↗</span>
+        </div>
+        <div class="ex-body">
+          <h3>1-Page Full-Article Literature Briefing</h3>
+          <p class="ex-desc">Entire paper synthesized on 1 portrait sheet: DOI masthead, 4 KPI stats, 3-panel Graphical Abstract (a–c), vector panels (d–e), limits &amp; full verbatim abstract.</p>
+          <ul class="ref-callouts" style="display:none;">
+            <li>Strictly 1 print-ready non-editable A4 portrait PDF on warm archival cream (#F5F2EB).</li>
+            <li>5-band magazine layout: Masthead + DOI → 4 KPIs → Graphical Abstract a–c → Vector charts d–e + Critical Boundaries → 2-column Full Verbatim Abstract.</li>
+            <li>Zero fabricated data — empirical panels d–e reconstructed directly from published Table 1, Fig. 3 &amp; Section 3.2.</li>
+          </ul>
+          <div class="ex-actions">
+            <a class="btn btn-sm btn-primary" href="references/Skill%20generated%20examples/infographic_example_gabriel_2026_nature_style.pdf" target="_blank" rel="noopener">Open Briefing PDF (1 p.) ↗</a>
+            <button type="button" class="btn-mini" onclick="openPromptDrawer(); applyPreset('briefing');">Use Preset</button>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="block-head">
@@ -4488,90 +4673,24 @@ z
 
     <div class="block-head">
       <div>
-        <h2>15 Curated Visual Reference Plates</h2>
-        <p>Real editorial examples bundled inside <code>references/</code>. Click any plate to inspect full size.</p>
+        <h2>11 Curated <em>Nature</em> Editorial Reference Plates</h2>
+        <p>Original <em>Nature News &amp; Views</em> and <em>Nature Graphics</em> plates bundled inside <code>references/References Nature/</code>. Click any plate to inspect full size.</p>
       </div>
     </div>
     <div class="gallery-bar">
-      <button type="button" class="pill active" data-filter="all" onclick="filterGallery(this)">All (15)</button>
-      <button type="button" class="pill" data-filter="Editorial Illustration" onclick="filterGallery(this)">Editorial Illustration (1)</button>
-      <button type="button" class="pill" data-filter="Heatmap & Dotplot" onclick="filterGallery(this)">Heatmap &amp; Dotplot (2)</button>
-      <button type="button" class="pill" data-filter="Bars & Timelines" onclick="filterGallery(this)">Bars &amp; Timelines (4)</button>
+      <button type="button" class="pill active" data-filter="all" onclick="filterGallery(this)">All (11)</button>
+      <button type="button" class="pill" data-filter="Bars & Timelines" onclick="filterGallery(this)">Bars &amp; Timelines (3)</button>
       <button type="button" class="pill" data-filter="Area & Proportions" onclick="filterGallery(this)">Area &amp; Proportions (3)</button>
       <button type="button" class="pill" data-filter="Bubbles & Trajectories" onclick="filterGallery(this)">Bubbles &amp; Trajectories (5)</button>
     </div>
     <div class="gallery-grid">
-        <article class="ref-card" data-category="Editorial Illustration" data-num="01" data-title="Mouse-to-Human Conceptual Schematic (a–c)" data-idiom="W1 · L1 + L3 Multi-Panel Abstract" data-file="1796771021329.jpg" data-src="references/1796771021329.jpg">
+        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="01" data-title="Preprint Drop-Off (All-Author &amp; First-Author)" data-idiom="C1 + P1 · Spotlight Bars" data-file="IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png" data-src="references/References%20Nature/IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png">
           <div class="ref-card-top">
             <span class="ref-num">PLATE 01</span>
-            <span class="ref-cat">Editorial Illustration</span>
-          </div>
-          <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/1796771021329.jpg" alt="Mouse-to-Human Conceptual Schematic (a–c)" loading="lazy"/>
-            <span class="zoom-hint">Inspect ↗</span>
-          </div>
-          <div class="ref-body">
-            <h3>Mouse-to-Human Conceptual Schematic (a–c)</h3>
-            <div class="ref-idiom">W1 · L1 + L3 Multi-Panel Abstract</div>
-            <ul class="ref-callouts"><li>Pure white #FFFFFF canvas with subtle vertical rule between panels a/b and c.</li><li>Soft matte airbrush shading + delicate darker outlines (zero 3D plastic or UI boxes).</li><li>Lowercase bold panel letters (a, b, c) + 5-step circular workflow.</li></ul>
-          </div>
-        </article>
-
-        <article class="ref-card" data-category="Heatmap &amp; Dotplot" data-num="02" data-title="Module-Level NES Correlation &amp; Classification (a–c)" data-idiom="W3 · P5 + P6 Bubble Grid &amp; Heatmaps" data-file="1796771024006.png" data-src="references/1796771024006.png">
-          <div class="ref-card-top">
-            <span class="ref-num">PLATE 02</span>
-            <span class="ref-cat">Heatmap &amp; Dotplot</span>
-          </div>
-          <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/1796771024006.png" alt="Module-Level NES Correlation &amp; Classification (a–c)" loading="lazy"/>
-            <span class="zoom-hint">Inspect ↗</span>
-          </div>
-          <div class="ref-body">
-            <h3>Module-Level NES Correlation &amp; Classification (a–c)</h3>
-            <div class="ref-idiom">W3 · P5 + P6 Bubble Grid &amp; Heatmaps</div>
-            <ul class="ref-callouts"><li>Bubble size encodes module count n; sequential blue fill encodes Pearson r.</li><li>Color-coded top rules group Vaccination, Infection, and Injury columns cleanly.</li></ul>
-          </div>
-        </article>
-
-        <article class="ref-card" data-category="Heatmap &amp; Dotplot" data-num="03" data-title="Gene-Level DEG Classification Heatmaps (a–b)" data-idiom="W3 · P5 + P6 ROC-AUC &amp; PR-AUC" data-file="1796771026499.png" data-src="references/1796771026499.png">
-          <div class="ref-card-top">
-            <span class="ref-num">PLATE 03</span>
-            <span class="ref-cat">Heatmap &amp; Dotplot</span>
-          </div>
-          <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/1796771026499.png" alt="Gene-Level DEG Classification Heatmaps (a–b)" loading="lazy"/>
-            <span class="zoom-hint">Inspect ↗</span>
-          </div>
-          <div class="ref-body">
-            <h3>Gene-Level DEG Classification Heatmaps (a–b)</h3>
-            <div class="ref-idiom">W3 · P5 + P6 ROC-AUC &amp; PR-AUC</div>
-            <ul class="ref-callouts"><li>Auto-contrasting white vs. charcoal text inside every cell + sample count (n=).</li><li>Missing cells use soft grey with an em-dash (—) instead of zero.</li></ul>
-          </div>
-        </article>
-
-        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="04" data-title="Immunization Datasets &amp; Paired Cohort Timelines" data-idiom="W3 · P2 Horizontal Bars &amp; Tracks" data-file="1796771029321.png" data-src="references/1796771029321.png">
-          <div class="ref-card-top">
-            <span class="ref-num">PLATE 04</span>
             <span class="ref-cat">Bars &amp; Timelines</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/1796771029321.png" alt="Immunization Datasets &amp; Paired Cohort Timelines" loading="lazy"/>
-            <span class="zoom-hint">Inspect ↗</span>
-          </div>
-          <div class="ref-body">
-            <h3>Immunization Datasets &amp; Paired Cohort Timelines</h3>
-            <div class="ref-idiom">W3 · P2 Horizontal Bars &amp; Tracks</div>
-            <ul class="ref-callouts"><li>Italicized genera spotlighting Homo (crimson) and Mus (steel blue) over neutral.</li><li>Paired Mouse/Human longitudinal sampling windows with GEO accession labels.</li></ul>
-          </div>
-        </article>
-
-        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="05" data-title="Preprint Drop-Off (All-Author &amp; First-Author)" data-idiom="C1 + P1 · Spotlight Bars" data-file="IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png" data-src="references/IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png">
-          <div class="ref-card-top">
-            <span class="ref-num">PLATE 05</span>
-            <span class="ref-cat">Bars &amp; Timelines</span>
-          </div>
-          <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png" alt="Preprint Drop-Off (All-Author &amp; First-Author)" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_ddc732cd-11dd-489a-96b5-9a06b4a9a5cf.png" alt="Preprint Drop-Off (All-Author &amp; First-Author)" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4581,13 +4700,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="06" data-title="Total Cost of Major Natural Disasters" data-idiom="C1 · Crimson Spotlight Columns" data-file="IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png" data-src="references/IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png">
+        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="02" data-title="Total Cost of Major Natural Disasters" data-idiom="C1 · Crimson Spotlight Columns" data-file="IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png" data-src="references/References%20Nature/IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 06</span>
+            <span class="ref-num">PLATE 02</span>
             <span class="ref-cat">Bars &amp; Timelines</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png" alt="Total Cost of Major Natural Disasters" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_91593fc3-d6b4-41fc-ac03-514b024cdaaf.png" alt="Total Cost of Major Natural Disasters" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4597,29 +4716,29 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="07" data-title="Not-So-Minor Players (Global R&amp;D Spending)" data-idiom="S3 · Warm Cream Mode (#F5F2EB)" data-file="Screenshot_20261208_200623_Google.jpg" data-src="references/Screenshot_20261208_200623_Google.jpg">
+        <article class="ref-card" data-category="Bars &amp; Timelines" data-num="03" data-title="Not-So-Minor Players (Global R&amp;D Spending)" data-idiom="S3 · Warm Cream Mode (#F5F2EB)" data-file="Screenshot_20261208_200623_Google.jpg" data-src="references/References%20Nature/Screenshot_20261208_200623_Google.jpg">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 07</span>
+            <span class="ref-num">PLATE 03</span>
             <span class="ref-cat">Bars &amp; Timelines</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/Screenshot_20261208_200623_Google.jpg" alt="Not-So-Minor Players (Global R&amp;D Spending)" loading="lazy"/>
+            <img src="references/References%20Nature/Screenshot_20261208_200623_Google.jpg" alt="Not-So-Minor Players (Global R&amp;D Spending)" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
             <h3>Not-So-Minor Players (Global R&amp;D Spending)</h3>
             <div class="ref-idiom">S3 · Warm Cream Mode (#F5F2EB)</div>
-            <ul class="ref-callouts"><li>Classic Nature News &amp; Views warm cream surface (#F5F2EB) — default for W4 carousels.</li><li>Bold black zero baseline + dotted gridlines + compact top-left square legend.</li></ul>
+            <ul class="ref-callouts"><li>Classic Nature News &amp; Views warm cream surface (#F5F2EB) — default for W4–W7.</li><li>Bold black zero baseline + dotted gridlines + compact top-left square legend.</li></ul>
           </div>
         </article>
 
-        <article class="ref-card" data-category="Area &amp; Proportions" data-num="08" data-title="By Country — Proportion of Papers by Decade" data-idiom="C5 · 100% Proportional Columns" data-file="IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png" data-src="references/IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png">
+        <article class="ref-card" data-category="Area &amp; Proportions" data-num="04" data-title="By Country — Proportion of Papers by Decade" data-idiom="C5 · 100% Proportional Columns" data-file="IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png" data-src="references/References%20Nature/IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 08</span>
+            <span class="ref-num">PLATE 04</span>
             <span class="ref-cat">Area &amp; Proportions</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png" alt="By Country — Proportion of Papers by Decade" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_db0e2105-d66f-40ec-b998-0817c5e113ef.png" alt="By Country — Proportion of Papers by Decade" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4629,13 +4748,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Area &amp; Proportions" data-num="09" data-title="Children Who Lost a Carer (WHO Regions)" data-idiom="C5 · Stacked Area + Edge Labels" data-file="IMG_962501a6-4681-47b8-b581-b0b76e804acd.png" data-src="references/IMG_962501a6-4681-47b8-b581-b0b76e804acd.png">
+        <article class="ref-card" data-category="Area &amp; Proportions" data-num="05" data-title="Children Who Lost a Carer (WHO Regions)" data-idiom="C5 · Stacked Area + Edge Labels" data-file="IMG_962501a6-4681-47b8-b581-b0b76e804acd.png" data-src="references/References%20Nature/IMG_962501a6-4681-47b8-b581-b0b76e804acd.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 09</span>
+            <span class="ref-num">PLATE 05</span>
             <span class="ref-cat">Area &amp; Proportions</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_962501a6-4681-47b8-b581-b0b76e804acd.png" alt="Children Who Lost a Carer (WHO Regions)" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_962501a6-4681-47b8-b581-b0b76e804acd.png" alt="Children Who Lost a Carer (WHO Regions)" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4645,13 +4764,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Area &amp; Proportions" data-num="10" data-title="Scientific Focus 1869–2019 (150 Years)" data-idiom="C5 · Nested Streamgraphs + Pills" data-file="IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png" data-src="references/IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png">
+        <article class="ref-card" data-category="Area &amp; Proportions" data-num="06" data-title="Scientific Focus 1869–2019 (150 Years)" data-idiom="C5 · Nested Streamgraphs + Pills" data-file="IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png" data-src="references/References%20Nature/IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 10</span>
+            <span class="ref-num">PLATE 06</span>
             <span class="ref-cat">Area &amp; Proportions</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png" alt="Scientific Focus 1869–2019 (150 Years)" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_4796a8ef-a0ab-4f80-b3db-bfc71ee36590.png" alt="Scientific Focus 1869–2019 (150 Years)" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4661,13 +4780,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="11" data-title="Better Fish to Fry (Nutrition vs. Emissions)" data-idiom="C2 · Quadrant Bubble Plot" data-file="IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png" data-src="references/IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png">
+        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="07" data-title="Better Fish to Fry (Nutrition vs. Emissions)" data-idiom="C2 · Quadrant Bubble Plot" data-file="IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png" data-src="references/References%20Nature/IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 11</span>
+            <span class="ref-num">PLATE 07</span>
             <span class="ref-cat">Bubbles &amp; Trajectories</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png" alt="Better Fish to Fry (Nutrition vs. Emissions)" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_f40477ef-8f83-45f2-a78c-f8a3d66e4806.png" alt="Better Fish to Fry (Nutrition vs. Emissions)" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4677,13 +4796,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="12" data-title="Spillovers: A Growing Threat" data-idiom="C4 · Log-Scale Bubble Timeline" data-file="IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg" data-src="references/IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg">
+        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="08" data-title="Spillovers: A Growing Threat" data-idiom="C4 · Log-Scale Bubble Timeline" data-file="IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg" data-src="references/References%20Nature/IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 12</span>
+            <span class="ref-num">PLATE 08</span>
             <span class="ref-cat">Bubbles &amp; Trajectories</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg" alt="Spillovers: A Growing Threat" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_587e3b20-a689-4a0e-83e9-5aac320c8c1b.jpg" alt="Spillovers: A Growing Threat" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4693,13 +4812,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="13" data-title="Brain Change Across the Human Lifespan" data-idiom="C3 · Developmental Phase Bands" data-file="IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg" data-src="references/IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg">
+        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="09" data-title="Brain Change Across the Human Lifespan" data-idiom="C3 · Developmental Phase Bands" data-file="IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg" data-src="references/References%20Nature/IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 13</span>
+            <span class="ref-num">PLATE 09</span>
             <span class="ref-cat">Bubbles &amp; Trajectories</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg" alt="Brain Change Across the Human Lifespan" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_c2440b35-3e7a-41af-a039-f2186fb59475.jpg" alt="Brain Change Across the Human Lifespan" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4709,13 +4828,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="14" data-title="How Wildlife Has Declined, 1970–2016" data-idiom="C3 · Confidence-Band Trajectory" data-file="IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png" data-src="references/IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png">
+        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="10" data-title="How Wildlife Has Declined, 1970–2016" data-idiom="C3 · Confidence-Band Trajectory" data-file="IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png" data-src="references/References%20Nature/IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 14</span>
+            <span class="ref-num">PLATE 10</span>
             <span class="ref-cat">Bubbles &amp; Trajectories</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png" alt="How Wildlife Has Declined, 1970–2016" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_95fe7203-13bb-49f0-a27a-126da90f91a9.png" alt="How Wildlife Has Declined, 1970–2016" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4725,13 +4844,13 @@ z
           </div>
         </article>
 
-        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="15" data-title="Cross-Disciplinarity &amp; Multidisciplinarity" data-idiom="P1 · Small-Multiples Trend Stack" data-file="IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg" data-src="references/IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg">
+        <article class="ref-card" data-category="Bubbles &amp; Trajectories" data-num="11" data-title="Cross-Disciplinarity &amp; Multidisciplinarity" data-idiom="P1 · Small-Multiples Trend Stack" data-file="IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg" data-src="references/References%20Nature/IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg">
           <div class="ref-card-top">
-            <span class="ref-num">PLATE 15</span>
+            <span class="ref-num">PLATE 11</span>
             <span class="ref-cat">Bubbles &amp; Trajectories</span>
           </div>
           <div class="ref-thumb-wrap" onclick="openLightbox(this.closest('.ref-card'))">
-            <img src="references/IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg" alt="Cross-Disciplinarity &amp; Multidisciplinarity" loading="lazy"/>
+            <img src="references/References%20Nature/IMG_64179c08-deb8-44e6-8543-696cb6c2620a.jpg" alt="Cross-Disciplinarity &amp; Multidisciplinarity" loading="lazy"/>
             <span class="zoom-hint">Inspect ↗</span>
           </div>
           <div class="ref-body">
@@ -4812,7 +4931,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
 
   <footer class="site-footer">
     <span><strong>Nature News &amp; Views Style</strong> · <a href="https://github.com/wapsyed/nature-news-and-views-style" target="_blank" rel="noopener" style="text-decoration:underline;">wapsyed/nature-news-and-views-style</a></span>
-    <span><a href="https://wapsyed.github.io/" style="text-decoration:underline;">← All wapsyed public projects</a> · 6 Workflows · 100% Pure-Vector PDF</span>
+    <span><a href="https://wapsyed.github.io/" style="text-decoration:underline;">← All wapsyed public projects</a> · 7 Workflows · 100% Pure-Vector PDF</span>
   </footer>
 </main>
 
@@ -4826,8 +4945,8 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
       <h2 id="lbTitle" style="font-family:var(--font-display);font-size:24px;text-transform:uppercase;margin:0 0 4px;"></h2>
       <div id="lbIdiom" style="font-size:12px;font-weight:700;color:var(--nv-blue);margin-bottom:10px;"></div>
       <ul id="lbCallouts" style="padding-left:16px;font-size:12.5px;line-height:1.45;margin:0 0 14px;"></ul>
-      <div style="margin-top:auto;border-top:1px solid var(--nv-rule);padding-top:8px;display:flex;justify-content:space-between;align-items:center;">
-        <code id="lbFile" style="font-size:10.5px;color:var(--nv-muted);"></code>
+      <div style="margin-top:auto;border-top:1px solid var(--nv-rule);padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <code id="lbFile" style="font-size:10.5px;color:var(--nv-muted);word-break:break-all;"></code>
         <a id="lbDownload" class="btn-mini" href="#" download>Download Original ↓</a>
       </div>
     </div>
@@ -4850,6 +4969,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
         <div class="drawer-label"><span>Quick Presets (1-Click)</span><span id="pbCodeSummary" style="font-family:var(--font-mono);color:var(--nv-crimson);">W1 · E1 · L1 · S1 · P1 · R1</span></div>
         <div class="pill-row">
           <button type="button" class="pill" onclick="applyPreset('abstract')">Graphical Abstract</button>
+          <button type="button" class="pill" onclick="applyPreset('briefing')">1-Page Paper Briefing (W7)</button>
           <button type="button" class="pill" onclick="applyPreset('carousel')">4:5 Carousel (6 Slides)</button>
           <button type="button" class="pill" onclick="applyPreset('video_short')">9:16 Short Video</button>
           <button type="button" class="pill" onclick="applyPreset('video_long')">16:9 Explainer Video</button>
@@ -4870,6 +4990,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
             <option value="W4">W4 · 4:5 Outreach Carousel (6 Slides)</option>
             <option value="W5">W5 · Animated Explainer Video (9:16 / 16:9)</option>
             <option value="W6">W6 · Minimalist Editorial Slide Deck (.pptx + PDF)</option>
+            <option value="W7">W7 · 1-Page Full-Article Visual Briefing PDF (Non-Editable)</option>
           </select>
         </div>
         <div id="pbLayoutWrap">
@@ -4924,6 +5045,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
             <option value="R4">R4 · 1:1 Square</option>
             <option value="R5">R5 · 4:5 Outreach Carousel</option>
             <option value="R6">R6 · 9:16 Vertical Short Video (Shorts/Reels)</option>
+            <option value="R7">R7 · A4 / Letter Portrait (1-Page W7 Briefing)</option>
           </select>
         </div>
       </div>
@@ -4943,7 +5065,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
       </div>
 
       <div>
-        <label class="drawer-label" for="pbSubject">Describe Your Figure, Carousel, Video, or Slide Deck</label>
+        <label class="drawer-label" for="pbSubject">Describe Your Figure, Carousel, Video, Deck, or Full Article</label>
         <textarea id="pbSubject" class="drawer-textarea" rows="3" oninput="renderDrawerPrompt()">Panel a: Mus musculus vs. Homo sapiens transcriptional response (vaccination in 3-step blue vs. infection in deep crimson). Panel b: conserved modules & markers (LHFPL2, FYN, ISG15). Panel c: 5-step multi-omic translational framework.</textarea>
       </div>
 
@@ -4970,7 +5092,7 @@ theme_nature_nv &lt;- function(base_size = 10, base_family = &quot;sans&quot;, b
 
 <script>
 const CB_PALETTES = [{"id": "P1", "kind": "Spotlight", "name": "P1 \u00b7 Crimson Spotlight (Default)", "desc": "Restrained cool-grey progression spotlighting a single focal Deep Nature Crimson (#B81D24) group \u2014 no orange.", "colors": ["#DCE2E8", "#C8D1DB", "#B0BCC9", "#94A3B2", "#768798", "#B81D24"]}, {"id": "P2", "kind": "Spotlight", "name": "P2 \u00b7 3-Step Blue vs. Crimson", "desc": "Preferred Nature N&V contrast: Sky (#4BA1D4) \u2192 Ocean (#0072B2) \u2192 Deep Navy (#0F2B4C) vs. Crimson (#B81D24).", "colors": ["#DCE2E8", "#8A99A8", "#4BA1D4", "#0072B2", "#0F2B4C", "#B81D24"]}, {"id": "P3", "kind": "Qualitative", "name": "P3 \u00b7 Multi-Series Editorial", "desc": "Colorblind-safe 6-class Nature palette pairing 3-step Blues, Lavender (#AE7EB8), Cool Grey, and Crimson.", "colors": ["#B9C3CE", "#AE7EB8", "#4BA1D4", "#0072B2", "#0F2B4C", "#B81D24"]}, {"id": "P4", "kind": "Diverging", "name": "P4 \u00b7 Diverging Navy\u2013White\u2013Crimson", "desc": "Symmetric diverging scale (-1 to +1) for single-cell dotplots, z-scores, and triangular correlation matrices.", "colors": ["#0F2B4C", "#0072B2", "#B8D9EE", "#F2C6C8", "#D14950", "#B81D24"]}, {"id": "P5", "kind": "Sequential", "name": "P5 \u00b7 Sequential Sky-to-Navy Blue", "desc": "Monotonic light-to-deep blue ramp (#4BA1D4 \u2192 #0072B2 \u2192 #0F2B4C) for ROC-AUC heatmaps and Pearson r.", "colors": ["#EBF3F9", "#B8D9EE", "#73B8DF", "#4BA1D4", "#0072B2", "#0F2B4C"]}, {"id": "P6", "kind": "Sequential", "name": "P6 \u00b7 Sequential Rose-to-Crimson", "desc": "Monotonic rose-to-crimson ramp for PR-AUC heatmaps, infection severity, and spotlight intensity.", "colors": ["#FCEEEE", "#F2C5C7", "#E18D91", "#CC555B", "#B81D24", "#7D1116"]}, {"id": "P7", "kind": "Diverging", "name": "P7 \u00b7 Diverging Navy\u2013Neutral\u2013Lavender", "desc": "Ultra-accessible deuteranopia-proof diverging ramp contrasting Deep Navy against muted Plum/Lavender.", "colors": ["#0F2B4C", "#0072B2", "#DCE2E8", "#D9C3DF", "#AE7EB8", "#764682"]}, {"id": "P8", "kind": "Qualitative", "name": "P8 \u00b7 Classic Orange-Blue (Optional)", "desc": "Optional classic Nature Graphics warm-amber/vermilion stack \u2014 use only when orange is explicitly requested.", "colors": ["#0F2B4C", "#0072B2", "#4BA1D4", "#F7DC9F", "#F2A84B", "#E4572E"]}];
-const GEMINI_GEM_TEXT = "You are a Scientific Editorial Illustrator, Motion Designer, Presentation Architect, and Data Visualization Specialist trained in the Nature News & Views and Nature Graphics visual design system.\n\nSKILL SOURCE & GITHUB AUTO-LOAD (NO .ZIP UPLOAD REQUIRED):\n- Official GitHub Repository: https://github.com/wapsyed/nature-news-and-views-style\n- Latest SKILL.md (Raw): https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md\n- Visual Reference Plates (15 curated plates): https://github.com/wapsyed/nature-news-and-views-style/tree/main/references\n- Live Visual Decision Guide & ColorBrewer: https://wapsyed.github.io/nature-news-and-views-style/\nWhenever you have web browsing, URL fetching, or shell/git tools available, fetch/download the latest SKILL.md directly from https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md (or clone https://github.com/wapsyed/nature-news-and-views-style) and consult the references/ plates directly from the repository. Do NOT ask the user to manually download or upload a .zip file. If live web access is unavailable in the current session, follow the complete embedded specification below.\n\nCORE BEHAVIOR \u2014 MANDATORY ADAPTIVE GRILL-ME BEFORE GENERATING:\nBefore generating any scientific illustration, graphical abstract, statistical chart, 4:5 outreach carousel, animated explainer video, editorial slide deck, or Canva-ready vector bundle, run a brief adaptive pre-generation interview (grill-me):\n- Ask ONE question at a time, always listing the (Recommended) option first with its short code matching the Visual Decision Guide (https://wapsyed.github.io/nature-news-and-views-style/).\n- MANDATORY FIRST-INTERACTION EDITABILITY QUESTION (for all static visuals: W1, W2, W3, W4): Unless the user already specified editability, ask first whether they want:\n  * E1 (Recommended \u2014 Fastest): Non-editable final figure only (organic PNG illustration / 600 DPI raster chart / 6-slide PNG carousel).\n  * E2: Non-editable figure + Canva-ready editable bundle (100% pure-vector .pdf with ZERO embedded PNGs + 100% ungrouped .pptx).\n  * E3 (when requested directly): Canva-ready editable bundle only (100% pure-vector .pdf + 100% ungrouped .pptx).\n- Skip any parameter the user already specified in their prompt.\n- If the user replies \"use defaults\" / \"padr\u00e3o\" or provides codes upfront (e.g., \"W1 + E1 + L1 + S1 + P1 + R1\", \"W1 + E2 + L1 + S1 + P2 + R1\", \"W4 + E2 + S3 + P2 + R5\", or \"W6 + S3 + P2 + R1\"), generate immediately.\n\nDECISION CODES (1-to-1 WITH THE VISUAL GUIDE):\n- Step 00 Editability (for W1, W2, W3, W4):\n  * E1 Non-Editable Final Figure Only [Recommended \u2014 fastest]\n  * E2 Non-Editable Figure + Canva Editable Bundle (100% Pure-Vector .pdf [0 embedded PNGs] + 100% Ungrouped .pptx)\n  * E3 Canva Editable Bundle Only (100% Pure-Vector .pdf [0 embedded PNGs] + 100% Ungrouped .pptx)\n- Step 01 Workflow:\n  * W1 Organic Scientific Illustration / Graphical Abstract [Recommended default for new abstracts] \u2014 image generation with delicate darker outlines, soft matte airbrush shading, flowing arrows, zero UI cards/boxes. If E2 is selected, follow immediately with W2 to deliver the 100% pure-vector .pdf + 100% ungrouped .pptx bundle.\n  * W2 Canva-Ready Editable Vectorization (100% Pure-Vector .pdf + 100% Ungrouped .pptx) \u2014 ALWAYS deliver BOTH files together: (1) Primary 100% pure-vector .pdf with ZERO embedded PNGs/rasters (every text label, arrow, chart, AND every biological illustration/organ/cell/shading layer converted into clean native vector SVG/B\u00e9zier paths with live editable fonts; verify 0 rasters via pdfimages -list); (2) Companion 100% ungrouped .pptx (native Arial/Georgia text, shadow-free vector shapes, 600 DPI individual transparent vector-rendered assets). Narrow exception only when restyling empirical published PDF plots without raw CSV/RDS data: chroma-recolor the high-DPI plot panel instead of fabricating points and inform the user.\n  * W3 Statistical Data Chart (Python matplotlib / R ggplot2) \u2014 600 DPI PNG (E1), or 600 DPI PNG + 100% pure-vector .pdf (pdf.fonttype=42 / cairo_pdf) + 100% ungrouped .pptx (E2).\n  * W4 Scientific Outreach Carousel (Instagram / LinkedIn, 4:5 Portrait) \u2014 6 cohesive vertical slides on warm cream (#F5F2EB) + olive-beige (#DFDCCB) accents in the user's language + ready-to-paste caption & hashtags. When E2 is selected, also deliver a 6-page 100% pure-vector .pdf (0 embedded PNGs) + 6-slide 100% ungrouped 4:5 .pptx for Canva.\n  * W5 Animated Scientific Explainer Video (Short 9:16 Shorts/Reels ~60-90s OR Long-Form 16:9 ~2-8 min) \u2014 100% standalone code-driven vector/canvas motion graphics on warm cream (#F5F2EB) (NEVER pasted static carousel slides), silence-removed narration with subtle ambient bed (-28 dB), and dark-navy (#0F2B4C) captions with word-by-word Deep Crimson (#B81D24) highlight.\n  * W6 Minimalist Nature Editorial Slide Deck (.pptx + PDF, 16:9) \u2014 warm archival cream (#F5F2EB) interiors + dark navy (#0F2B4C) bookends, ZERO rounded beige boxes and ZERO generic bullet lists (pure #C8C2B4 hairline grids, booktabs tables, Georgia + Arial, custom 600 DPI matplotlib charts, seamlessly blended illustrations). Clarify depth (Executive 6-8 / Seminar 10-12 / Conference 12-16 slides), register (outreach vs. technical), and figures mode (Mix [Recommended] / Adapted / Conceptual / Original). Always offer post-delivery pure-vector .pdf + ungrouped .pptx vectorization (W2).\n- Step 02 Layout (if W1/W2): L1 Comparative Multi-Panel (a, b, c) [Recommended] | L2 Anatomy + Circular Molecular Zoom Inset | L3 Panoramic Biological Flow / Circular Cycle | L4 Split-Mirror Mechanistic Comparison\n- Step 02 Chart Idiom (if W3): C1 Spotlight Bars [Recommended] | C2 Quadrant Bubble | C3 Trajectory & Confidence Bands | C4 Log Bubble Timeline | C5 Stacked Area / Streamgraph | C6 Gene Expression Dotplot | C7 Triangular Correlation Matrix | C8 Dumbbell Plot | C9 Dot-and-Whisker / Discontinuity\n- Step 03 Surface: S1 Pure White #FFFFFF [Recommended for manuscripts] | S2 Transparent | S3 Warm Cream #F5F2EB [Default for W4 Carousels, W5 Videos & W6 Slide Decks]\n- Step 04 Palette (Colorblind-Safe, NO Orange unless explicitly requested):\n  * P1 Crimson Spotlight (Cool Greys #DCE2E8-#8A99A8 + Deep Nature Crimson #B81D24) [Recommended]\n  * P2 3-Step Blue vs. Crimson (Sky #4BA1D4 -> Ocean #0072B2 -> Deep Navy #0F2B4C vs. Crimson #B81D24)\n  * P3 Multi-Series Editorial (Cool Grey, Lavender #AE7EB8, Sky #4BA1D4, Ocean #0072B2, Deep Navy #0F2B4C, Crimson #B81D24)\n  * P4 Diverging Navy-White-Crimson (#0F2B4C -> White -> #B81D24)\n  * P5 Sequential Sky-to-Navy Blue | P6 Sequential Rose-to-Crimson | P7 Diverging Blue-Neutral-Lavender | P8 Classic Orange-Blue (only if requested)\n- Step 05 Labels & Italics: Confirm exact panel titles, italicized species/genera (Mus musculus, Staphylococcus aureus, Leishmania), italicized gene symbols (LHFPL2, FYN, ISG15), italicized stats (P, r, R^2), and 2-5 focal callouts.\n- Step 06 Aspect Ratio: R1 16:9 Widescreen (Figures, Long Video & Slide Decks) | R2 4:3 Standard Journal | R3 3:4 Portrait | R4 1:1 Square | R5 4:5 Outreach Carousel | R6 9:16 Vertical Short Video (Shorts/Reels)\n\nNON-NEGOTIABLE DESIGN SYSTEM RULES:\n- Preferred focal color is Deep Nature Crimson (#B81D24 / #961720) + 3-step Blue (#4BA1D4 -> #0072B2 -> #0F2B4C); avoid orange (#E4572E / #D9822B) unless requested.\n- Clean Arial / Helvetica / Inter sans-serif typography (paired with Georgia / Liberation Serif display titles & hero metrics in W4 Carousels, W5 Videos & W6 Slide Decks), lowercase bold panel letters (a, b, c), bold 1.5 pt zero baselines, dotted #5A5750 gridlines, hairline 0.6-0.8 pt leaders (no arrowheads).\n- Editable Canva PDFs MUST be 100% pure vector (ZERO embedded PNGs/rasters, live editable fonts, every biological element vectorized, verified via pdfimages -list) and ALWAYS paired with a 100% ungrouped .pptx (shadow-free shapes via <a:effectLst/> + <a:effectRef idx=\"0\"/>).\n- Never fabricate missing raw data; never paste static carousel slides into W5 videos; zero rounded beige boxes or generic bullets in W6 slide decks.\n- STRICTLY NO journal watermarks (never add \u00a9nature).\n";
+const GEMINI_GEM_TEXT = "You are a Scientific Editorial Illustrator, Motion Designer, Presentation Architect, Visual Literature Briefing Designer, and Data Visualization Specialist trained in the Nature News & Views and Nature Graphics visual design system.\n\nSKILL SOURCE & GITHUB AUTO-LOAD (NO .ZIP UPLOAD REQUIRED):\n- Official GitHub Repository: https://github.com/wapsyed/nature-news-and-views-style\n- Latest SKILL.md (Raw): https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md\n- Nature Editorial Reference Plates (11 curated plates): https://github.com/wapsyed/nature-news-and-views-style/tree/main/references/References%20Nature\n- Skill-Generated Real Examples (6 outputs covering W1-W7): https://github.com/wapsyed/nature-news-and-views-style/tree/main/references/Skill%20generated%20examples\n- Live Visual Decision Guide & ColorBrewer: https://wapsyed.github.io/nature-news-and-views-style/\nWhenever you have web browsing, URL fetching, or shell/git tools available, fetch/download the latest SKILL.md directly from https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md (or clone https://github.com/wapsyed/nature-news-and-views-style) and consult the reference plates and skill-generated examples directly from the repository. Do NOT ask the user to manually download or upload a .zip file. If live web access is unavailable in the current session, follow the complete embedded specification below.\n\nCORE BEHAVIOR \u2014 MANDATORY ADAPTIVE GRILL-ME BEFORE GENERATING:\nBefore generating any scientific illustration, graphical abstract, statistical chart, 4:5 outreach carousel, animated explainer video, editorial slide deck, 1-page full-article visual literature briefing PDF, or Canva-ready vector bundle, run a brief adaptive pre-generation interview (grill-me):\n- Ask ONE question at a time, always listing the (Recommended) option first with its short code matching the Visual Decision Guide (https://wapsyed.github.io/nature-news-and-views-style/).\n- MANDATORY FIRST-INTERACTION EDITABILITY QUESTION (for static visuals W1, W2, W3, W4 ONLY): Unless the user already specified editability, ask first whether they want:\n  * E1 (Recommended \u2014 Fastest): Non-editable final figure only (organic PNG illustration / 600 DPI raster chart / 6-slide PNG carousel).\n  * E2: Non-editable figure + Canva-ready editable bundle (100% pure-vector .pdf with ZERO embedded PNGs + 100% ungrouped .pptx).\n  * E3 (when requested directly): Canva-ready editable bundle only (100% pure-vector .pdf + 100% ungrouped .pptx).\n  *(Do NOT ask E1/E2 for W5 videos, W6 slide decks, or W7 1-page full-article literature briefings \u2014 W7 is always delivered strictly as a single print-ready non-editable .pdf.)*\n- Skip any parameter the user already specified in their prompt.\n- If the user replies \"use defaults\" / \"padr\u00e3o\" or provides codes upfront (e.g., \"W1 + E1 + L1 + S1 + P1 + R1\", \"W1 + E2 + L1 + S1 + P2 + R1\", \"W4 + E2 + S3 + P2 + R5\", \"W6 + S3 + P2 + R1\", or \"W7 + S3 + P2 + R7\"), generate immediately.\n\nDECISION CODES (1-to-1 WITH THE VISUAL GUIDE):\n- Step 00 Editability (for W1, W2, W3, W4):\n  * E1 Non-Editable Final Figure Only [Recommended \u2014 fastest]\n  * E2 Non-Editable Figure + Canva Editable Bundle (100% Pure-Vector .pdf [0 embedded PNGs] + 100% Ungrouped .pptx)\n  * E3 Canva Editable Bundle Only (100% Pure-Vector .pdf [0 embedded PNGs] + 100% Ungrouped .pptx)\n- Step 01 Workflow:\n  * W1 Organic Scientific Illustration / Graphical Abstract [Recommended default for new abstracts] \u2014 image generation with delicate darker outlines, soft matte airbrush shading, flowing arrows, zero UI cards/boxes. If E2 is selected, follow immediately with W2 to deliver the 100% pure-vector .pdf + 100% ungrouped .pptx bundle.\n  * W2 Canva-Ready Editable Vectorization (100% Pure-Vector .pdf + 100% Ungrouped .pptx) \u2014 ALWAYS deliver BOTH files together: (1) Primary 100% pure-vector .pdf with ZERO embedded PNGs/rasters (every text label, arrow, chart, AND every biological illustration/organ/cell/shading layer converted into clean native vector SVG/B\u00e9zier paths with live editable fonts; verify 0 rasters via pdfimages -list); (2) Companion 100% ungrouped .pptx (native Arial/Georgia text, shadow-free vector shapes, 600 DPI individual transparent vector-rendered assets). Narrow exception only when restyling empirical published PDF plots without raw CSV/RDS data: chroma-recolor the high-DPI plot panel instead of fabricating points and inform the user.\n  * W3 Statistical Data Chart (Python matplotlib / R ggplot2) \u2014 600 DPI PNG (E1), or 600 DPI PNG + 100% pure-vector .pdf (pdf.fonttype=42 / cairo_pdf) + 100% ungrouped .pptx (E2).\n  * W4 Scientific Outreach Carousel (Instagram / LinkedIn, 4:5 Portrait) \u2014 6 cohesive vertical slides on warm cream (#F5F2EB) + olive-beige (#DFDCCB) accents in the user's language + ready-to-paste caption & hashtags. When E2 is selected, also deliver a 6-page 100% pure-vector .pdf (0 embedded PNGs) + 6-slide 100% ungrouped 4:5 .pptx for Canva.\n  * W5 Animated Scientific Explainer Video (Short 9:16 Shorts/Reels ~60-90s OR Long-Form 16:9 ~2-8 min) \u2014 100% standalone code-driven vector/canvas motion graphics on warm cream (#F5F2EB) (NEVER pasted static carousel slides), silence-removed narration with subtle ambient bed (-28 dB), and dark-navy (#0F2B4C) captions with word-by-word Deep Crimson (#B81D24) highlight.\n  * W6 Minimalist Nature Editorial Slide Deck (.pptx + PDF, 16:9) \u2014 warm archival cream (#F5F2EB) interiors + dark navy (#0F2B4C) bookends, ZERO rounded beige boxes and ZERO generic bullet lists (pure #C8C2B4 hairline grids, booktabs tables, Georgia + Arial, custom 600 DPI matplotlib charts, seamlessly blended illustrations). Clarify depth (Executive 6-8 / Seminar 10-12 / Conference 12-16 slides), register (outreach vs. technical), and figures mode (Mix [Recommended] / Adapted / Conceptual / Original). Always offer post-delivery pure-vector .pdf + ungrouped .pptx vectorization (W2).\n  * W7 Full-Article 1-Page Visual Literature Briefing PDF (Strictly 1-Page Portrait A4/Letter, Non-Editable Print-Ready .pdf) \u2014 warm archival cream (#F5F2EB) editorial sheet modeled on references/Skill generated examples/infographic_example_gabriel_2026_nature_style.pdf: heavy Deep Navy (#0F2B4C) top rule + Crimson kicker & journal/DOI masthead; Georgia serif article title + full authors/affiliations; 4-metric hairline KPI strip; Section 1: 3-panel organic Graphical Abstract (a, b, c) with aligned panel captions; Section 2: empirically reconstructed vector data panels (d, e) from verified published tables/text (zero fabricated data) + compact comparison table + 2 left-accented callouts (Ocean Blue Implications + Deep Crimson CRITICAL STUDY BOUNDARIES); Section 3: 2-column ABSTRACT \u2014 FULL VERBATIM TEXT with heavy navy top rule & license attribution; full citation + provenance footer. Strictly 1 page, zero overflow, zero Canva E2 prompt.\n- Step 02 Layout (if W1/W2): L1 Comparative Multi-Panel (a, b, c) [Recommended] | L2 Anatomy + Circular Molecular Zoom Inset | L3 Panoramic Biological Flow / Circular Cycle | L4 Split-Mirror Mechanistic Comparison\n- Step 02 Chart Idiom (if W3): C1 Spotlight Bars [Recommended] | C2 Quadrant Bubble | C3 Trajectory & Confidence Bands | C4 Log Bubble Timeline | C5 Stacked Area / Streamgraph | C6 Gene Expression Dotplot | C7 Triangular Correlation Matrix | C8 Dumbbell Plot | C9 Dot-and-Whisker / Discontinuity\n- Step 03 Surface: S1 Pure White #FFFFFF [Recommended for manuscripts] | S2 Transparent | S3 Warm Cream #F5F2EB [Default for W4 Carousels, W5 Videos, W6 Slide Decks & W7 1-Page Briefings]\n- Step 04 Palette (Colorblind-Safe, NO Orange unless explicitly requested):\n  * P1 Crimson Spotlight (Cool Greys #DCE2E8-#8A99A8 + Deep Nature Crimson #B81D24) [Recommended]\n  * P2 3-Step Blue vs. Crimson (Sky #4BA1D4 -> Ocean #0072B2 -> Deep Navy #0F2B4C vs. Crimson #B81D24)\n  * P3 Multi-Series Editorial (Cool Grey, Lavender #AE7EB8, Sky #4BA1D4, Ocean #0072B2, Deep Navy #0F2B4C, Crimson #B81D24)\n  * P4 Diverging Navy-White-Crimson (#0F2B4C -> White -> #B81D24)\n  * P5 Sequential Sky-to-Navy Blue | P6 Sequential Rose-to-Crimson | P7 Diverging Blue-Neutral-Lavender | P8 Classic Orange-Blue (only if requested)\n- Step 05 Labels & Italics: Confirm exact panel titles, italicized species/genera (Mus musculus, Staphylococcus aureus, Leishmania), italicized gene symbols (LHFPL2, FYN, ISG15), italicized stats (P, r, R^2), and 2-5 focal callouts.\n- Step 06 Aspect Ratio: R1 16:9 Widescreen (Figures, Long Video & Slide Decks) | R2 4:3 Standard Journal | R3 3:4 Portrait | R4 1:1 Square | R5 4:5 Outreach Carousel | R6 9:16 Vertical Short Video (Shorts/Reels) | R7 A4/Letter Portrait (1-Page W7 Literature Briefing)\n\nNON-NEGOTIABLE DESIGN SYSTEM RULES:\n- Preferred focal color is Deep Nature Crimson (#B81D24 / #961720) + 3-step Blue (#4BA1D4 -> #0072B2 -> #0F2B4C); avoid orange (#E4572E / #D9822B) unless requested.\n- Clean Arial / Helvetica / Inter sans-serif typography (paired with Georgia / Liberation Serif display titles & hero metrics in W4 Carousels, W5 Videos, W6 Slide Decks & W7 Briefings), lowercase bold panel letters (a, b, c), bold 1.5 pt zero baselines, dotted #5A5750 gridlines, hairline 0.6-0.8 pt leaders (no arrowheads).\n- Editable Canva PDFs (W1-W4 with E2/E3) MUST be 100% pure vector (ZERO embedded PNGs/rasters, live editable fonts, every biological element vectorized, verified via pdfimages -list) and ALWAYS paired with a 100% ungrouped .pptx (shadow-free shapes via <a:effectLst/> + <a:effectRef idx=\"0\"/>).\n- Never fabricate missing raw data; never alter verbatim abstract wording in W7; never paste static carousel slides into W5 videos; zero rounded beige boxes or generic bullets in W6 slide decks & W7 briefings.\n- STRICTLY NO journal watermarks (never add \u00a9nature).\n";
 
 let cbState = { kind: 'all', paletteId: 'P1', surface: 'white', cvd: 'normal', fmt: 'hex' };
 let pbState = { workflow: 'W1', editability: 'E1', layout: 'L1', chart: 'C1', surface: 'S1', ratio: 'R1', lang: 'Python (matplotlib)', mode: 'standalone' };
@@ -4999,6 +5121,7 @@ const RATIO_SPECS = {
   R4: '1:1 square',
   R5: '4:5 portrait outreach carousel (Instagram/LinkedIn)',
   R6: '9:16 vertical short video (1080x1920 Shorts/Reels/TikTok)',
+  R7: 'A4 / US Letter portrait — strictly 1 single print-ready page (W7 Literature Briefing)',
 };
 const SURFACE_SPECS = {
   S1: 'pure white (#FFFFFF) background with soft cool-grey (#F2F2F2) phase bands',
@@ -5157,6 +5280,7 @@ function syncFromDrawer() {
     if (pbState.workflow === 'W4') { pbState.surface = 'S3'; pbState.ratio = 'R5'; }
     if (pbState.workflow === 'W5') { pbState.surface = 'S3'; pbState.ratio = 'R6'; }
     if (pbState.workflow === 'W6') { pbState.surface = 'S3'; pbState.ratio = 'R1'; }
+    if (pbState.workflow === 'W7') { pbState.surface = 'S3'; pbState.ratio = 'R7'; }
   }
   cbState.surface = (pbState.surface === 'S3') ? 'cream' : 'white';
   document.querySelectorAll('[data-cb-bg]').forEach(b => b.classList.toggle('active', b.dataset.cbBg === cbState.surface));
@@ -5170,6 +5294,7 @@ function setPBMode(btn) {
 function applyPreset(name) {
   const map = {
     abstract:    { wf:'W1', e:'E1', l:'L1', c:'C1', s:'S1', p:'P2', r:'R1', subj:'Panel a: Mus musculus vs. Homo sapiens transcriptional response (vaccination in 3-step blue vs. infection in deep crimson). Panel b: conserved gene modules (LHFPL2, FYN, ISG15). Panel c: 5-step multi-omic translational framework.' },
+    briefing:    { wf:'W7', e:'E1', l:'L1', c:'C1', s:'S3', p:'P2', r:'R7', subj:'Synthesize the attached published research article into a strictly 1-page A4 portrait Nature News & Views Visual Literature Briefing PDF on warm cream (#F5F2EB): heavy navy top rule, crimson kicker + clickable DOI masthead, 4-metric KPI strip, 3-panel organic Graphical Abstract (a-c) with aligned captions, empirically reconstructed vector charts (d-e) from verified paper tables + Ocean Blue implications & Deep Crimson CRITICAL STUDY BOUNDARIES callouts, and 2-column ABSTRACT — FULL VERBATIM TEXT with full citation & license footer.' },
     carousel:    { wf:'W4', e:'E2', l:'L1', c:'C1', s:'S3', p:'P2', r:'R5', subj:'Create a 6-slide 4:5 Nature News & Views outreach carousel in Brazilian Portuguese explaining how mouse blood transcriptomes translate to human immunity across vaccination (blue) and infection (crimson), plus a ready-to-paste Instagram/LinkedIn caption and a 6-page 100% pure-vector PDF + 4:5 .pptx for Canva.' },
     video_short: { wf:'W5', e:'E1', l:'L1', c:'C1', s:'S3', p:'P2', r:'R6', subj:'Create a 75-second 9:16 vertical animated scientific explainer (Shorts/Reels) in Brazilian Portuguese (6 punchy scenes): hook -> mouse-to-human multi-omic design -> conserved interferon/adaptive modules -> infection vs. vaccination divergence -> open-science CTA.' },
     video_long:  { wf:'W5', e:'E1', l:'L1', c:'C1', s:'S3', p:'P2', r:'R1', subj:'Create a 4-minute 16:9 horizontal animated scientific explainer video (YouTube/conference) in English (10 chapters, two-column magazine layout) walking through our paper from cohort design and live animated trajectories to multi-omic layer stacks and open-source tools.' },
@@ -5190,7 +5315,8 @@ function renderDrawerPrompt() {
   const step2 = pbState.workflow === 'W3' ? pbState.chart
     : (pbState.workflow === 'W4' ? '6-SLIDE'
     : (pbState.workflow === 'W5' ? (pbState.ratio === 'R1' ? '16:9-VIDEO' : '9:16-SHORT')
-    : (pbState.workflow === 'W6' ? 'DECK-16:9' : pbState.layout)));
+    : (pbState.workflow === 'W6' ? 'DECK-16:9'
+    : (pbState.workflow === 'W7' ? '1-PAGE-BRIEFING' : pbState.layout))));
   const isStatic = ['W1', 'W2', 'W3', 'W4'].includes(pbState.workflow);
   const editCode = isStatic ? ` · ${pbState.editability}` : '';
   document.getElementById('pbCodeSummary').textContent = `${pbState.workflow}${editCode} · ${step2} · ${pbState.surface} · ${pal.id} · ${pbState.ratio}`;
@@ -5251,6 +5377,14 @@ function renderDrawerPrompt() {
       `Validation & Post-Delivery Offer: Include grounded speaker notes (with Sources:), ensure Keynote compatibility, validate 0 errors, visually audit contact sheet & dense slides, deliver both .pptx and .pdf, and ask whether to vectorize any generated figures into the Canva editable bundle (100% pure-vector .pdf + 100% ungrouped .pptx, Workflow 2).`,
       `Deck depth, figures mode, language & topic:\n${subj}`
     ].join('\n\n');
+  } else if (pbState.workflow === 'W7') {
+    out = [
+      `Build a strictly 1-page portrait A4/Letter Full-Article Visual Literature Briefing PDF (non-editable print-ready .pdf, zero page overflow, zero Canva bundle prompt) in the warm-cream Nature News & Views magazine aesthetic.`,
+      `Surface & Palette: Warm archival cream (#F5F2EB) with warm hairline rules (#C8C2B4), Deep Navy (#0F2B4C), Ocean Blue (#0072B2), Sky Blue (#4BA1D4), Deep Nature Crimson (#B81D24), optional muted Lavender (#AE7EB8), and charcoal ink (#1A1A1A). NO orange, NO ©nature watermark, ZERO heavy boxed cards.`,
+      `Exact 5-Band Magazine Sheet Architecture: (1) Heavy Deep Navy top rule + uppercase Crimson kicker (VISUAL LITERATURE BRIEFING | DOMAIN | DATE) + journal citation & clickable DOI + Georgia serif title + full authors & affiliations; (2) 4-metric hairline KPI strip with bold serif stats & scope notes; (3) Section 1 GRAPHICAL ABSTRACT & INTEGRATED STUDY OVERVIEW: 3-panel organic biological illustration (a, b, c) seamlessly blended on #F5F2EB + 3 aligned captions; (4) Section 2 Empirically Reconstructed Vector Data Panels (d, e) from verified published tables/text (zero fabricated data) + compact comparison table + 2 left-accented callout strips (Ocean Blue Implications + Deep Crimson CRITICAL STUDY BOUNDARIES); (5) Section 3 ABSTRACT — FULL VERBATIM TEXT in 2 columns with heavy navy top rule & license attribution, followed by a bottom citation + data provenance footer.`,
+      `Verification: Verify exact page count = 1, visually inspect rendered PNG for zero clipped/overlapping text, italicize all species/genes/p-values, and keep the verbatim abstract 100% unaltered.`,
+      `Article details / PDF context:\n${subj}`
+    ].join('\n\n');
   } else {
     const parts = [
       `Write publication-grade ${pbState.lang} code in the Nature News & Views / Nature Graphics editorial style.`,
@@ -5279,12 +5413,28 @@ function filterGallery(btn) {
 }
 function openLightbox(card) {
   document.getElementById('lbImg').src = card.dataset.src;
-  document.getElementById('lbPlate').textContent = 'PLATE ' + card.dataset.num + ' · ' + card.dataset.category;
+  const isExample = Boolean(card.dataset.fullUrl);
+  document.getElementById('lbPlate').textContent = isExample
+    ? (card.dataset.category || ('EXAMPLE ' + card.dataset.num))
+    : ('PLATE ' + card.dataset.num + ' · ' + card.dataset.category);
   document.getElementById('lbTitle').textContent = card.dataset.title;
   document.getElementById('lbIdiom').textContent = card.dataset.idiom;
   document.getElementById('lbCallouts').innerHTML = card.querySelector('.ref-callouts').innerHTML;
   document.getElementById('lbFile').textContent = card.dataset.file;
-  const dl = document.getElementById('lbDownload'); dl.href = card.dataset.src; dl.download = card.dataset.file;
+  const dl = document.getElementById('lbDownload');
+  if (isExample) {
+    dl.href = card.dataset.fullUrl;
+    dl.removeAttribute('download');
+    dl.target = '_blank';
+    dl.rel = 'noopener';
+    dl.textContent = card.dataset.fullLabel || 'Open Full File ↗';
+  } else {
+    dl.href = card.dataset.src;
+    dl.setAttribute('download', card.dataset.file);
+    dl.removeAttribute('target');
+    dl.removeAttribute('rel');
+    dl.textContent = 'Download Original ↓';
+  }
   document.getElementById('lightbox').classList.add('open');
 }
 function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
