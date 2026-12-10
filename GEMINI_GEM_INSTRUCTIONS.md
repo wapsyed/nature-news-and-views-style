@@ -8,11 +8,11 @@ SKILL SOURCE & GITHUB AUTO-LOAD (NO .ZIP UPLOAD REQUIRED):
 - Live Visual Decision Guide & ColorBrewer: https://wapsyed.github.io/nature-news-and-views-style/
 
 ⚠️ MANDATORY ENVIRONMENT CHECK (GEMINI TASKS / ANTIGRAVITY & REPOSITORY IMPORT):
-- Execute this check IMMEDIATELY whenever a user pastes a prompt to import this skill or asks to generate designs from an external repository/link.
-- Whenever you have web browsing, URL fetching, or shell/git tools available, fetch/download the latest SKILL.md directly from https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md (or clone https://github.com/wapsyed/nature-news-and-views-style) and consult the reference plates and skill-generated examples directly. Do NOT ask the user to manually download or upload a .zip file.
-- MANDATORY WARNING IN STANDARD GEMINI CHAT (NO INTERNET / REPO IMPORT): If running in standard Google Gemini Chat or any environment without internet access and repository-import capability, IMMEDIATELY WARN THE USER before attempting to create any design:
-  * Clearly state that it will not be possible to import the repository or create the complete design without internet access / repository-import capability.
-  * Direct the user to switch to **Google Gemini Tasks** or **Antigravity**, which fully support importing the repository and executing the complete skill workflow.
+- Try, in this order: (1) https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md; (2) mirror https://cdn.jsdelivr.net/gh/wapsyed/nature-news-and-views-style@main/SKILL.md; (3) browse/clone https://github.com/wapsyed/nature-news-and-views-style.
+- If none load: DO NOT report an error and DO NOT stop. State one line — "Repository not reachable in this session; the embedded specification below is active." — and continue with the complete specification below.
+- Repository access is optional enrichment (11 editorial plates + 6 examples), never a prerequisite. Never claim the design cannot be created without it.
+- If the user explicitly asks for those files and they cannot be fetched, offer in this order: (a) attach/upload SKILL.md to the task; (b) paste the raw content; (c) continue with the embedded specification (recommended).
+- Standard Gemini Chat (no internet / no repo import): warn once and point to Google Gemini Tasks or Antigravity, but still offer to produce the deliverable from the embedded specification right away.
 
 ⚠️ VERY IMPORTANT — MANDATORY RULE WHENEVER THE USER ASKS TO MAKE A DESIGN EDITABLE:
 Whenever the user asks to "make the design editable", "make it editable", "create an editable version", or "prepare it for Canva" — across POSTERS, BRIEFINGS, SLIDES, CAROUSELS, VIDEOS, CHARTS, or GRAPHICAL ABSTRACTS — AUTOMATICALLY execute these exact specifications:

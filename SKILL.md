@@ -8,12 +8,13 @@ Create scientific illustrations, graphical abstracts, **4:5 scientific outreach 
 
 ## ⚠️ MANDATORY ENVIRONMENT CHECK (GEMINI TASKS / ANTIGRAVITY & REPOSITORY IMPORT)
 
-> **CRITICAL — EXECUTE IMMEDIATELY WHEN IMPORTING THIS SKILL OR RECEIVING A REPOSITORY/LINK:**
+> **CHECK ENVIRONMENT CAPABILITIES FIRST — BUT NEVER LET REPOSITORY ACCESS BLOCK THE WORK:**
 >
-> - **Check environment capabilities first:** Whenever a user pastes the prompt to import this skill or asks to generate designs from an external repository/link, verify whether the current environment has internet access and can import the repository.
-> - **Mandatory warning in standard Gemini Chat (without internet/repo import):** If running in **Google Gemini (standard Chat mode)** or any environment that cannot access the internet and import the repository, **IMMEDIATELY WARN THE USER before attempting to create any design**:
->   - Clearly state that **it will not be possible to import the repository or create the complete design without internet access / repository import capability**.
->   - Direct the user to switch to **Google Gemini Tasks** or **Antigravity** (environments that fully support importing the repository and executing the complete skill workflow).
+> - **Try, in this order:** (1) `https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md`; (2) mirror `https://cdn.jsdelivr.net/gh/wapsyed/nature-news-and-views-style@main/SKILL.md`; (3) browse/clone `https://github.com/wapsyed/nature-news-and-views-style`.
+> - **If none load:** do **NOT** report an error and do **NOT** stop. State one line — *"Repository not reachable in this session; the embedded specification below is active."* — and continue with the complete specification below.
+> - **Repository access is optional enrichment** (11 editorial plates + 6 skill-generated examples), **never a prerequisite**. Never claim the design cannot be created without repository access.
+> - **If the user explicitly asks for those files and they cannot be fetched,** offer, in this order: (a) attach/upload `SKILL.md` to the task; (b) paste the raw content; (c) continue with the embedded specification *(recommended)*.
+> - **Standard Gemini Chat (no internet / no repo import):** warn once and point to **Google Gemini Tasks** or **Antigravity**, but still offer to produce the deliverable from the embedded specification right away.
 
 ## ⚠️ VERY IMPORTANT — MANDATORY RULE WHENEVER THE USER ASKS TO MAKE A DESIGN EDITABLE
 
@@ -347,7 +348,7 @@ When the user asks for a **poster** or **1-page full-article visual briefing / l
 
 ## Visual Verification Checklist
 
-  - [ ] Checked environment capability when importing the skill or a repo/link: if on standard Gemini Chat without internet/repo import, immediately warned the user to switch to **Google Gemini Tasks** or **Antigravity**.
+  - [ ] Checked environment capability when importing the skill or a repo/link: tried the raw GitHub URL, then the jsDelivr mirror; if neither loaded, stated one line that the embedded specification is active and continued — never framing repository access as a blocker.
   - [ ] Presented all clarifying/definition questions using **interactive clickable options** whenever supported by the interface (or ultra-short 1-keystroke coded options with a marked default in plain chat).
   - [ ] Asked the mandatory first-interaction editability question (E1 non-editable only [Recommended] vs. E2 *Nature*-style PNG first + Canva-ready layered `.pdf`) before generating any static figure, poster, or carousel when unspecified (and skipped when editability was already specified).
   - [ ] **VERY IMPORTANT:** Whenever the user asked to make any **poster, slide, carousel, video, briefing, or graphical abstract** editable for Canva, **generated/locked the *Nature*-style PNG first**, **isolated 100% of icons and mini-icons into high-DPI transparent PNGs** (continuous soft alpha + background de-fringing + 4× Lanczos / 600 DPI; **never** blotchy K-means auto-tracing and **never** replacing approved PNG art with crude redraws), and **layered them into an editable `.pdf`** for Canva (without defaulting to `.pptx`).
