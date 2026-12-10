@@ -39,11 +39,21 @@ Before generating any static figure, poster, or carousel deliverable — scienti
   - **E2:** **Non-editable *Nature*-style PNG first + Canva-ready editable layered `.pdf`** — first generates the *Nature* PNG reference to lock the editorial visual standard, then isolates every icon and mini-icon into high-DPI transparent PNGs and layers them cleanly into an editable **`.pdf`** for Canva.
   - *(If the user already asked to make a design/PNG editable, skip asking E1/E2 and immediately execute the **Nature PNG First → Isolate Icons & Mini-Icons in 600 DPI PNG → Layered Canva `.pdf`** pipeline.)*
 
+### Chart Choice Before Generating (W3 Only)
+
+Before rendering any statistical chart, ask **one clickable question** (skip it when the user already supplied a chart code, e.g., "W3 + C1"):
+
+  - **Propose candidates (Recommended):** analyse the supplied table and return **one single PNG contact sheet** (4–6 panels, `2×3` grid, 300 DPI) rendered from the real data — each panel labelled `a) C1 · Spotlight Bars` plus a 5–8 word "best for" note, with `(Recommended)` on the idiom that fits the data best. The user then clicks or names the winning code.
+  - **Choose directly:** the user names a code (`C1`–`C9`) and the chart is rendered immediately.
+
+Recommendation drivers: number of categories/series, presence of a time axis, magnitude comparison, part-to-whole proportion, correlation/matrix structure, distribution or discontinuity, and which group should carry the crimson spotlight.
+
+
 ## Routing Rule: Static Visuals, Layered Canva PDF, Videos, Decks & Posters/Briefings
 
   - **New Graphical Abstracts & Conceptual Biological Illustrations → Workflow 1 (`image_gen:generate_image`):** Generate an organic *Nature News & Views* scientific illustration PNG directly via image generation — with delicate colored outlines, soft matte airbrush shading, anatomical/cellular art, flowing arrows, and generous whitespace (**NOT** boxed PowerPoint cards or *Nature Graphics* infographic grids). When the user wants an editable Canva version (E2 or afterward), isolate every icon and mini-icon from that PNG into high-DPI transparent PNGs and assemble the layered `.pdf` for Canva via Workflow 2.
   - **Making Any Artwork / Poster / Slide / Carousel / Video Editable for Canva → Workflow 2 (MANDATORY: PNG First → Isolate Icons & Mini-Icons in PNG → Layered Canva `.pdf`):** Always start from (or generate first) the *Nature*-style PNG reference, isolate **100% of icons and mini-icons** individually into high-DPI transparent PNGs with continuous soft alpha, background de-fringing (removing cream `#F5F2EB`/`#F7F2EC` or white edge halos), 4× Lanczos upscaling, and contour crispness, and layer them cleanly with native editable text and structural rules in the **editable `.pdf`** for Canva (with `.pptx` generated only if explicitly requested).
-  - **Statistical Data Charts (Python / R) → Workflow 3:** Generate high-DPI PNG first; when Canva editability is requested, isolate/export charts and legend markers cleanly into the layered `.pdf`.
+  - **Statistical Data Charts (Python / R) → Workflow 3:** First ask the chart-choice question — propose a 4–6 panel candidate sheet rendered from the real table *(Recommended)* or take a `C1`–`C9` code directly — then deliver the 600 DPI chart **plus runnable Python and R snippets with the data embedded** beneath it. When Canva editability is requested, isolate/export charts and legend markers cleanly into the layered `.pdf`.
   - **Scientific Outreach Carousels (Instagram / LinkedIn) → Workflow 4 (`image_gen:generate_image`, `4:5` portrait, warm cream `#F5F2EB`):** Generate the 6 cohesive `4:5` PNG slides first in the user's requested language (e.g., English or Brazilian Portuguese) plus a ready-to-paste caption with hashtags. When Canva editability is requested, isolate every icon and mini-icon across the slides into high-DPI PNGs and build the layered multi-page `.pdf` for Canva via Workflow 2.
   - **Animated Scientific Explainer Videos (Short `9:16` & Long-Form `16:9`) → Workflow 5 (PNG-first keyframes/sprites + standalone code-driven motion graphics + TTS narration + dynamic captions):** Build the visual scenes/sprites in PNG first (never pasting static carousel slides as raw frames), animate cleanly on warm cream (`#F5F2EB`) with silence-removed narration, ambient bed, and word-highlighted captions, and when a Canva-editable PDF breakdown/poster/storyboard is requested, isolate the icons/mini-icons in PNG and assemble the layered `.pdf`.
   - **Editorial Slide Decks (Minimalist *Nature* Magazine Presentations) → Workflow 6 (`.pptx` + PDF + PNG-first icon isolation into layered Canva `.pdf` when requested):** Build the warm-cream (`#F5F2EB`) editorial deck with zero rounded beige boxes and zero generic bullets; whenever a Canva-editable PDF version is requested, generate/use the *Nature* PNG reference first, isolate every icon and mini-icon into high-DPI PNGs, and assemble the layered `.pdf`.
@@ -121,6 +131,34 @@ When generating new graphical abstracts or biological illustrations:
 ## Workflow 3: Statistical Charts (Python `matplotlib` and R `ggplot2`)
 
 When raw CSV/TSV/RDS data tables ARE provided, render real data charts programmatically at **600 DPI PNG** (E1), and when Canva editability is requested, isolate/export charts and legend markers cleanly into the layered `.pdf` via Workflow 2.
+
+### 3.1 Chart Candidate Sheet (before the final chart)
+
+Unless the user already named a chart code, deliver **one single PNG contact sheet** built from the real data:
+
+  - Grid `2×3` (4–6 candidates), same surface (`#FFFFFF` or `#F5F2EB`) and same palette as the requested output.
+  - Each panel: `a) C1 · Spotlight Bars` title + a 5–8 word "best for" subtitle, with comparable axis families and **zero fabricated points**.
+  - Mark the best fit `(Recommended)` and add a footer: "Candidates rendered from the supplied table · zero fabricated data".
+  - Export at **300 DPI** (decision aid), present the options as clickable choices, and ask which code to produce.
+  - If the user asks for other types, extend the sheet to the remaining `C1–C9` idioms.
+
+### 3.2 Dual Code Delivery (mandatory on every W3 output)
+
+Every delivered chart ships with **two runnable snippets directly beneath the figure**, in this order:
+
+  1. **Python (`matplotlib`)** — using `NATURE_NV` and the 600 DPI export line.
+  2. **R (`ggplot2`)** — using `nature_nv_pal` and `theme_nature_nv()`.
+
+Rules:
+
+  - **Data embedded inline** (vectors / data-frame literal) so each snippet runs as-is; add one commented line showing how to read the user's original CSV/TSV/RDS instead.
+  - Both snippets reproduce the delivered figure exactly — same palette, surface, panel letters, italics, axis and `dpi = 600`; flag which engine rendered it ("rendered with Python — R version provided for parity").
+  - No placeholders, no `TODO`, no invented values.
+  - Labels and annotations follow the user's language; code comments stay in English.
+
+### 3.3 Iteration Loop
+
+After delivery, offer 2–3 alternative idioms for the same data ("want this as `C2` quadrant bubble or `C4` log-bubble timeline?"), and regenerate without repeating the intake questions.
 
 ### Python (`matplotlib`) Base Theme (600 DPI)
 
@@ -313,6 +351,10 @@ When the user asks for a **poster** or **1-page full-article visual briefing / l
   - [ ] Presented all clarifying/definition questions using **interactive clickable options** whenever supported by the interface (or ultra-short 1-keystroke coded options with a marked default in plain chat).
   - [ ] Asked the mandatory first-interaction editability question (E1 non-editable only [Recommended] vs. E2 *Nature*-style PNG first + Canva-ready layered `.pdf`) before generating any static figure, poster, or carousel when unspecified (and skipped when editability was already specified).
   - [ ] **VERY IMPORTANT:** Whenever the user asked to make any **poster, slide, carousel, video, briefing, or graphical abstract** editable for Canva, **generated/locked the *Nature*-style PNG first**, **isolated 100% of icons and mini-icons into high-DPI transparent PNGs** (continuous soft alpha + background de-fringing + 4× Lanczos / 600 DPI; **never** blotchy K-means auto-tracing and **never** replacing approved PNG art with crude redraws), and **layered them into an editable `.pdf`** for Canva (without defaulting to `.pptx`).
+  - [ ] Asked the W3 chart-choice question (candidate sheet *(Recommended)* vs. a `C1–C9` code named directly) when the user had not already supplied a chart idiom.
+  - [ ] Chart candidate sheets were rendered from the real table at 300 DPI (4–6 panels, `2×3`), with zero fabricated data and the best fit marked `(Recommended)`.
+  - [ ] Every W3 delivery included the chart **plus runnable Python and R snippets with the data embedded inline**, both faithful to the rendered figure and executable as pasted.
+  - [ ] Offered 2–3 alternative idioms for the same data after delivery, regenerating without repeating the intake.
   - [ ] New Graphical Abstracts default to organic *Nature News & Views* scientific illustrations (no boxed cards, no `©nature` watermarks).
   - [ ] Outreach carousels use `4:5` portrait, warm cream (`#F5F2EB`), unified 6-slide narrative arc, crisp local-language accents, and a ready-to-paste companion caption.
   - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form) use PNG-first visual sprites/frames + standalone code-driven motion graphics on `#F5F2EB` (never pasted static carousel slides), silence-removed narration with subtle ambient bed, word-highlighted captions, and keyframe visual audit.
