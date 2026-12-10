@@ -60,7 +60,7 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
   git clone https://github.com/wapsyed/nature-news-and-views-style.git ~/.agents/skills/nature-news-and-views-style
   ```
 - **Lightweight Offline Skill Bundle (~2 MB):** Download [`nature-news-and-views-style-skill.zip`](https://wapsyed.github.io/nature-news-and-views-style/assets/nature-news-and-views-style-skill.zip) (contains `SKILL.md`, `GEMINI_GEM_INSTRUCTIONS.md`, `README.md`, 11 *Nature* editorial plates, and lightweight preview plates of the generated examples; full multi-page PDFs and MP4 stay linked directly from GitHub).
-- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** Open the **Prompt for Any AI** drawer on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) to generate a self-contained prompt for figures, carousels, animated videos, slide decks, or 1-page full-article briefings.
+- **Using ChatGPT, Claude, Imagen, or Midjourney without installing a skill:** click **Copy prompt** on the [live site](https://wapsyed.github.io/nature-news-and-views-style/) — the same self-contained prompt works in any AI and names the workflows, so it can produce figures, carousels, animated videos, slide decks, or 1-page briefings.
 
 ---
 
@@ -70,7 +70,7 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
 - [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) — Ready-to-paste Gemini prompt with GitHub auto-load, Gemini Tasks/Antigravity requirement, clickable `grill-me` questions and PNG-first editable pipeline
 - [`references/References Nature/`](references/References%20Nature/) — 11 curated *Nature News & Views* / *Nature Graphics* editorial reference plates
 - [`references/Skill generated examples/`](references/Skill%20generated%20examples/) — 6 real skill-generated outputs (Graphical Abstract, Regenerated Figures, 4:5 Carousel, 9:16 Video, 16:9 Editorial Deck, 1-Page Literature Briefing)
-- [`index.html`](index.html) — Interactive 3-tab Visual Guide, Nature ColorBrewer, Skill Examples Showcase & Prompt Builder
+- [`index.html`](index.html) — Interactive 3-tab Visual Guide, Nature ColorBrewer & Skill Examples Showcase
 - [`assets/Nature_News_and_Views_Design_System.pdf`](assets/Nature_News_and_Views_Design_System.pdf) — 4-page A4 Landscape **100% pure-vector PDF** (0 raster images — editable in Canva & Illustrator)
 - [`assets/svg/`](assets/svg/) & [`assets/nature-nv-vector-kit.zip`](assets/nature-nv-vector-kit.zip) — 9 standalone pure-vector chart SVGs (`C1–C9`)
 - [`assets/colorbrewer/`](assets/colorbrewer/) — Python `matplotlib` generator script + 4 pure-vector ColorBrewer templates
