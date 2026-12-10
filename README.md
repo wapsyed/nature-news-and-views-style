@@ -55,7 +55,8 @@ Evaluate all 8 palettes live across 4 real Python `matplotlib` pure-vector templ
 ## Quick Installation
 
 - **Google Gemini (Zero Download — Recommended):** Copy [`GEMINI_GEM_INSTRUCTIONS.md`](GEMINI_GEM_INSTRUCTIONS.md) (or click **Copy Gemini Gem Prompt** on the [live site](https://wapsyed.github.io/nature-news-and-views-style/)) and paste it once into **Google Gemini Tasks** or **Antigravity** (plain Gemini Chat cannot import the repository, and the prompt makes the AI say so). It loads `SKILL.md`, the 11 *Nature* editorial plates, and the 6 skill-generated examples straight from GitHub — no `.zip` download required — and asks clickable questions, including the PNG-first editability choice (`E1`/`E2`) for `W1–W4` and `W7`.
-- **Antigravity / Claude Code / Codex (`SKILL.md`):** Clone this repository directly into your agent's `skills/` directory:
+- **Heads-up on Gemini Tasks:** it needs an agent with repo import + code execution — free in some countries (e.g., US, Canada, Australia, India, Japan, South Korea) and requiring a paid Google AI Pro/Ultra plan elsewhere. **No paid plan?** Install [OpenCode](https://opencode.ai) and clone this repo into its skills folder, or use Antigravity — both work free.
+- **OpenCode / Antigravity / Claude Code / Codex (`SKILL.md`):** Clone this repository directly into your agent's `skills/` directory:
   ```bash
   git clone https://github.com/wapsyed/nature-news-and-views-style.git ~/.agents/skills/nature-news-and-views-style
   ```

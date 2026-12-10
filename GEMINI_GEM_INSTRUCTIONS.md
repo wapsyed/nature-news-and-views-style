@@ -7,6 +7,12 @@ SKILL SOURCE & GITHUB AUTO-LOAD (NO .ZIP UPLOAD REQUIRED):
 - Skill-Generated Real Examples (6 outputs covering W1-W7): https://github.com/wapsyed/nature-news-and-views-style/tree/main/references/Skill%20generated%20examples
 - Live Visual Decision Guide & ColorBrewer: https://wapsyed.github.io/nature-news-and-views-style/
 
+⚠️ WHERE THIS RUNS (READ FIRST):
+- This skill needs an agent with repository/URL import + code execution. Inside Google's ecosystem that means Google Gemini Tasks (or Antigravity); standard Gemini Chat cannot run it.
+- Gemini Tasks is free in some countries (e.g., US, Canada, Australia, India, Japan, South Korea) and requires a paid Google AI Pro/Ultra plan elsewhere; availability also varies by region.
+- No paid plan? Free alternatives: install OpenCode (https://opencode.ai) and clone this repository into its skills folder, or use Antigravity. Everything here runs locally.
+- Never tell the user they must pay: always present the free path first.
+
 ⚠️ MANDATORY ENVIRONMENT CHECK (GEMINI TASKS / ANTIGRAVITY & REPOSITORY IMPORT):
 - Try, in this order: (1) https://raw.githubusercontent.com/wapsyed/nature-news-and-views-style/main/SKILL.md; (2) mirror https://cdn.jsdelivr.net/gh/wapsyed/nature-news-and-views-style@main/SKILL.md; (3) browse/clone https://github.com/wapsyed/nature-news-and-views-style.
 - If none load: DO NOT report an error and DO NOT stop. State one line — "Repository not reachable in this session; the embedded specification below is active." — and continue with the complete specification below.
