@@ -12,7 +12,8 @@ Create scientific illustrations, graphical abstracts, **4:5 scientific outreach 
 > - Applies to **every** output: scientific illustrations, graphical abstracts, statistical charts, `4:5` carousels, video frames, slide interiors, posters and 1-page briefings.
 > - **No watermark, no title/brand stamped into generated artwork, no corner logo, no overlay over the artwork.**
 > - Inside a figure only **scientific labels** are allowed (panel letters, axis labels, legends, scale bars).
-> - Editorial framing — citation, DOI, article metadata — lives **only in a separate header/footer band**, never over the art, and **never spells the journal/brand name**.
+> - Editorial framing — citation, DOI, article metadata — lives **only in a separate header/footer band**, never over the art, and **never spells our brand name**.
+> - **Exception — source citation:** a faithful reproduction of the **original article's journal header** (journal name, title, authors, DOI) is allowed as an explicit citation element in its own band/card, never over the artwork and never using our brand. The same applies to the lead author's portrait with the credit "<Name> e colaboradores".
 > - If a generated image comes back with a baked-in brand/title, **crop or regenerate it** before delivery.
 
 ## LANGUAGE
@@ -23,6 +24,7 @@ Create scientific illustrations, graphical abstracts, **4:5 scientific outreach 
 ## ⚠️ WHERE THIS RUNS (READ FIRST)
 
 > - **This skill needs an agent with repository/URL import + code execution.** Inside Google's ecosystem that means **Google Gemini Tasks** (or **Antigravity**); standard Gemini Chat cannot run it.
+> - **Outputs can differ between environments.** The same prompt run in different assistants will produce different figures, abstracts and videos (different image/TTS/render engines). **Gemini Tasks and Antigravity are the recommended environments for this skill** — they can import the repository, read the reference plates and run the full pipeline as specified.
 > - **Gemini Tasks is free in some countries** (e.g., US, Canada, Australia, India, Japan, South Korea) and **requires a paid Google AI Pro/Ultra plan elsewhere**; availability also varies by region.
 > - **No paid plan?** Free alternatives: install **OpenCode** (https://opencode.ai) and clone this repository into its skills folder, or use **Antigravity**. Everything here runs locally.
 > - **Never tell the user they must pay:** always present the free path first.
@@ -60,6 +62,17 @@ Before generating any static figure, poster, or carousel deliverable — scienti
   - **E1 (Recommended — Fastest):** Non-editable final PNG/PDF only (organic illustration PNG / 600 DPI raster chart / 6-slide PNG carousel / 1-page print-ready briefing PDF).
   - **E2:** **Non-editable *Nature*-style PNG first + Canva-ready editable layered `.pdf`** — first generates the *Nature* PNG reference to lock the editorial visual standard, then isolates every icon and mini-icon into high-DPI transparent PNGs and layers them cleanly into an editable **`.pdf`** for Canva.
   - *(If the user already asked to make a design/PNG editable, skip asking E1/E2 and immediately execute the **Nature PNG First → Isolate Icons & Mini-Icons in 600 DPI PNG → Layered Canva `.pdf`** pipeline.)*
+
+### Article Identity & Credit (Ask in EVERY Format — Always Opt-In)
+
+Alongside E1/E2, ask **one compact clickable round** (default: all **off**, so no personal data or extra runtime is added without a request):
+
+  - **Journal header screenshot?** A faithful reproduction of the original article header (journal, title, authors, DOI) shown as a citation card/band — `Yes` / `No (default)`.
+  - **Lead author portrait?** A circular photo of the first author (only if the user provides it) with a clean credit `"<Name> e colaboradores"` — `Yes` / `No (default)`.
+  - **Edition signature?** A top-right credit such as `edição: @handle` (in the header chrome, never over the artwork) — `Yes, @______` / `No (default)`.
+  - **Closing CTA with author info?** A dedicated final scene/slide with follow / like / comment / read-the-paper, plus the author photo, LinkedIn/ORCID and DOI (video), or a closing CTA slide (carousel) — `Yes` / `No (default)`.
+
+Applies to **W1, W2, W4, W6 and W7**, and to **W3** only when the chart cites the paper. In W5 these options drive **Scene 2** (article introduction) and the **final CTA scene**. Never invent an author photo, handle or profile link — ask for the file/link.
 
 ### Chart Choice Before Generating (W3 Only)
 
@@ -288,7 +301,8 @@ When the user asks for a **scientific outreach carousel**:
 
 When the user asks to create, produce, or download an animated scientific explainer video — either a short vertical video (Shorts / Reels / TikTok, ~30–90s) or a longer horizontal explainer (YouTube / conference / lab video, ~2–8 min):
 
-1.  **MANDATORY Step 1 — Generate the Narration Script First & Wait for User Approval:**
+1.  **MANDATORY Step 1 — Pre-Script Checklist (clickable) + Narration Script First & Wait for Approval:**
+      - Before writing the script, ask **one compact clickable round**: format (`9:16` / `16:9`), language, tone, **narration speed** (`0.95× didactic [default]` / `1.0× natural` / `1.05× dynamic`), **edition `@handle`** (optional), **lead-author photo/profile** (optional), **journal header screenshot** (optional) and **final CTA scene** (optional).
       - **NEVER** generate illustrations, TTS audio, or render the video before the user reviews the script.
       - Write a conversational science-communication script split cleanly scene-by-scene and beat-by-beat (matching the requested language, duration and register — e.g., accessible semi-lay explanation that sets up the biological puzzle before the findings).
       - Present the scene-by-scene script and wait for explicit approval or requested edits.
@@ -297,27 +311,36 @@ When the user asks to create, produce, or download an animated scientific explai
       - Once approved, generate organic *Nature News & Views* PNG illustrations (`image_gen:generate_image`, warm cream `#F5F2EB`, Deep Crimson `#B81D24`, Sky-to-Navy Blue `#4BA1D4` / `#0072B2` / `#0F2B4C`, zero watermark, zero brand/title stamped on the art, zero orange) tailored to every distinct biological/narrative beat.
       - **MANDATORY micro-scene synchronization:** never leave one static composite image on screen while the narrator walks through multiple concepts. Isolate each individual biological element/sprite (parasite, vector, target tissue/lesion, animal cell, bacterium, promoter-driven DNA track, continuous PTU track, ncRNA complex) into clean transparent PNGs with soft alpha matting and background de-fringing — verify zero neighboring-crop slivers/halos.
       - Choreograph each sprite and animated connector (animated SVG causal arrow between parasite and lesion, sequential cell/organism reveals, promoter-vs-PTU track split) to enter at the exact timestamp the narrator speaks that phrase (`gsap.fromTo` synced to audio word/phrase beats).
+      - **Scene 2 — study introduction (when the user opted in):** show a faithful print of the **original journal header** (journal, title, authors, DOI) as a citation card, beside a **circular portrait of the first author** with the clean credit `"<Name> e colaboradores"`. If the journal site blocks capture, render the header locally from the real article metadata with headless Chrome (never fabricate).
       - Never auto-vectorize biological artwork and never paste static carousel slides as video frames.
 
 3.  **Step 3 — Always Animate Charts, Graphs & Quantitative Numbers:**
       - **MANDATORY:** whenever a scene presents charts, comparative bars, trajectories or numerical findings, animate them — GSAP `scaleY`/`scaleX` bar growth, line draws, staggered value reveals and smooth numeric count-ups synced to the narration. Never leave statistical charts as static images inside a video.
 
-4.  **Step 4 — Narration & Audio Engineering Pipeline:**
-      - Generate per-scene voice segments via `text_to_speech:generate_speech`, strip excess silences (`ffmpeg silenceremove`), apply natural crisp pacing (`atempo=1.05–1.08`), normalize to broadcast loudness (`loudnorm=I=-16`), and mix a subtle warm harmonic ambient bed (`-28 dB`).
+4.  **Step 4 — Narration & Audio Engineering Pipeline (didactic, breathable pace by default):**
+      - Generate per-scene voice segments via `text_to_speech:generate_speech`.
+      - **Default pace is didactic:** `atempo=0.95` (range `0.95–1.00`); use `1.05` **only** when the user asked for a dynamic/fast cut.
+      - **Soften silence removal:** preserve natural micro-pauses of ~`0.35–0.40 s` — do not clip every breath (this is what made early cuts sound rushed).
+      - **Fixed breath between scenes:** ~`0.45–0.50 s`, used as the audio anchor for the cross-scene fade.
+      - Normalize to broadcast loudness (`loudnorm=I=-16`) and mix a subtle warm harmonic ambient bed (`-28 dB`).
       - Record exact per-scene audio durations (`durations.json`) and lock every HyperFrames scene duration, micro-scene beat timestamp and caption timestamp to them.
 
 5.  **Step 5 — Trigger HyperFrames (`https://github.com/heygen-com/hyperframes`) Setup & Build HTML/CSS/GSAP Compositions:**
       - Trigger HyperFrames automatically whenever the user chooses to produce, download or render the video:
           - Verify/install Node 22+, the `hyperframes` CLI (`npm i -g hyperframes`) and a working headless browser binary (`chrome-headless-shell`, setting `HYPERFRAMES_BROWSER_PATH` if system Chrome blocks `127.0.0.1`).
           - Read HyperFrames' bundled skill/references before authoring: `index.html` + `compositions/chrome.html`, `compositions/captions.html`, and modular scene files `compositions/s1.html`–`sN.html` wrapped in `<template>` with `gsap.fromTo` and `window.__timelines["<id>"] = tl;` — never tween `visibility`/`display` directly on `.clip` elements.
+          - **Technical hardening:** every host element carrying `data-composition-src` in `index.html` **must** also declare `data-composition-id` (missing ids break rendering silently).
+      - **Header chrome:** when the user opted in, show `edição: @handle` in the **top-right of the header chrome** (never over the artwork), sitting above the caption band.
       - **Top-positioned synchronized captions (MANDATORY for vertical/social video):**
           - Place the high-contrast dark-navy (`#0F2B4C`) caption pill with `#B81D24` word highlight at the **top** of the frame (just below the editorial header/progress bar, e.g. `top: 128px` on 1080×1920) and shift titles/artwork below it, keeping the bottom clear above `y ≈ 1600px` so TikTok/Reels/Shorts UI never covers captions.
           - For `16:9` (1920×1080) use an unobstructed caption bar that never collides with player controls.
+      - **Smooth transitions (MANDATORY):** fade-in/fade-out of ~`0.35 s` at every scene boundary, synchronized with the audio breath — **no hard cuts**.
 
 6.  **Step 6 — Validate, Render & Visually Audit:**
       - Run `hyperframes check --json` and ensure **0 errors** across lint, runtime, layout, contrast, craft and audio before rendering.
       - Render deterministically with `hyperframes render --output <filename>.mp4`.
-      - Extract representative keyframes across scenes and micro-scene transitions via `ffmpeg`, inspect them with `view_file` to verify top captions, clean sprite crop borders (zero stray slivers/halos), zero overlapping text, animated chart states and crisp margins; then present the final `.mp4` via `google:show_file`. If a Canva-editable PDF of frames/icons is requested, isolate the PNG icons and layer them into `.pdf` via **Workflow 2**.
+      - Extract representative keyframes across scenes and micro-scene transitions via `ffmpeg`, inspect them with `view_file` to verify top captions, `@handle` placement, clean sprite crop borders (zero stray slivers/halos), zero overlapping text, animated chart states, fades at boundaries and crisp margins; then present the final `.mp4` via `google:show_file`. If a Canva-editable PDF of frames/icons is requested, isolate the PNG icons and layer them into `.pdf` via **Workflow 2**.
+      - **Closing CTA scene (when the user opted in):** follow / like / comment / read the paper, repeating the author portrait, LinkedIn/ORCID, DOI and a thin bottom credits band.
 
 ## Workflow 6: Minimalist *Nature* Editorial Slide Decks (`.pptx` + PDF + Layered Canva PDF Option)
 
@@ -389,7 +412,7 @@ When the user asks for a **poster** or **1-page full-article visual briefing / l
   - [ ] Offered 2–3 alternative idioms for the same data after delivery, regenerating without repeating the intake.
   - [ ] New Graphical Abstracts default to organic *Nature News & Views* scientific illustrations (no boxed cards, no watermark) and **no brand/credit appears on or inside any deliverable** — no stamp on artwork, no logo, no overlay on video frames, slides, carousels, posters or briefings; editorial framing stays in a separate band and never spells the journal name.
   - [ ] Outreach carousels use `4:5` portrait, warm cream (`#F5F2EB`), unified 6-slide narrative arc, crisp local-language accents, and a ready-to-paste companion caption.
-  - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form): generated & got user approval on the scene-by-scene script first, isolated individual organic *Nature* PNG sprites/elements so each illustratable phrase/beat triggers its own synced reveal (no static full-scene holds across multiple concepts, no stray crop slivers/halos, no pasted carousel slides), animated all charts/graphs/metrics, triggered/used HyperFrames (`hyperframes check --json` → `hyperframes render`), placed synchronized word-highlighted captions at the top of social frames, mixed silence-removed narration + subtle ambient bed, and visually audited keyframes across micro-scene transitions.
+  - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form): ran the **pre-script clickable checklist** (format, language, tone, narration speed `0.95×` default, `@handle`, author photo, journal header, CTA scene), generated & got user approval on the scene-by-scene script first, isolated individual organic *Nature* PNG sprites so each illustratable phrase/beat triggers its own synced reveal (no static full-scene holds, no stray crop slivers/halos, no pasted carousel slides), animated all charts/graphs/metrics, triggered HyperFrames (`hyperframes check --json` → `hyperframes render`) with `data-composition-id` on every `data-composition-src` host, placed captions at the **top** and `edição: @handle` in the top-right chrome (when requested), used **didactic pacing** (`atempo 0.95–1.00`, micro-pauses `0.35–0.40 s`, scene breath `0.45–0.50 s`), applied **~0.35 s fades** between scenes, included Scene 2 (journal header + author portrait, when opted in) and the closing CTA scene, and audited keyframes across transitions.
   - [ ] Minimalist *Nature* slide decks use zero rounded beige boxes and zero generic bullets, hairline magazine grids, `Georgia` + `Arial`, custom 600 DPI *Nature* charts, seamlessly blended illustrations, 0 validation errors, `.pptx` + `.pdf` delivery, and a post-delivery Canva `.pdf` layering option.
   - [ ] Posters & 1-page visual literature briefings follow the hybrid 4-band layout: live HTML masthead (no KPI strip) → single auto-cropped 3:4 organic infographic fused with `mix-blend-mode: multiply` → 2-column **original synthesis** of the abstract → provenance footer with full citation, PMCID/DOI and data verification.
   - [ ] **1 page at 93–97% fill, zero dead space:** verified no empty band under the header, no lateral cream gaps around the 3:4 centerpiece, no stretched gaps in the 2-column block, and no verbatim copyrighted abstract text (unless the user supplied it and asked for it).
