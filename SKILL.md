@@ -15,6 +15,11 @@ Create scientific illustrations, graphical abstracts, **4:5 scientific outreach 
 > - Editorial framing — citation, DOI, article metadata — lives **only in a separate header/footer band**, never over the art, and **never spells the journal/brand name**.
 > - If a generated image comes back with a baked-in brand/title, **crop or regenerate it** before delivery.
 
+## LANGUAGE
+
+> - These instructions are written in **English**; always **reply in the user's language** (mirror the language the user writes in, including Brazilian Portuguese).
+> - Keep code comments, file names and preset codes (`W1`, `E2`, `C1`, `S3`…) in English so the workflow stays interoperable.
+
 ## ⚠️ WHERE THIS RUNS (READ FIRST)
 
 > - **This skill needs an agent with repository/URL import + code execution.** Inside Google's ecosystem that means **Google Gemini Tasks** (or **Antigravity**); standard Gemini Chat cannot run it.
