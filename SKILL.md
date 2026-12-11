@@ -6,6 +6,15 @@ description: Generate scientific editorial illustrations, graphical abstracts (o
 
 Create scientific illustrations, graphical abstracts, **4:5 scientific outreach carousels**, **animated scientific explainer videos (short `9:16` Shorts/Reels and longer `16:9` explainers)**, **minimalist *Nature* editorial slide decks (`.pptx` + PDF)**, **1-page full-article visual literature briefing PDFs and editable posters**, high-resolution (600 DPI / vector) statistical charts, and **Canva-ready editable `.pdf` deliverables** that reproduce the restrained, high-clarity art direction of *Nature News and Views* and *Nature Graphics*, with a pure white background by default and an optional warm cream (`#F5F2EB`) print tint (default for *News & Views* carousels, animated explainer videos, editorial slide decks, 1-page literature briefings/posters, and magazine illustrations).
 
+## ⚠️ NEVER BRAND THE OUTPUT (ABSOLUTE RULE — APPLIES TO EVERY DELIVERABLE)
+
+> - **Never place "Nature News and Views", "Nature", the skill name, an author name, logo, journal mark or any attribution/credit on top of, inside, or overlapping the produced content.**
+> - Applies to **every** output: scientific illustrations, graphical abstracts, statistical charts, `4:5` carousels, video frames, slide interiors, posters and 1-page briefings.
+> - **No watermark, no title/brand stamped into generated artwork, no corner logo, no overlay over the artwork.**
+> - Inside a figure only **scientific labels** are allowed (panel letters, axis labels, legends, scale bars).
+> - Editorial framing — citation, DOI, article metadata — lives **only in a separate header/footer band**, never over the art, and **never spells the journal/brand name**.
+> - If a generated image comes back with a baked-in brand/title, **crop or regenerate it** before delivery.
+
 ## ⚠️ WHERE THIS RUNS (READ FIRST)
 
 > - **This skill needs an agent with repository/URL import + code execution.** Inside Google's ecosystem that means **Google Gemini Tasks** (or **Antigravity**); standard Gemini Chat cannot run it.
@@ -108,7 +117,7 @@ When generating new graphical abstracts or biological illustrations:
       - **Anatomy + molecular zoom inset:** Translucent airbrushed anatomical silhouette with circular cellular/molecular zoom lenses connected by thin straight pointers.
       - **Panoramic biological flow or split-mirror comparison:** Seamless left-to-right biological narrative or top-vs-bottom mechanistic contrast (e.g., vaccination in blue vs. infection in crimson).
 3.  Specify the exact visual style in the prompt:
-      - Pure white `#FFFFFF` background by default (or `#F5F2EB` warm cream when requested), **no journal watermark** (never add `©nature`).
+      - Pure white `#FFFFFF` background by default (or `#F5F2EB` warm cream when requested), **no journal watermark and no brand/title on the artwork** (see the absolute rule above).
       - Delicate colored ink outlines (slightly darker shade of each fill) with soft matte airbrush shading, subtle biological/cellular depth, avoiding glossy 3D plastic, cartoon clip-art, or rectangular UI card boxes.
       - Deep Nature Crimson `#B81D24` + Sky-to-Navy Blue `#4BA1D4` / `#0072B2` / `#0F2B4C` (NO orange).
       - Crisp Helvetica-style sans-serif typography, hairline pointers, generous whitespace.
@@ -258,7 +267,7 @@ theme_nature_nv <- function(base_size = 10, base_family = "sans", bg = c("white"
 
 When the user asks for a **scientific outreach carousel**:
 
-1.  **Format & Surface:** Generate **6 cohesive vertical PNG slides (`aspect_ratio: "4:5"`)** first via `image_gen:generate_image` on the signature **warm cream paper background (`#F5F2EB`)** with subtle warm olive-beige accents (`#DFDCCB`), Deep Nature Crimson (`#B81D24`), and 3-step Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`), zero `©nature` watermark, zero orange.
+1.  **Format & Surface:** Generate **6 cohesive vertical PNG slides (`aspect_ratio: "4:5"`)** first via `image_gen:generate_image` on the signature **warm cream paper background (`#F5F2EB`)** with subtle warm olive-beige accents (`#DFDCCB`), Deep Nature Crimson (`#B81D24`), and 3-step Sky-to-Navy Blue (`#4BA1D4` → `#0072B2` → `#0F2B4C`), zero watermark and zero brand/title stamped on any slide (see the absolute rule), zero orange.
 2.  **Narrative Arc (6 Slides):**
       - **Slide 1 (Cover / Hook `1/6`):** Crisp uppercase kicker + bold curiosity-driven question/headline + 1-line subtitle + centerpiece organic biological illustration + minimal swipe cue (`Swipe → 1/6`).
       - **Slide 2 (Study Design / Map `2/6`):** Visual overview of cohorts, models, platforms, or experimental conditions arranged cleanly without heavy UI boxes.
@@ -280,7 +289,7 @@ When the user asks to create, produce, or download an animated scientific explai
       - Present the scene-by-scene script and wait for explicit approval or requested edits.
 
 2.  **Step 2 — Phrase-by-Phrase Micro-Scene Choreography & Isolated Organic *Nature* PNGs (NEVER Vectorize Biological Art, Hold Static Full-Scene Images, or Paste Carousel Slides):**
-      - Once approved, generate organic *Nature News & Views* PNG illustrations (`image_gen:generate_image`, warm cream `#F5F2EB`, Deep Crimson `#B81D24`, Sky-to-Navy Blue `#4BA1D4` / `#0072B2` / `#0F2B4C`, zero `©nature` watermark, zero orange) tailored to every distinct biological/narrative beat.
+      - Once approved, generate organic *Nature News & Views* PNG illustrations (`image_gen:generate_image`, warm cream `#F5F2EB`, Deep Crimson `#B81D24`, Sky-to-Navy Blue `#4BA1D4` / `#0072B2` / `#0F2B4C`, zero watermark, zero brand/title stamped on the art, zero orange) tailored to every distinct biological/narrative beat.
       - **MANDATORY micro-scene synchronization:** never leave one static composite image on screen while the narrator walks through multiple concepts. Isolate each individual biological element/sprite (parasite, vector, target tissue/lesion, animal cell, bacterium, promoter-driven DNA track, continuous PTU track, ncRNA complex) into clean transparent PNGs with soft alpha matting and background de-fringing — verify zero neighboring-crop slivers/halos.
       - Choreograph each sprite and animated connector (animated SVG causal arrow between parasite and lesion, sequential cell/organism reveals, promoter-vs-PTU track split) to enter at the exact timestamp the narrator speaks that phrase (`gsap.fromTo` synced to audio word/phrase beats).
       - Never auto-vectorize biological artwork and never paste static carousel slides as video frames.
@@ -373,7 +382,7 @@ When the user asks for a **poster** or **1-page full-article visual briefing / l
   - [ ] Chart candidate sheets were rendered from the real table at 300 DPI (4–6 panels, `2×3`), with zero fabricated data and the best fit marked `(Recommended)`.
   - [ ] Every W3 delivery included the chart **plus runnable Python and R snippets with the data embedded inline**, both faithful to the rendered figure and executable as pasted.
   - [ ] Offered 2–3 alternative idioms for the same data after delivery, regenerating without repeating the intake.
-  - [ ] New Graphical Abstracts default to organic *Nature News & Views* scientific illustrations (no boxed cards, no `©nature` watermarks).
+  - [ ] New Graphical Abstracts default to organic *Nature News & Views* scientific illustrations (no boxed cards, no watermark) and **no brand/credit appears on or inside any deliverable** — no stamp on artwork, no logo, no overlay on video frames, slides, carousels, posters or briefings; editorial framing stays in a separate band and never spells the journal name.
   - [ ] Outreach carousels use `4:5` portrait, warm cream (`#F5F2EB`), unified 6-slide narrative arc, crisp local-language accents, and a ready-to-paste companion caption.
   - [ ] Animated explainer videos (`9:16` Shorts or `16:9` long-form): generated & got user approval on the scene-by-scene script first, isolated individual organic *Nature* PNG sprites/elements so each illustratable phrase/beat triggers its own synced reveal (no static full-scene holds across multiple concepts, no stray crop slivers/halos, no pasted carousel slides), animated all charts/graphs/metrics, triggered/used HyperFrames (`hyperframes check --json` → `hyperframes render`), placed synchronized word-highlighted captions at the top of social frames, mixed silence-removed narration + subtle ambient bed, and visually audited keyframes across micro-scene transitions.
   - [ ] Minimalist *Nature* slide decks use zero rounded beige boxes and zero generic bullets, hairline magazine grids, `Georgia` + `Arial`, custom 600 DPI *Nature* charts, seamlessly blended illustrations, 0 validation errors, `.pptx` + `.pdf` delivery, and a post-delivery Canva `.pdf` layering option.
